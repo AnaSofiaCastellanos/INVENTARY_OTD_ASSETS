@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ubicaciones | Gestión de Almacén</title>
+    <link rel="stylesheet" href="../../static/css/form_access.css">
+    <link rel="stylesheet" href="../../static/css/theme.css">
+    <link rel="stylesheet" href="../../static/css/app.css">
+</head>
+<body class="app-body">
+    <div class="app-shell" id="appShell">
+        <aside class="app-sidebar" id="appSidebar">
+            <a class="app-brand" href="../dashboard.html">
+                <img class="app-brand-logo" src="../../static/images/logo.png" alt="Logo" onerror="this.style.display='none'">
+                <span class="app-brand-name">Gestión de Almacén</span>
+            </a>
+            <nav class="app-nav" aria-label="Secciones">
+                <a href="../dashboard.html">Inicio</a>
+                <a href="../assets/index.html">Activos</a>
+                <a href="../categories/index.html">Categorías</a>
+                <a href="index.html" class="active" aria-current="page">Ubicaciones</a>
+                <a href="../suppliers/index.html">Proveedores</a>
+                <a href="../users/index.html">Usuarios</a>
+            </nav>
+            <div class="app-sidebar-footer">
+                <a href="../form_access/login.html">Cerrar sesión</a>
+            </div>
+        </aside>
+
+        <div class="nav-backdrop" id="navBackdrop"></div>
+
+        <div class="app-main">
+            <header class="app-topbar">
+                <button type="button" class="nav-toggle" id="navToggle" aria-controls="appSidebar" aria-expanded="false">Menú</button>
+                <div class="app-topbar-title">
+                    <h1>Ubicaciones</h1>
+                    <p class="app-subtitle">Lugares donde se guardan los activos</p>
+                </div>
+                <div class="app-topbar-actions">
+                    <a class="btn btn-primary" href="create.html">Nueva ubicación</a>
+                </div>
+            </header>
+
+            <main class="app-content">
+                <section class="card">
+                    <div class="table-wrap">
+                        <table class="table" id="locationsTable">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Nombre</th>
+                                    <th class="num">Activos</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Filas de ejemplo: aquí van los registros reales. -->
+                                <tr>
+                                    <td class="muted">1</td>
+                                    <td><strong>Almacén Conecta Calle 80</strong></td>
+                                    <td class="num">8</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="../../static/js/app.js"></script>
+</body>
+</html>

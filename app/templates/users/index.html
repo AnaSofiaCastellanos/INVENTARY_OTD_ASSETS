@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios | Gestión de Almacén</title>
+    <link rel="stylesheet" href="../../static/css/form_access.css">
+    <link rel="stylesheet" href="../../static/css/theme.css">
+    <link rel="stylesheet" href="../../static/css/app.css">
+</head>
+<body class="app-body">
+    <div class="app-shell" id="appShell">
+        <aside class="app-sidebar" id="appSidebar">
+            <a class="app-brand" href="../dashboard.html">
+                <img class="app-brand-logo" src="../../static/images/logo.png" alt="Logo" onerror="this.style.display='none'">
+                <span class="app-brand-name">Gestión de Almacén</span>
+            </a>
+            <nav class="app-nav" aria-label="Secciones">
+                <a href="../dashboard.html">Inicio</a>
+                <a href="../assets/index.html">Activos</a>
+                <a href="../categories/index.html">Categorías</a>
+                <a href="../locations/index.html">Ubicaciones</a>
+                <a href="../suppliers/index.html">Proveedores</a>
+                <a href="index.html" class="active" aria-current="page">Usuarios</a>
+            </nav>
+            <div class="app-sidebar-footer">
+                <a href="../form_access/login.html">Cerrar sesión</a>
+            </div>
+        </aside>
+
+        <div class="nav-backdrop" id="navBackdrop"></div>
+
+        <div class="app-main">
+            <header class="app-topbar">
+                <button type="button" class="nav-toggle" id="navToggle" aria-controls="appSidebar" aria-expanded="false">Menú</button>
+                <div class="app-topbar-title">
+                    <h1>Usuarios</h1>
+                    <p class="app-subtitle">Personas con acceso al sistema</p>
+                </div>
+                <div class="app-topbar-actions">
+                    <a class="btn btn-primary" href="create.html">Nuevo usuario</a>
+                </div>
+            </header>
+
+            <main class="app-content">
+                <section class="card">
+                    <div class="toolbar" data-table-filter="usersTable">
+                        <input type="search" class="toolbar-search" placeholder="Buscar por nombre o correo" aria-label="Buscar usuario" data-filter-text>
+                        <span class="toolbar-count" data-filter-count></span>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="table" id="usersTable">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Nombre</th>
+                                    <th>Correo</th>
+                                    <th>Rol</th>
+                                    <th>Estado</th>
+                                    <th>Creado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Filas de ejemplo: aquí van los registros reales. -->
+                                <tr>
+                                    <td class="muted">1</td>
+                                    <td><strong>Usuario Administrador</strong></td>
+                                    <td>admin@empresa.example</td>
+                                    <td><span class="badge badge-info">Administrador</span></td>
+                                    <td><span class="badge badge-ok">Activo</span></td>
+                                    <td class="muted nowrap">2026-12-04</td>
+                                </tr>
+                                <tr>
+                                    <td class="muted">2</td>
+                                    <td><strong>Usuario Operador</strong></td>
+                                    <td>operador@empresa.example</td>
+                                    <td><span class="badge">Operador</span></td>
+                                    <td><span class="badge badge-ok">Activo</span></td>
+                                    <td class="muted nowrap">2026-12-05</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="empty-note table-empty" data-filter-empty="usersTable" hidden>Ningún usuario coincide con la búsqueda.</p>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="../../static/js/app.js"></script>
+</body>
+</html>

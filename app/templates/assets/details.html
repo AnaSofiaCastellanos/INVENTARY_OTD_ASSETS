@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Torre | Gestión de Almacén</title>
+    <link rel="stylesheet" href="../../static/css/form_access.css">
+    <link rel="stylesheet" href="../../static/css/theme.css">
+    <link rel="stylesheet" href="../../static/css/app.css">
+</head>
+<body class="app-body">
+    <div class="app-shell" id="appShell">
+        <aside class="app-sidebar" id="appSidebar">
+            <a class="app-brand" href="../dashboard.html">
+                <img class="app-brand-logo" src="../../static/images/logo.png" alt="Logo" onerror="this.style.display='none'">
+                <span class="app-brand-name">Gestión de Almacén</span>
+            </a>
+            <nav class="app-nav" aria-label="Secciones">
+                <a href="../dashboard.html">Inicio</a>
+                <a href="index.html" class="active" aria-current="page">Activos</a>
+                <a href="../categories/index.html">Categorías</a>
+                <a href="../locations/index.html">Ubicaciones</a>
+                <a href="../suppliers/index.html">Proveedores</a>
+                <a href="../users/index.html">Usuarios</a>
+            </nav>
+            <div class="app-sidebar-footer">
+                <a href="../form_access/login.html">Cerrar sesión</a>
+            </div>
+        </aside>
+
+        <div class="nav-backdrop" id="navBackdrop"></div>
+
+        <div class="app-main">
+            <header class="app-topbar">
+                <button type="button" class="nav-toggle" id="navToggle" aria-controls="appSidebar" aria-expanded="false">Menú</button>
+                <div class="app-topbar-title">
+                    <h1>Torre</h1>
+                    <p class="app-subtitle">Activo n.º 1</p>
+                </div>
+                <div class="app-topbar-actions">
+                    <a class="btn btn-secondary" href="index.html">Volver a la lista</a>
+                </div>
+            </header>
+
+            <main class="app-content">
+                <section class="card">
+                    <div class="card-header">
+                        <h2>Información general</h2>
+                        <div class="badge-row">
+                            <span class="badge" data-status="operativo">Operativo</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <dl class="detail-grid">
+                            <!-- Datos de ejemplo. -->
+                            <div>
+                                <dt>Categoría</dt>
+                                <dd>Torre</dd>
+                            </div>
+                            <div>
+                                <dt>Variante</dt>
+                                <dd>—</dd>
+                            </div>
+                            <div>
+                                <dt>Serial</dt>
+                                <dd>MXL1234ABC</dd>
+                            </div>
+                            <div>
+                                <dt>Marca</dt>
+                                <dd>HP</dd>
+                            </div>
+                            <div>
+                                <dt>Modelo</dt>
+                                <dd>ProDesk 400 G4</dd>
+                            </div>
+                            <div>
+                                <dt>Ubicación</dt>
+                                <dd>Almacén Conecta Calle 80</dd>
+                            </div>
+                            <div>
+                                <dt>Stock actual</dt>
+                                <dd>1 unidad</dd>
+                            </div>
+                            <div>
+                                <dt>Stock mínimo</dt>
+                                <dd>0 unidad</dd>
+                            </div>
+                            <div>
+                                <dt>Registrado</dt>
+                                <dd>2026-12-04 13:50</dd>
+                            </div>
+                            <div class="span-all">
+                                <dt>Observaciones</dt>
+                                <dd>Sin observaciones.</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <div class="card-header">
+                        <h2>Detalle de cómputo</h2>
+                    </div>
+                    <div class="card-body">
+                        <dl class="detail-grid">
+                            <!-- Datos de ejemplo. -->
+                            <div>
+                                <dt>Procesador</dt>
+                                <dd>Intel Core i5-7500</dd>
+                            </div>
+                            <div>
+                                <dt>Memoria RAM</dt>
+                                <dd>8 GB</dd>
+                            </div>
+                            <div>
+                                <dt>Disco</dt>
+                                <dd>256 GB SSD</dd>
+                            </div>
+                            <div>
+                                <dt>Serial del disco</dt>
+                                <dd>S3Z1NX0K123456</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <div class="card-header">
+                        <h2>Historial de estado y ubicación</h2>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Estado</th>
+                                    <th>Ubicación</th>
+                                    <th>Usuario</th>
+                                    <th>Nota</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Filas de ejemplo: aquí van los registros reales. -->
+                                <tr>
+                                    <td class="muted nowrap">2026-12-05 16:40</td>
+                                    <td><span class="badge" data-status="operativo">Operativo</span></td>
+                                    <td>Almacén Conecta Calle 80</td>
+                                    <td>Usuario Operador</td>
+                                    <td>Se cambió la fuente de poder.</td>
+                                </tr>
+                                <tr>
+                                    <td class="muted nowrap">2026-12-04 13:50</td>
+                                    <td><span class="badge" data-status="dañado">Dañado</span></td>
+                                    <td>Almacén Conecta Calle 80</td>
+                                    <td>Usuario Administrador</td>
+                                    <td>Registro inicial.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <div class="card-header">
+                        <h2>Movimientos de stock</h2>
+                    </div>
+                    <div class="card-body">
+                        <p class="empty-note">Este activo todavía no tiene movimientos.</p>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="../../static/js/app.js"></script>
+</body>
+</html>

@@ -5,14 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Crear usuario | Gestión de Almacén</title>
     <link rel="stylesheet" href="../../static/css/form_access.css">
+    <link rel="stylesheet" href="../../static/css/theme.css">
 </head>
 <body class="access-body">
     <main class="access-card">
-        <img class="access-logo" src="{{ url_for('static', path='images/logo.png') }}" alt="Logo" onerror="this.style.display='none'">
+        <img class="access-logo" src="../../static/images/logo.png" alt="Logo" onerror="this.style.display='none'">
+
         <h1>Crear usuario</h1>
+
         <br>
+
         <br>
-        <form id="createForm" method="POST" action="" novalidate>
+
+        <form id="createForm" method="POST" novalidate>
             <div class="form-group">
                 <label for="nombre">Nombre completo</label>
                 <input type="text" id="nombre" name="nombre" maxlength="100" value="" placeholder="Nombre y apellido" required>
@@ -28,9 +33,9 @@
             <div class="form-group">
                 <label for="rol">Rol</label>
                 <select id="rol" name="rol" required>
-                    <option value="" disabled {% if not rol %}selected{% endif %}>Selecciona un rol</option>
-                    <option value="operador" {% if rol == 'operador' %}selected{% endif %}>Operador</option>
-                    <option value="admin" {% if rol == 'admin' or primer_usuario %}selected{% endif %}>Administrador</option>
+                    <option value="" disabled selected>Selecciona un rol</option>
+                    <option value="operador">Operador</option>
+                    <option value="admin">Administrador</option>
                 </select>
                 <small class="error-msg"></small>
             </div>
@@ -56,9 +61,7 @@
             <button type="submit" class="btn-primary">Crear usuario</button>
         </form>
 
-        <p class="access-footer">¿Ya tienes cuenta? 
-        <a href="../form_acces/login.html">Inicia sesión</a></p>
-
+        <p class="access-footer">¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
     </main>
 
     <script src="../../static/js/form_access.js"></script>

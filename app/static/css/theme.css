@@ -1,0 +1,33 @@
+/* ==========================================================
+   Colores de marca
+   Se carga después de form_access.css y reemplaza sus variables,
+   así el login, el registro y las vistas internas comparten la
+   misma paleta. Para cambiar un color, cámbialo solo aquí.
+   ========================================================== */
+
+:root {
+    --brand: #20254b;        /* azul oscuro del logotipo */
+    --brand-dark: #161a36;   /* el mismo, más oscuro: se usa al pasar el cursor */
+    --brand-light: #2f3670;  /* el mismo, más claro: se usa en el fondo del acceso */
+    --brand-soft: #e9eaf3;   /* tono muy claro para fondos suaves */
+
+    /* Los botones y los campos de form_access.css usan --primary */
+    --primary: var(--brand);
+    --primary-dark: var(--brand-dark);
+
+    --link: #2563eb;                        /* enlaces */
+    --focus-ring: rgba(32, 37, 75, 0.25);   /* borde de enfoque */
+}
+
+/* ---------- Login y registro ---------- */
+.access-body {
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-light) 100%);
+}
+.access-card h1 { color: var(--brand); }
+.access-logo { max-width: 100%; }
+.access-footer a { color: var(--link); }
+
+.form-group input:focus,
+.form-group select:focus {
+    box-shadow: 0 0 0 3px var(--focus-ring);
+}
