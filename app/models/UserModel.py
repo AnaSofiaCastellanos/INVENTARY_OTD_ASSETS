@@ -24,14 +24,18 @@ class UserModel:
             return False
         finally:
             conn.close()
-
-
-
-
-
-
-
-
+    @staticmethod
+    def getUserByEmail(email: str):
+        conn = connect()
+        try:
+            row = conn.execute(
+                "SELECT id, name, email, role, password_hash FROM users WHERE email = ?", 
+                (email,))
+            return row.fetchone()
+        except sqlite3.Error:
+            return False
+        finally:
+            conn.close()
 
 
 

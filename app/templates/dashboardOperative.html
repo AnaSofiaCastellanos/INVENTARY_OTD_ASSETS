@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio | Gestión de Almacén</title>
+    <link rel="stylesheet" href="../static/css/form_access.css">
+    <link rel="stylesheet" href="../static/css/theme.css">
+    <link rel="stylesheet" href="../static/css/app.css">
+</head>
+<body class="app-body">
+    <div class="app-shell" id="appShell">
+        <aside class="app-sidebar" id="appSidebar">
+            <a class="app-brand" href="dashboard.html">
+                <img class="app-brand-logo" src="../static/images/logo.png" alt="Logo" onerror="this.style.display='none'">
+                <span class="app-brand-name">Gestión de Almacén</span>
+            </a>
+            <nav class="app-nav" aria-label="Secciones">
+                <a href="dashboard.html" class="active" aria-current="page">Inicio</a>
+                <a href="assets/index.html">Activos</a>
+                <a href="categories/index.html">Categorías</a>
+                <a href="locations/index.html">Ubicaciones</a>
+                <a href="suppliers/index.html">Proveedores</a>
+                <a href="users/index.html">Usuarios</a>
+            </nav>
+            <div class="app-sidebar-footer">
+                <a href="form_access/login.html">Cerrar sesión</a>
+            </div>
+        </aside>
+
+        <div class="nav-backdrop" id="navBackdrop"></div>
+
+        <div class="app-main">
+            <header class="app-topbar">
+                <button type="button" class="nav-toggle" id="navToggle" aria-controls="appSidebar" aria-expanded="false">Menú</button>
+                <div class="app-topbar-title">
+                    <h1>Inicio</h1>
+                    <p class="app-subtitle">Resumen del inventario del almacén</p>
+                </div>
+                <div class="app-topbar-actions">
+                    <a class="btn btn-primary" href="assets/create.html">Nuevo activo</a>
+                </div>
+            </header>
+
+            <main class="app-content">
+                <section class="kpi-grid" aria-label="Cifras principales">
+                    <!-- Cifras de ejemplo. -->
+                    <article class="kpi">
+                        <p class="kpi-label">Activos registrados</p>
+                        <p class="kpi-value">8</p>
+                    </article>
+                    <article class="kpi">
+                        <p class="kpi-label">Unidades en stock</p>
+                        <p class="kpi-value">11</p>
+                    </article>
+                    <article class="kpi">
+                        <p class="kpi-label">Dañados</p>
+                        <p class="kpi-value">2</p>
+                    </article>
+                    <article class="kpi">
+                        <p class="kpi-label">Bajo el stock mínimo</p>
+                        <p class="kpi-value">1</p>
+                    </article>
+                </section>
+
+                <div class="grid-2">
+                    <section class="card">
+                        <div class="card-header">
+                            <h2>Activos por categoría</h2>
+                            <a class="card-link" href="categories/index.html">Ver categorías</a>
+                        </div>
+                        <div class="card-body">
+                            <ul class="bar-list">
+                                <!-- Datos de ejemplo. -->
+                                <li>
+                                    <span class="bar-name">Torre</span>
+                                    <span class="bar" aria-hidden="true"><span style="width: 100.0%"></span></span>
+                                    <span class="bar-value">2</span>
+                                </li>
+                                <li>
+                                    <span class="bar-name">Teclado</span>
+                                    <span class="bar" aria-hidden="true"><span style="width: 100.0%"></span></span>
+                                    <span class="bar-value">2</span>
+                                </li>
+                                <li>
+                                    <span class="bar-name">Monitor</span>
+                                    <span class="bar" aria-hidden="true"><span style="width: 50.0%"></span></span>
+                                    <span class="bar-value">1</span>
+                                </li>
+                                <li>
+                                    <span class="bar-name">Mouse</span>
+                                    <span class="bar" aria-hidden="true"><span style="width: 50.0%"></span></span>
+                                    <span class="bar-value">1</span>
+                                </li>
+                                <li>
+                                    <span class="bar-name">Cable de video</span>
+                                    <span class="bar" aria-hidden="true"><span style="width: 50.0%"></span></span>
+                                    <span class="bar-value">1</span>
+                                </li>
+                                <li>
+                                    <span class="bar-name">Amarre</span>
+                                    <span class="bar" aria-hidden="true"><span style="width: 50.0%"></span></span>
+                                    <span class="bar-value">1</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <div>
+                        <section class="card">
+                            <div class="card-header">
+                                <h2>Por estado</h2>
+                            </div>
+                            <div class="card-body">
+                                <ul class="status-list">
+                                    <!-- Datos de ejemplo. -->
+                                    <li><span class="badge" data-status="operativo">Operativo</span> <strong>4</strong></li>
+                                    <li><span class="badge" data-status="dañado">Dañado</span> <strong>2</strong></li>
+                                    <li><span class="badge" data-status="en reparación">En reparación</span> <strong>1</strong></li>
+                                    <li><span class="badge" data-status="de baja">De baja</span> <strong>1</strong></li>
+                                </ul>
+                            </div>
+                        </section>
+                        <section class="card">
+                            <div class="card-header">
+                                <h2>Bajo el stock mínimo</h2>
+                            </div>
+                            <div class="table-wrap">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Activo</th>
+                                            <th class="num">Stock</th>
+                                            <th class="num">Mínimo</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Filas de ejemplo: aquí van los registros reales. -->
+                                        <tr>
+                                            <td><a class="row-link" href="assets/details.html">Cable HDMI</a></td>
+                                            <td class="num">4</td>
+                                            <td class="num">10</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <section class="card">
+                    <div class="card-header">
+                        <h2>Últimos registros</h2>
+                        <a class="card-link" href="assets/index.html">Ver todos</a>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Categoría</th>
+                                    <th>Estado</th>
+                                    <th>Registrado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Filas de ejemplo: aquí van los registros reales. -->
+                                <tr>
+                                    <td><a class="row-link" href="assets/details.html">Amarres plásticos</a></td>
+                                    <td>Amarre</td>
+                                    <td><span class="badge" data-status="operativo">Operativo</span></td>
+                                    <td class="muted">2026-12-05 10:20</td>
+                                </tr>
+                                <tr>
+                                    <td><a class="row-link" href="assets/details.html">Cable HDMI</a></td>
+                                    <td>Cable de video</td>
+                                    <td><span class="badge" data-status="operativo">Operativo</span></td>
+                                    <td class="muted">2026-12-05 10:15</td>
+                                </tr>
+                                <tr>
+                                    <td><a class="row-link" href="assets/details.html">Torre</a></td>
+                                    <td>Torre</td>
+                                    <td><span class="badge" data-status="operativo">Operativo</span></td>
+                                    <td class="muted">2026-12-04 13:50</td>
+                                </tr>
+                                <tr>
+                                    <td><a class="row-link" href="assets/details.html">Torre</a></td>
+                                    <td>Torre</td>
+                                    <td><span class="badge" data-status="dañado">Dañado</span></td>
+                                    <td class="muted">2026-12-04 13:50</td>
+                                </tr>
+                                <tr>
+                                    <td><a class="row-link" href="assets/details.html">Monitor</a></td>
+                                    <td>Monitor</td>
+                                    <td><span class="badge" data-status="en reparación">En reparación</span></td>
+                                    <td class="muted">2026-12-04 13:50</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="../static/js/app.js"></script>
+</body>
+</html>
