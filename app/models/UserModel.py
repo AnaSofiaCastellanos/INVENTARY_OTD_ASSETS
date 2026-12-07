@@ -3,7 +3,7 @@ from app.db.db import connect
 
 class UserModel: 
     def __init__(self, name: str, email: str, password_hash: str, role: str):
-        self.id:int=id
+        self.id:int=0
         self.name: str = name
         self.email: str = email
         self.password_hash: str = password_hash
@@ -17,7 +17,7 @@ class UserModel:
                 (self.name, self.email, self.password_hash, self.role))
             conn.commit()
 
-            self.id=row.lastrowid
+            self.id = row.lastrowid
 
             return self.id
         except sqlite3.IntegrityError:

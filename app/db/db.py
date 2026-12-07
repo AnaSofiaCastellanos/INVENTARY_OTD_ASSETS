@@ -1,6 +1,9 @@
 import sqlite3
+import os
 
-ROUTE = "database/inventary.db"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+ROUTE = os.path.join(BASE_DIR, "inventary.db")
 
 def connect():
     con = sqlite3.connect(ROUTE)
