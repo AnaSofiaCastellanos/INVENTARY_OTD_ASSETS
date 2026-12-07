@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>No hay suficiente stock | Gestión de Almacén</title>
+    <link rel="stylesheet" href="../../static/css/errors.css">
+</head>
+<body>
+    <main class="error-card is-warning">
+        <img class="error-logo" src="/static/images/logo.png" alt="Logo" onerror="this.style.display='none'">
+        <h1>No hay suficiente stock</h1>
+        <p>La cantidad que quieres retirar es mayor que la disponible. Vuelve al formulario y ajústala.</p>
+        <div class="error-actions">
+            <button type="button" class="btn btn-primary" onclick="history.back()">Volver al formulario</button>
+            <a class="btn btn-secondary" href="/">Ir al inicio</a>
+        </div>
+    </main>
+</body>
+</html>

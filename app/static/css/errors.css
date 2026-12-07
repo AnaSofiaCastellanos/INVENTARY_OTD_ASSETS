@@ -1,0 +1,143 @@
+/* Estilos compartidos por todas las páginas de error (app/templates/errors/).
+   Cada página lo enlaza con: <link rel="stylesheet" href="/static/css/errors.css">
+   Los colores son los mismos de theme.css; para cambiarlos, edita este bloque. */
+
+:root {
+    --brand: #20254b;
+    --brand-dark: #161a36;
+    --brand-light: #2f3670;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --danger: #dc2626;
+    --warning: #d97706;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-light) 100%);
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    color: var(--text);
+}
+
+/* Tarjeta blanca del centro */
+.error-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 34px 28px 30px;
+    background: var(--card);
+    border-top: 6px solid var(--brand);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25);
+    text-align: center;
+}
+
+/* Color de la franja superior: naranja para avisos, rojo para fallos */
+.error-card.is-warning {
+    border-top-color: var(--warning);
+}
+
+.error-card.is-danger {
+    border-top-color: var(--danger);
+}
+
+.error-logo {
+    display: block;
+    max-width: 100%;
+    max-height: 56px;
+    margin: 0 auto 16px;
+}
+
+.error-card h1 {
+    color: var(--brand);
+    font-size: 1.5rem;
+    line-height: 1.25;
+    margin-bottom: 10px;
+}
+
+.error-card p {
+    color: var(--muted);
+    font-size: 0.98rem;
+    line-height: 1.55;
+    margin-bottom: 24px;
+}
+
+/* Número grande: 404, 403, 500... */
+.error-card .error-code {
+    color: var(--brand);
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 12px;
+}
+
+/* Botones */
+.error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 11px 18px;
+    border: 1px solid var(--brand);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-primary {
+    background: var(--brand);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: var(--brand-dark);
+}
+
+.btn-secondary {
+    background: #fff;
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.btn-secondary:hover {
+    background: #f1f5f9;
+}
+
+.btn:focus-visible {
+    outline: 3px solid rgba(32, 37, 75, 0.35);
+    outline-offset: 2px;
+}
+
+/* Celular */
+@media (max-width: 480px) {
+    .error-card {
+        padding: 28px 18px 24px;
+    }
+
+    .error-card .error-code {
+        font-size: 3.2rem;
+    }
+
+    .error-actions .btn {
+        flex: 1 1 100%;
+    }
+}

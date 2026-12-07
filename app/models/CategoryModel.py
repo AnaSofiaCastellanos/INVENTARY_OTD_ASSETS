@@ -1,6 +1,6 @@
-from app.db import conectar
+from app.db.db import connect
 
-class CategoriesModel:
+class CategoryModel:
     def __init__(self, name:str, control:str, active:bool):
         self.name:str=name
         self.control:str=control

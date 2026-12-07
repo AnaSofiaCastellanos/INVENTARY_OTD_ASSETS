@@ -1,9 +1,9 @@
 import sqlite3
 
-RUTA = "database/inventario.db"
+ROUTE = "database/inventary.db"
 
-def conectar():
-    con = sqlite3.connect(RUTA)
+def connect():
+    con = sqlite3.connect(ROUTE)
     con.row_factory = sqlite3.Row
     con.execute("PRAGMA foreign_keys = ON")
     return con
