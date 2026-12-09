@@ -57,6 +57,11 @@
         }
     };
 
+    // Los mismos controles para los campos con nombre en inglés
+    rules.name = rules.nombre;
+    rules.email = rules.correo;
+    rules.role = rules.rol;
+
     function validateField(input, form) {
         var rule = rules[input.name];
         return rule ? setState(input, rule(input.value, form)) : true;
@@ -102,5 +107,7 @@
     document.addEventListener("DOMContentLoaded", function () {
         initForm("loginForm");
         initForm("createForm");
+        initForm("recoverForm");
+        initForm("resetForm");
     });
 })();

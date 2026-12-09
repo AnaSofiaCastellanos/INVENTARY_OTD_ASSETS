@@ -3,18 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ese registro ya existe | Gestión de Almacén</title>
+    <title>Ese registro ya existe | Gestión de Activos OTD</title>
+    <link rel="icon" type="image/png" href="../static/images/logo.png" sizes="16x16">
+    <!-- El mismo archivo dos veces: la primera línea es para Flask y la segunda para abrir la página con doble clic. -->
+    <link rel="stylesheet" href="/static/css/errors.css">
     <link rel="stylesheet" href="../../static/css/errors.css">
 </head>
 <body>
     <main class="error-card is-warning">
         <img class="error-logo" src="/static/images/logo.png" alt="Logo" onerror="this.style.display='none'">
+        <span class="error-icon icon-alert" aria-hidden="true"></span>
         <h1>Ese registro ya existe</h1>
-        <p>Ya hay un registro con ese mismo dato. Vuelve al formulario y cámbialo.</p>
+        <p>Ya hay uno con esos mismos datos.</p>
+        <p class="error-hint">Vuelve al formulario y prueba con datos diferentes.</p>
         <div class="error-actions">
             <button type="button" class="btn btn-primary" onclick="history.back()">Volver al formulario</button>
-            <a class="btn btn-secondary" href="/">Ir al inicio</a>
         </div>
     </main>
+    <p class="error-foot">Gestión de Activos OTD</p>
 </body>
 </html>

@@ -1,17 +1,21 @@
 /* Estilos compartidos por todas las páginas de error (app/templates/errors/).
-   Cada página lo enlaza con: <link rel="stylesheet" href="/static/css/errors.css">
-   Los colores son los mismos de theme.css; para cambiarlos, edita este bloque. */
+   Para cambiar un color, un tamaño o un botón de todas las páginas, se edita solo este archivo. */
 
 :root {
+    /* Colores de la marca, los mismos de theme.css */
     --brand: #20254b;
     --brand-dark: #161a36;
     --brand-light: #2f3670;
-    --card: #ffffff;
-    --text: #0f172a;
-    --muted: #64748b;
-    --border: #cbd5e1;
-    --danger: #dc2626;
-    --warning: #d97706;
+
+    /* Textos */
+    --title: #20254b;
+    --text: #3d4260;
+    --muted: #6b7088;
+    --border: #d5d8e6;
+
+    /* Color del icono. Cambia con las clases is-warning e is-danger de la tarjeta. */
+    --accent: #20254b;
+    --accent-soft: #e9eaf3;
 }
 
 * {
@@ -22,104 +26,163 @@
 
 body {
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    gap: 18px;
+    padding: 24px 20px;
     background: linear-gradient(135deg, var(--brand) 0%, var(--brand-light) 100%);
     font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
     color: var(--text);
 }
 
-/* Tarjeta blanca del centro */
+/* ---------- Tarjeta blanca del centro ---------- */
 .error-card {
     width: 100%;
-    max-width: 460px;
-    padding: 34px 28px 30px;
-    background: var(--card);
-    border-top: 6px solid var(--brand);
-    border-radius: 14px;
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25);
+    max-width: 440px;
+    padding: 40px 32px 32px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(10, 12, 35, 0.35);
     text-align: center;
 }
 
-/* Color de la franja superior: naranja para avisos, rojo para fallos */
+/* Naranja para avisos (algo que la persona puede corregir) y rojo para fallos */
 .error-card.is-warning {
-    border-top-color: var(--warning);
+    --accent: #b45309;
+    --accent-soft: #fef3c7;
 }
 
 .error-card.is-danger {
-    border-top-color: var(--danger);
+    --accent: #b91c1c;
+    --accent-soft: #fee2e2;
 }
 
 .error-logo {
     display: block;
-    max-width: 100%;
-    max-height: 56px;
-    margin: 0 auto 16px;
+    max-width: 160px;
+    max-height: 40px;
+    margin: 0 auto 22px;
 }
 
+/* ---------- Icono ---------- */
+.error-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 18px;
+    border-radius: 20px;
+    background: var(--accent-soft);
+}
+
+.error-icon::before {
+    content: "";
+    width: 30px;
+    height: 30px;
+    background: var(--accent);
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+}
+
+/* Un dibujo por clase: icon-alert, icon-lock, icon-search, icon-box, icon-fail, icon-ban, icon-user */
+.icon-alert { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5 2.8 19.5h18.4L12 3.5z'/%3E%3Cpath d='M12 10v4.5'/%3E%3Cpath d='M12 17.3v.2'/%3E%3C/svg%3E"); }
+.icon-lock { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='10.5' width='14' height='10' rx='2.2'/%3E%3Cpath d='M8 10.5v-3a4 4 0 0 1 8 0v3'/%3E%3Cpath d='M12 14.6v1.8'/%3E%3C/svg%3E"); }
+.icon-search { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.4 15.4 5.1 5.1'/%3E%3C/svg%3E"); }
+.icon-box { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9z'/%3E%3Cpath d='M3.5 7.5 12 12l8.5-4.5'/%3E%3Cpath d='M12 12v9'/%3E%3C/svg%3E"); }
+.icon-fail { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m9 9 6 6'/%3E%3Cpath d='m15 9-6 6'/%3E%3C/svg%3E"); }
+.icon-ban { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m5.7 5.7 12.6 12.6'/%3E%3C/svg%3E"); }
+.icon-user { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4.5 20.5a7.5 7.5 0 0 1 15 0'/%3E%3C/svg%3E"); }
+
+/* ---------- Textos ---------- */
 .error-card h1 {
-    color: var(--brand);
+    color: var(--title);
     font-size: 1.5rem;
-    line-height: 1.25;
-    margin-bottom: 10px;
-}
-
-.error-card p {
-    color: var(--muted);
-    font-size: 0.98rem;
-    line-height: 1.55;
-    margin-bottom: 24px;
-}
-
-/* Número grande: 404, 403, 500... */
-.error-card .error-code {
-    color: var(--brand);
-    font-size: 4rem;
     font-weight: 700;
-    line-height: 1;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
     margin-bottom: 12px;
 }
 
-/* Botones */
+/* text-wrap: balance reparte las palabras entre los renglones,
+   así no queda una palabra sola en el último. */
+.error-card p {
+    max-width: 34ch;
+    margin: 0 auto;
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 1.6;
+    text-wrap: balance;
+}
+
+/* Segunda frase: qué puede hacer la persona */
+.error-card .error-hint {
+    max-width: 38ch;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 0.94rem;
+    line-height: 1.55;
+}
+
+/* Etiqueta pequeña con el número: Error 404, Error 500... */
+.error-card .error-code {
+    margin-bottom: 6px;
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+}
+
+/* ---------- Botones ---------- */
 .error-actions {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
+    margin-top: 28px;
 }
 
 .btn {
-    display: inline-block;
-    padding: 11px 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 20px;
     border: 1px solid var(--brand);
-    border-radius: 8px;
+    border-radius: 10px;
     font-family: inherit;
     font-size: 0.95rem;
     font-weight: 600;
+    line-height: 1.2;
     text-decoration: none;
     cursor: pointer;
-    transition: background 0.2s;
+    transition: background 0.2s, border-color 0.2s;
 }
 
 .btn-primary {
     background: var(--brand);
-    color: #fff;
+    color: #ffffff;
 }
 
 .btn-primary:hover {
     background: var(--brand-dark);
+    border-color: var(--brand-dark);
 }
 
 .btn-secondary {
-    background: #fff;
+    background: #ffffff;
     border-color: var(--border);
-    color: var(--text);
+    color: var(--title);
 }
 
 .btn-secondary:hover {
-    background: #f1f5f9;
+    background: #f3f4f9;
+    border-color: #b9bdd3;
 }
 
 .btn:focus-visible {
@@ -127,17 +190,35 @@ body {
     outline-offset: 2px;
 }
 
-/* Celular */
+/* ---------- Nombre del sistema, debajo de la tarjeta ---------- */
+.error-foot {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+/* ---------- Celular ---------- */
 @media (max-width: 480px) {
     .error-card {
-        padding: 28px 18px 24px;
+        padding: 32px 22px 24px;
+        border-radius: 16px;
     }
 
-    .error-card .error-code {
-        font-size: 3.2rem;
+    .error-card h1 {
+        font-size: 1.35rem;
+    }
+
+    .error-actions {
+        margin-top: 24px;
     }
 
     .error-actions .btn {
         flex: 1 1 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn {
+        transition: none;
     }
 }

@@ -3,19 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>No tienes permiso | Gestión de Almacén</title>
+    <title>No tienes permiso para entrar aquí | Gestión de Activos OTD</title>
+    <link rel="icon" type="image/png" href="../static/images/logo.png" sizes="16x16">
+    <!-- El mismo archivo dos veces: la primera línea es para Flask y la segunda para abrir la página con doble clic. -->
+    <link rel="stylesheet" href="/static/css/errors.css">
     <link rel="stylesheet" href="../../static/css/errors.css">
 </head>
 <body>
     <main class="error-card is-warning">
         <img class="error-logo" src="/static/images/logo.png" alt="Logo" onerror="this.style.display='none'">
-        <p class="error-code">403</p>
-        <h1>No tienes permiso</h1>
-        <p>Tu usuario no puede entrar a esta sección. Si crees que es un error, pide acceso a un administrador.</p>
+        <span class="error-icon icon-lock" aria-hidden="true"></span>
+        <p class="error-code">Error 403</p>
+        <h1>No tienes permiso para entrar aquí</h1>
+        <p>Tu usuario no tiene acceso a esta sección.</p>
+        <p class="error-hint">Si lo necesitas, pídele acceso a un administrador.</p>
         <div class="error-actions">
-            <a class="btn btn-primary" href="/">Ir al inicio</a>
+            <a class="btn btn-primary" href="/dashboard">Ir al inicio</a>
             <button type="button" class="btn btn-secondary" onclick="history.back()">Volver atrás</button>
         </div>
     </main>
+    <p class="error-foot">Gestión de Activos OTD</p>
 </body>
 </html>

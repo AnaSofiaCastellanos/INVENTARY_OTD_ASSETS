@@ -3,17 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tu usuario está desactivado | Gestión de Almacén</title>
+    <title>Tu usuario está desactivado | Gestión de Activos OTD</title>
+    <link rel="icon" type="image/png" href="../static/images/logo.png" sizes="16x16">
+    <!-- El mismo archivo dos veces: la primera línea es para Flask y la segunda para abrir la página con doble clic. -->
+    <link rel="stylesheet" href="/static/css/errors.css">
     <link rel="stylesheet" href="../../static/css/errors.css">
 </head>
 <body>
     <main class="error-card is-warning">
         <img class="error-logo" src="/static/images/logo.png" alt="Logo" onerror="this.style.display='none'">
+        <span class="error-icon icon-user" aria-hidden="true"></span>
         <h1>Tu usuario está desactivado</h1>
-        <p>Pide a un administrador que lo active para volver a entrar.</p>
+        <p>Por ahora no puedes entrar al sistema.</p>
+        <p class="error-hint">Pídele a un administrador que active tu cuenta.</p>
         <div class="error-actions">
-            <a class="btn btn-primary" href="/">Volver al inicio de sesión</a>
+            <button type="button" class="btn btn-primary" onclick="history.back()">Volver atrás</button>
         </div>
     </main>
+    <p class="error-foot">Gestión de Activos OTD</p>
 </body>
 </html>
