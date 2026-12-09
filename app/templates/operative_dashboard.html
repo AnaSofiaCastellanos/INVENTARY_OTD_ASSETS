@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio | Gestión de Almacén</title>
+    <link rel="stylesheet" href="../static/css/form_access.css">
+    <link rel="stylesheet" href="../static/css/theme.css">
+    <link rel="stylesheet" href="../static/css/app.css">
+</head>
+<body class="app-body">
+    <div class="app-shell" id="appShell">
+        <aside class="app-sidebar" id="appSidebar">
+            <a class="app-brand" href="/dashboard">
+                <img class="app-brand-logo" src="../static/images/logo.png" alt="Logo" onerror="this.style.display='none'">
+                <span class="app-brand-name">Gestión de Almacén</span>
+            </a>
+            <nav class="app-nav" aria-label="Secciones">
+                <a href="/dashboard" class="active" aria-current="page">Inicio</a>
+            </nav>
+            <div class="app-sidebar-footer">
+                <a href="/logout">Cerrar sesión</a>
+            </div>
+        </aside>
+
+        <div class="nav-backdrop" id="navBackdrop"></div>
+
+        <div class="app-main">
+            <header class="app-topbar">
+                <button type="button" class="nav-toggle" id="navToggle" aria-controls="appSidebar" aria-expanded="false">Menú</button>
+                <div class="app-topbar-title">
+                    <h1>Inicio</h1>
+                    <p class="app-subtitle">Retira activos del almacén y consulta los disponibles</p>
+                </div>
+                <div class="app-topbar-actions">
+                    <a class="btn btn-secondary" href="#activos">Ver activos</a>
+                    <a class="btn btn-primary" href="#salida">Registrar salida</a>
+                </div>
+            </header>
+
+            <main class="app-content">
+                <section class="kpi-grid" aria-label="Cifras principales">
+                    <!-- Cifras de ejemplo. -->
+                    <article class="kpi">
+                        <p class="kpi-label">Activos disponibles</p>
+                        <p class="kpi-value">4</p>
+                    </article>
+                    <article class="kpi">
+                        <p class="kpi-label">Unidades en stock</p>
+                        <p class="kpi-value">11</p>
+                    </article>
+                    <article class="kpi">
+                        <p class="kpi-label">Bajo el stock mínimo</p>
+                        <p class="kpi-value">1</p>
+                    </article>
+                    <article class="kpi">
+                        <p class="kpi-label">Salidas de hoy</p>
+                        <p class="kpi-value">3</p>
+                    </article>
+                </section>
+
+                <div class="grid-2">
+                    <section class="card" id="salida">
+                        <div class="card-header">
+                            <h2>Registrar salida</h2>
+                        </div>
+                        <form id="withdrawForm" class="app-form card-body" method="POST" novalidate>
+                            <div class="form-group">
+                                <label for="asset_id">Activo que sale del almacén</label>
+                                <select id="asset_id" name="asset_id" required>
+                                    <!-- Opciones de ejemplo: aquí van los activos operativos que tienen stock. -->
+                                    <option value="" disabled selected>Selecciona un activo</option>
+                                    <option value="1">Torre HP ProDesk 400 G4, serial MXL1234ABC (hay 1)</option>
+                                    <option value="4">Teclado HP KBAR211 (hay 1)</option>
+                                    <option value="7">Cable HDMI (hay 4)</option>
+                                    <option value="8">Amarres plásticos (hay 2)</option>
+                                </select>
+                                <small class="error-msg"></small>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="quantity">Cantidad</label>
+                                    <input type="number" id="quantity" name="quantity" min="1" step="1" value="1" required>
+                                    <small class="error-msg"></small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="location_id">Dónde se va a usar</label>
+                                    <select id="location_id" name="location_id" required>
+                                        <!-- Opciones de ejemplo: aquí van las ubicaciones de la base de datos. -->
+                                        <option value="" disabled selected>Selecciona una ubicación</option>
+                                        <option value="2">Sala de operación, piso 2</option>
+                                        <option value="3">Sala de capacitación</option>
+                                        <option value="4">Oficina de soporte</option>
+                                    </select>
+                                    <small class="error-msg"></small>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="notes">Motivo <span class="optional">(opcional)</span></label>
+                                <textarea id="notes" name="notes" maxlength="255" rows="3" placeholder="Ej.: reemplazo del teclado de la estación 14"></textarea>
+                                <small class="error-msg"></small>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Registrar salida</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <div>
+                        <section class="card">
+                            <div class="card-header">
+                                <h2>Por estado</h2>
+                            </div>
+                            <div class="card-body">
+                                <ul class="status-list">
+                                    <!-- Datos de ejemplo. -->
+                                    <li><span class="badge" data-status="operativo">Operativo</span> <strong>4</strong></li>
+                                    <li><span class="badge" data-status="dañado">Dañado</span> <strong>2</strong></li>
+                                    <li><span class="badge" data-status="en reparación">En reparación</span> <strong>1</strong></li>
+                                    <li><span class="badge" data-status="de baja">De baja</span> <strong>1</strong></li>
+                                </ul>
+                            </div>
+                        </section>
+                        <section class="card">
+                            <div class="card-header">
+                                <h2>Bajo el stock mínimo</h2>
+                            </div>
+                            <div class="card-body">
+                                <ul class="status-list">
+                                    <!-- Datos de ejemplo: aquí van los activos con stock menor al mínimo. -->
+                                    <li><span>Cable HDMI</span> <strong>Hay 4, mínimo 10</strong></li>
+                                </ul>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <section class="card" id="activos">
+                    <div class="card-header">
+                        <h2>Activos actuales</h2>
+                    </div>
+                    <div class="toolbar" data-table-filter="assetsTable">
+                        <input type="search" class="toolbar-search" placeholder="Buscar por nombre, serial, marca o modelo" aria-label="Buscar activos" data-filter-text>
+                        <select aria-label="Filtrar por categoría" data-filter-col="category" data-autofill>
+                            <option value="">Todas las categorías</option>
+                        </select>
+                        <select aria-label="Filtrar por estado" data-filter-col="status" data-autofill>
+                            <option value="">Todos los estados</option>
+                        </select>
+                        <span class="toolbar-count" data-filter-count></span>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="table table-wide" id="assetsTable">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Nombre</th>
+                                    <th>Categoría</th>
+                                    <th>Serial</th>
+                                    <th>Marca y modelo</th>
+                                    <th>Estado</th>
+                                    <th class="num">Stock</th>
+                                    <th class="col-wide">Ubicación</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Filas de ejemplo: aquí van los registros reales. -->
+                                <tr data-category="Torre" data-status="operativo">
+                                    <td class="muted">1</td>
+                                    <td>Torre</td>
+                                    <td>Torre</td>
+                                    <td>MXL1234ABC</td>
+                                    <td>HP <span class="cell-sub">ProDesk 400 G4</span></td>
+                                    <td><span class="badge" data-status="operativo">Operativo</span></td>
+                                    <td class="num">1 unidad</td>
+                                    <td class="col-wide">Almacén Conecta Calle 80</td>
+                                </tr>
+                                <tr data-category="Torre" data-status="dañado">
+                                    <td class="muted">2</td>
+                                    <td>Torre</td>
+                                    <td>Torre</td>
+                                    <td>—</td>
+                                    <td>— <span class="cell-sub">Intel Core i5</span></td>
+                                    <td><span class="badge" data-status="dañado">Dañado</span></td>
+                                    <td class="num">1 unidad</td>
+                                    <td class="col-wide">Almacén Conecta Calle 80</td>
+                                </tr>
+                                <tr data-category="Monitor" data-status="en reparación">
+                                    <td class="muted">3</td>
+                                    <td>Monitor</td>
+                                    <td>Monitor</td>
+                                    <td>CN0ABC123</td>
+                                    <td>Dell <span class="cell-sub">E2216H</span></td>
+                                    <td><span class="badge" data-status="en reparación">En reparación</span></td>
+                                    <td class="num">1 unidad</td>
+                                    <td class="col-wide">Almacén Conecta Calle 80</td>
+                                </tr>
+                                <tr data-category="Teclado" data-status="operativo">
+                                    <td class="muted">4</td>
+                                    <td>Teclado</td>
+                                    <td>Teclado</td>
+                                    <td>—</td>
+                                    <td>HP <span class="cell-sub">KBAR211</span></td>
+                                    <td><span class="badge" data-status="operativo">Operativo</span></td>
+                                    <td class="num">1 unidad</td>
+                                    <td class="col-wide">Almacén Conecta Calle 80</td>
+                                </tr>
+                                <tr data-category="Teclado" data-status="dañado">
+                                    <td class="muted">5</td>
+                                    <td>Teclado <span class="cell-sub">Combo teclado y mouse</span></td>
+                                    <td>Teclado</td>
+                                    <td>—</td>
+                                    <td>Janus <span class="cell-sub">KY-K841</span></td>
+                                    <td><span class="badge" data-status="dañado">Dañado</span></td>
+                                    <td class="num">1 unidad</td>
+                                    <td class="col-wide">Almacén Conecta Calle 80</td>
+                                </tr>
+                                <tr data-category="Mouse" data-status="de baja" class="row-off">
+                                    <td class="muted">6</td>
+                                    <td>Mouse</td>
+                                    <td>Mouse</td>
+                                    <td>—</td>
+                                    <td>Genius <span class="cell-sub">DX-110</span></td>
+                                    <td><span class="badge" data-status="de baja">De baja</span></td>
+                                    <td class="num">0 unidad</td>
+                                    <td class="col-wide">Almacén Conecta Calle 80</td>
+                                </tr>
+                                <tr data-category="Cable de video" data-status="operativo">
+                                    <td class="muted">7</td>
+                                    <td>Cable HDMI <span class="cell-sub">HDMI</span></td>
+                                    <td>Cable de video</td>
+                                    <td>—</td>
+                                    <td>—</td>
+                                    <td><span class="badge" data-status="operativo">Operativo</span></td>
+                                    <td class="num">4 unidad <span class="badge badge-warn">Bajo</span></td>
+                                    <td class="col-wide">Almacén Conecta Calle 80</td>
+                                </tr>
+                                <tr data-category="Amarre" data-status="operativo">
+                                    <td class="muted">8</td>
+                                    <td>Amarres plásticos</td>
+                                    <td>Amarre</td>
+                                    <td>—</td>
+                                    <td>—</td>
+                                    <td><span class="badge" data-status="operativo">Operativo</span></td>
+                                    <td class="num">2 bolsa</td>
+                                    <td class="col-wide">Almacén Conecta Calle 80</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="empty-note table-empty" data-filter-empty="assetsTable" hidden>Ningún activo coincide con la búsqueda.</p>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="../static/js/app.js"></script>
+</body>
+</html>

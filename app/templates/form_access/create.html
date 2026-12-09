@@ -12,12 +12,9 @@
         <img class="access-logo" src="../../static/images/logo.png" alt="Logo" onerror="this.style.display='none'">
 
         <h1>Crear usuario</h1>
-
         <br>
-
         <br>
-
-        <form action="/create" id="createForm" method="POST" novalidate>
+        <form action="/register" id="createForm" method="POST" novalidate>
             <div class="form-group">
                 <label for="nombre">Nombre completo</label>
                 <input type="text" id="name" name="name" maxlength="100" value="" placeholder="Nombre y apellido" required>
@@ -61,7 +58,7 @@
             <button type="submit" class="btn-primary">Crear usuario</button>
         </form>
 
-        <p class="access-footer">¿Ya tienes cuenta? <a href="/auth">Inicia sesión</a></p>
+        <p class="access-footer">¿Ya tienes cuenta? <a href="/">Inicia sesión</a></p>
     </main>
 
     <script src="../../static/js/form_access.js"></script>
