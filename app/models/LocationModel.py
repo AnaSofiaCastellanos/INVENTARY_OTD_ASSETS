@@ -1,7 +1,11 @@
 import sqlite3
 from app.db.db import connect
 
-SELECT_LOCATIONS="SELECT id, name, status"
+# Cada ubicación con el número de activos que tiene
+SELECT_LOCATIONS = (
+    "SELECT l.id, l.name, l.address, l.status, COUNT(a.id) AS total_assets"
+    " FROM locations l"
+    " LEFT JOIN assets a ON a.location_id = l.id")
 
 class LocationModel:
     def __init__(self,name:str):
@@ -11,10 +15,9 @@ class LocationModel:
     def getAll():
         conn=connect()
         try:
-            locations=conn.execute(SELECT_LOCATIONS +" FROM locations ORDER BY name ASC")
-            conn.commit()
+            locations=conn.execute(SELECT_LOCATIONS + " GROUP BY l.id ORDER BY l.name ASC")
             return locations.fetchall()
-        except sqlite3.IntegrityError as error:
+        except sqlite3.Error as error:
             print("Description error: ", error)
             return []
         finally:
@@ -24,10 +27,9 @@ class LocationModel:
     def getActive():
         conn=connect()
         try:
-            locations=conn.execute(SELECT_LOCATIONS +" FROM locations WHERE status=1 ORDER BY name ASC")
-            conn.commit()
+            locations=conn.execute(SELECT_LOCATIONS + " WHERE l.status = 1 GROUP BY l.id ORDER BY l.name ASC")
             return locations.fetchall()
-        except sqlite3.IntegrityError as error:
+        except sqlite3.Error as error:
             print("Description error: ", error)
             return []
         finally:
@@ -37,12 +39,11 @@ class LocationModel:
     def getById(id:int):
         conn=connect()
         try:
-            location=conn.execute(SELECT_LOCATIONS + " FROM locations WHERE id=? AND status=1 ORDER BY name ASC",(id,))
-            conn.commit()
+            location=conn.execute(SELECT_LOCATIONS + " WHERE l.id = ? AND l.status = 1 GROUP BY l.id", (id,))
             return location.fetchone()
-        except sqlite3.IntegrityError as error:
+        except sqlite3.Error as error:
             print("Description error: ", error)
-            return []
+            return None
         finally:
             conn.close()
 
@@ -50,14 +51,10 @@ class LocationModel:
     def getByName(name:str):
         conn=connect()
         try:
-            location=conn.execute(SELECT_LOCATIONS + " FROM locations WHERE name=? AND status=1 ORDER BY name ASC", (name,))
-            conn.commit()
+            location=conn.execute(SELECT_LOCATIONS + " WHERE l.name = ? AND l.status = 1 GROUP BY l.id", (name,))
             return location.fetchone()
-        except sqlite3.IntegrityError as error:
+        except sqlite3.Error as error:
             print("Description error: ", error)
-            return []
+            return None
         finally:
             conn.close()
-
-        
-

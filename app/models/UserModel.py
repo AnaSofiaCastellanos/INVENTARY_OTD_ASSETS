@@ -63,7 +63,7 @@ class UserModel:
         conn = connect()
         try:
             row = conn.execute(
-                "SELECT id, name, email, role, password_hash, active, created_at"
+                "SELECT id, name, email, role, password_hash, active, created_at, access_attempts"
                 " FROM users WHERE email = ? LIMIT 1",
                 (email,))
             return row.fetchone()
