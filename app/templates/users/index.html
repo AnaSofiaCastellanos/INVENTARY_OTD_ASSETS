@@ -62,23 +62,24 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <!-- Filas de ejemplo: aquí van los registros reales. -->
+                                {% for user in users %}
                                 <tr>
-                                    <td class="muted">1</td>
-                                    <td><strong>Usuario Administrador</strong></td>
-                                    <td>admin@empresa.example</td>
-                                    <td><span class="badge badge-info">Administrador</span></td>
+                                    <td class="muted">{{ user["id"] }}</td>
+                                    <td><strong>{{ user["name"] }}</strong></td>
+                                    <td>{{ user["email"] }}</td>
+                                    {% if user["role"] == "admin" %}
+                                    <td><span class="badge badge-info">{{ user["role"] }}</span></td>
+                                    {% else %}
+                                    <td><span class="badge badge-secondary">{{ user["role"] }}</span></td>
+                                    {% endif %}
+                                    {% if user["active"] == 1 %}
                                     <td><span class="badge badge-ok">Activo</span></td>
-                                    <td class="muted nowrap">2026-12-04</td>
+                                    {% else %}
+                                    <td><span class="badge badge-error">Inactivo</span></td>
+                                    {% endif %}
+                                    <td class="muted nowrap">{{ user["created_at"].strftime("%d/%m/%Y %H:%M:%S") }}</td>
                                 </tr>
-                                <tr>
-                                    <td class="muted">2</td>
-                                    <td><strong>Usuario Operador</strong></td>
-                                    <td>operador@empresa.example</td>
-                                    <td><span class="badge">Operador</span></td>
-                                    <td><span class="badge badge-ok">Activo</span></td>
-                                    <td class="muted nowrap">2026-12-05</td>
-                                </tr>
+                                {% endfor %}
                             </tbody>
                         </table>
                     </div>

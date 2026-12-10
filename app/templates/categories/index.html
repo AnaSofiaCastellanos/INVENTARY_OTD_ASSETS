@@ -61,56 +61,19 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <!-- Filas de ejemplo: aquí van los registros reales. -->
+                            {% for category in categories %}
                                 <tr>
-                                    <td class="muted">1</td>
-                                    <td><strong>Torre</strong></td>
-                                    <td>Por unidad</td>
+                                    <td class="muted">{{ category["id"] }}</td>
+                                    <td><strong>{{ category["name"] }}</strong></td>
+                                    <td>{{ category["control"] }}</td>
                                     <td class="num">2</td>
-                                    <td><span class="badge badge-ok">Activa</span></td>
+                                    {% if category["active"] == 1 %}
+                                        <td><span class="badge badge-ok"> Activo</span></td>
+                                    {% else %}
+                                        <td><span class="badge badge-error"> Inactivo</span></td>
+                                    {% endif %}
                                 </tr>
-                                <tr>
-                                    <td class="muted">2</td>
-                                    <td><strong>Monitor</strong></td>
-                                    <td>Por unidad</td>
-                                    <td class="num">1</td>
-                                    <td><span class="badge badge-ok">Activa</span></td>
-                                </tr>
-                                <tr>
-                                    <td class="muted">3</td>
-                                    <td><strong>Teclado</strong></td>
-                                    <td>Por unidad</td>
-                                    <td class="num">2</td>
-                                    <td><span class="badge badge-ok">Activa</span></td>
-                                </tr>
-                                <tr>
-                                    <td class="muted">4</td>
-                                    <td><strong>Mouse</strong></td>
-                                    <td>Por unidad</td>
-                                    <td class="num">1</td>
-                                    <td><span class="badge badge-ok">Activa</span></td>
-                                </tr>
-                                <tr>
-                                    <td class="muted">8</td>
-                                    <td><strong>Cable de video</strong></td>
-                                    <td>Por unidad</td>
-                                    <td class="num">1</td>
-                                    <td><span class="badge badge-ok">Activa</span></td>
-                                </tr>
-                                <tr>
-                                    <td class="muted">14</td>
-                                    <td><strong>Amarre</strong></td>
-                                    <td>Por cantidad</td>
-                                    <td class="num">1</td>
-                                    <td><span class="badge badge-ok">Activa</span></td>
-                                </tr>
-                                <tr>
-                                    <td class="muted">19</td>
-                                    <td><strong>Impresora</strong></td>
-                                    <td>Por cantidad</td>
-                                    <td class="num">0</td>
-                                    <td><span class="badge">Inactiva</span></td>
-                                </tr>
+                            {% endfor %}    
                             </tbody>
                         </table>
                     </div>
