@@ -1,6 +1,14 @@
 import sqlite3
 from app.db.db import connect
 
+# Cada variante con el nombre de su categoría y las unidades en stock que la usan
+SELECT_VARIANT = (
+    "SELECT v.id, v.category_id, v.name, c.name AS category,"
+    " COALESCE(SUM(a.current_stock), 0) AS total_stock"
+    " FROM variants v"
+    " INNER JOIN categories c ON c.id = v.category_id"
+    " LEFT JOIN assets a ON a.variant_id = v.id")
+
 class VariantsModel:
     def __init__(self, category_id: int, name: str):
         self.category_id: int = category_id
@@ -10,43 +18,35 @@ class VariantsModel:
     def getAllVariants():
         conn = connect()
         try:
-            cursor = conn.cursor()
-            cursor.execute("SELECT id, category_id, name FROM variants")
-            variants = cursor.fetchall()
-            cursor.close()
-        except Exception as e:
-            print(f"Description error: {e}")
+            variants = conn.execute(SELECT_VARIANT + " GROUP BY v.id ORDER BY v.id ASC")
+            return variants.fetchall()
+        except sqlite3.Error as error:
+            print("Description error: ", error)
             return []
         finally:
             conn.close()
-        return variants
 
     @staticmethod
     def getVariantById(variant_id: int):
         conn = connect()
         try:
-            cursor = conn.cursor()
-            cursor.execute("SELECT id, category_id, name FROM variants WHERE id = ?", (variant_id,))
-            variant = cursor.fetchone()
-            cursor.close()
-        except Exception as e:
-            print(f"Description error: {e}")
+            variant = conn.execute(SELECT_VARIANT + " WHERE v.id = ? GROUP BY v.id", (variant_id,))
+            return variant.fetchone()
+        except sqlite3.Error as error:
+            print("Description error: ", error)
             return None
         finally:
             conn.close()
-        return variant
 
     @staticmethod
     def getVariantsByName(name: str):
         conn = connect()
         try:
-            cursor = conn.cursor()
-            cursor.execute("SELECT id, category_id, name FROM variants WHERE name = ?", (name,))
-            variants = cursor.fetchall()
-            cursor.close()
-        except Exception as e:
-            print(f"Description error: {e}")
+            variants = conn.execute(
+                SELECT_VARIANT + " WHERE v.name = ? GROUP BY v.id ORDER BY c.name ASC", (name,))
+            return variants.fetchall()
+        except sqlite3.Error as error:
+            print("Description error: ", error)
             return []
         finally:
             conn.close()
-        return variants

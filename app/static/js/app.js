@@ -289,11 +289,30 @@
         apply();
     }
 
+    // En celulares cada fila de una tabla se muestra como una tarjeta (ver app.css).
+    // Aquí se copia el título de cada columna a sus celdas, para mostrarlo junto al dato.
+    function initTableCards() {
+        document.querySelectorAll("table.table").forEach(function (table) {
+            var headers = Array.prototype.map.call(table.querySelectorAll("thead th"), function (th) {
+                return th.textContent.trim();
+            });
+            if (!headers.length) return;
+
+            table.querySelectorAll("tbody tr").forEach(function (row) {
+                Array.prototype.forEach.call(row.children, function (cell, i) {
+                    if (cell.colSpan === 1 && headers[i]) cell.setAttribute("data-label", headers[i]);
+                });
+            });
+            table.classList.add("table-cards");
+        });
+    }
+
     document.addEventListener("DOMContentLoaded", function () {
         initNav();
         initToggles();
         initDependentSelects();
         document.querySelectorAll("form.app-form").forEach(initForm);
+        initTableCards();
         document.querySelectorAll("[data-table-filter]").forEach(initTableFilter);
     });
 })();

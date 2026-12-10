@@ -50,11 +50,17 @@
                 <section class="card">
                     <div class="toolbar" data-table-filter="assetsTable">
                         <input type="search" class="toolbar-search" placeholder="Buscar por nombre, serial, marca o modelo" aria-label="Buscar activos" data-filter-text>
-                        <select aria-label="Filtrar por categoría" data-filter-col="category" data-autofill>
+                        <select aria-label="Filtrar por categoría" data-filter-col="category">
                             <option value="">Todas las categorías</option>
+                            {% for category in categories: %}
+                                <option value="{{category['id']}}">{{category["name"]}} </option>
+                            {% endfor %}
                         </select>
-                        <select aria-label="Filtrar por estado" data-filter-col="status" data-autofill>
+                        <select aria-label="Filtrar por estado" data-filter-col="status">
                             <option value="">Todos los estados</option>
+                            {% for value, label in status.items() %}
+                                <option value="{{ value }}">{{ label }}</option>
+                            {% endfor %}
                         </select>
                         <span class="toolbar-count" data-filter-count></span>
                     </div>
@@ -76,11 +82,11 @@
                                 {% for asset in assets: %}
                                     <tr data-category="Torre" data-status="operativo">
                                         <td class="muted">{{asset["id"]}} </td>
-                                        <td><a class="row-link" href="details.html">{{ asset["name"] }} </a></td>
+                                        <td><a class="row-link" href="/assets/details/{{asset['id'] }}">{{ asset["name"] }} </a></td>
                                         <td>{{ asset["category"] }} </td>
                                         <td>{{ asset["serial"] }} </td>
                                         <td>{{ asset["brand"] }} <span class="cell-sub"> {{ asset["model"] }} </span></td>
-                                        <td><span class="badge" data-status="operativo">{{asset["status"]}} </span></td>
+                                        <td><span class="badge" data-status="operativo">{{asset["status"].capitalize()}} </span></td>
                                         <td class="num">
                                             {{ asset["current_stock"] }} 
                                             {{ "unidad" if asset["current_stock"] == 1 else "unidades" }}

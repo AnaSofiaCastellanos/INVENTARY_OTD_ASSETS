@@ -50,8 +50,11 @@
                 <section class="card">
                     <div class="toolbar" data-table-filter="variantsTable">
                         <input type="search" class="toolbar-search" placeholder="Buscar variante" aria-label="Buscar variante" data-filter-text>
-                        <select aria-label="Filtrar por categoría" data-filter-col="category" data-autofill>
+                        <select aria-label="Filtrar por categoría" data-filter-col="category">
                             <option value="">Todas las categorías</option>
+                            {% for category in categories: %}
+                                <option value="{{category['id']}}">{{category["name"]}}</option>
+                            {% endfor %}
                         </select>
                         <span class="toolbar-count" data-filter-count></span>
                     </div>
@@ -70,8 +73,8 @@
                                 <tr data-category="Cable de red">
                                     <td class="muted">{{ variant["id"] }}</td>
                                     <td><strong>{{ variant["name"] }}</strong></td>
-                                    <td>{{ variant["category_id"] }}</td>
-                                    <td class="num">1</td>
+                                    <td>{{ variant["category"] }}</td>
+                                    <td class="num">{{ variant["total_stock"]}} </td>
                                 </tr>
                                 {% endfor %}
                             </tbody>

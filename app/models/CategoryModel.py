@@ -1,52 +1,53 @@
+import sqlite3
 from app.db.db import connect
+
+# Cada categoría con el número de activos que tiene
+SELECT_CATEGORY = (
+    "SELECT c.id, c.name, c.control, c.active, COALESCE(SUM(a.current_stock), 0) AS total_assets"
+    " FROM categories c"
+    " LEFT JOIN assets a ON a.category_id = c.id")
 
 class CategoryModel:
     def __init__(self, name:str, control:str, active:bool):
         self.name:str=name
         self.control:str=control
         self.active:bool=active
-    
+
     @staticmethod
     def getAllCategories():
         conn = connect()
         try:
-            cursor = conn.cursor()
-            cursor.execute("SELECT id, name, control, active FROM categories")
-            categories = cursor.fetchall()
-            cursor.close()
-        except Exception as e:
-            print(f"Description error: {e}")
+            categories = conn.execute(SELECT_CATEGORY + " GROUP BY c.id ORDER BY c.name ASC")
+            return categories.fetchall()
+        except sqlite3.Error as error:
+            print("Description error: ", error)
             return []
         finally:
             conn.close()
-        return categories
 
     @staticmethod
     def getCategoryById(category_id:int):
         conn = connect()
         try:
-            cursor = conn.cursor()
-            cursor.execute("SELECT id, name, control, active FROM categories WHERE id = ?", (category_id,))
-            category = cursor.fetchone()
-            cursor.close()
-        except Exception as e:
-            print(f"Description error: {e}")
+            category = conn.execute(SELECT_CATEGORY + " WHERE c.id = ? GROUP BY c.id", (category_id,))
+            return category.fetchone()
+        except sqlite3.Error as error:
+            print("Description error: ", error)
             return None
         finally:
             conn.close()
-        return category        
 
     @staticmethod
     def getCategoryByActive(active:bool):
         conn = connect()
         try:
-            cursor = conn.cursor()
-            cursor.execute("SELECT id, name, control, active FROM categories WHERE active = ?", (active,))
-            categories = cursor.fetchall()
-            cursor.close()
-        except Exception as e:
-            print(f"Description error: {e}")
+            categories = conn.execute(
+                SELECT_CATEGORY + " WHERE c.active = ? GROUP BY c.id ORDER BY c.name ASC", (active,))
+            return categories.fetchall()
+        except sqlite3.Error as error:
+            print("Description error: ", error)
             return []
         finally:
             conn.close()
-        return categories
+
+

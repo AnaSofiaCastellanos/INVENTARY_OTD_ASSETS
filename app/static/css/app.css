@@ -26,6 +26,7 @@
     display: flex;
     flex-direction: column;
     padding: 20px 14px;
+    overflow-y: auto;
     background: var(--card);
     border-right: 1px solid var(--border);
     overflow-y: auto;
@@ -350,13 +351,71 @@
 }
 .detail-grid dd { font-size: 0.98rem; overflow-wrap: anywhere; }
 
-/* ---------- Pantallas pequeñas ---------- */
-@media (max-width: 1000px) {
-    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .grid-2 { grid-template-columns: minmax(0, 1fr); gap: 0; }
+/* ---------- Adaptación al tamaño de la pantalla ----------
+   De la pantalla más ancha a la más angosta:
+   3200px o más  pantallas 4K: la letra y el menú crecen otro poco
+   2200px o más  monitores muy grandes: la letra y el menú crecen
+   1600px o más  monitores grandes: el contenido usa más ancho y queda centrado
+   1500px  las tablas se aprietan un poco
+   1240px  el menú lateral se esconde detrás del botón Menú
+   1000px  las tarjetas del inicio pasan a dos columnas y los textos largos se pueden partir
+    820px  el encabezado y los formularios se acomodan en una columna
+    720px  cada fila de una tabla se muestra como una tarjeta
+    480px  ajustes finales para celulares pequeños */
+
+/* Monitores grandes: el contenido aprovecha el ancho y queda centrado */
+@media (min-width: 1600px) {
+    .app-topbar,
+    .app-content { max-width: 1680px; margin-left: auto; margin-right: auto; }
+    .detail-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    /* Las páginas de formulario no se estiran: quedan centradas, con el encabezado del mismo ancho */
+    .app-main:has(.form-card) .app-topbar,
+    .app-main:has(.form-card) .app-content { max-width: 876px; }
+    .app-main:has(.form-card-narrow) .app-topbar,
+    .app-main:has(.form-card-narrow) .app-content { max-width: 576px; }
 }
 
-@media (max-width: 820px) {
+/* Monitores muy grandes: todo crece un poco para que no se vea pequeño */
+@media (min-width: 2200px) {
+    html { font-size: 112.5%; }
+    .app-shell { grid-template-columns: 280px minmax(0, 1fr); }
+    .app-topbar,
+    .app-content { max-width: 1920px; }
+
+    .form-card { max-width: 920px; }
+    .form-card-narrow { max-width: 600px; }
+    .app-main:has(.form-card) .app-topbar,
+    .app-main:has(.form-card) .app-content { max-width: 976px; }
+    .app-main:has(.form-card-narrow) .app-topbar,
+    .app-main:has(.form-card-narrow) .app-content { max-width: 656px; }
+}
+
+/* Pantallas 4K */
+@media (min-width: 3200px) {
+    html { font-size: 137.5%; }
+    .app-shell { grid-template-columns: 330px minmax(0, 1fr); }
+    .app-topbar,
+    .app-content { max-width: 2500px; }
+
+    .form-card { max-width: 1120px; }
+    .form-card-narrow { max-width: 720px; }
+    .app-main:has(.form-card) .app-topbar,
+    .app-main:has(.form-card) .app-content { max-width: 1176px; }
+    .app-main:has(.form-card-narrow) .app-topbar,
+    .app-main:has(.form-card-narrow) .app-content { max-width: 776px; }
+}
+
+/* Pantallas de portátil: las tablas se aprietan un poco para caber sin desplazarse hacia los lados */
+@media (max-width: 1500px) {
+    .table th,
+    .table td { padding-left: 10px; padding-right: 10px; }
+    .table th { white-space: normal; }
+    .table .col-wide { min-width: 0; }
+}
+
+/* El menú lateral se esconde y se abre con el botón Menú, así el contenido usa todo el ancho */
+@media (max-width: 1240px) {
     .app-shell { grid-template-columns: minmax(0, 1fr); }
 
     .app-sidebar {
@@ -390,7 +449,18 @@
         font-weight: 600;
         cursor: pointer;
     }
+}
 
+/* Tabletas */
+@media (max-width: 1000px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: minmax(0, 1fr); gap: 0; }
+
+    /* Los textos largos sin espacios, como un serial, se pueden partir en dos renglones */
+    .table td { overflow-wrap: anywhere; }
+}
+
+@media (max-width: 820px) {
     .app-topbar { flex-wrap: wrap; padding: 16px 16px 0; gap: 12px; }
     .app-topbar-title { flex: 1 1 60%; }
     .app-topbar h1 { font-size: 1.35rem; }
@@ -398,14 +468,54 @@
     .app-topbar-actions .btn { flex: 1; }
     .app-content { padding: 16px 16px 40px; }
 
-    .table { min-width: 620px; }
-    .table-wide { min-width: 900px; }
+    /* Con letra de 16px el celular no hace zoom al tocar un campo */
+    .app-body input,
+    .app-body select,
+    .app-body textarea { font-size: 16px; }
 
     .form-grid,
     .form-grid-3 { grid-template-columns: minmax(0, 1fr); }
     .detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .toolbar-count { margin-left: 0; flex-basis: 100%; }
     .toolbar select { flex: 1 1 140px; min-width: 0; }
+}
+
+/* Celulares: cada fila de una tabla se muestra como una tarjeta,
+   con el título de la columna a la izquierda y el dato a la derecha.
+   La clase table-cards y los data-label los pone app.js al cargar la página. */
+@media (max-width: 720px) {
+    .table.table-cards,
+    .table.table-cards tbody,
+    .table.table-cards tr { display: block; }
+    .table.table-cards thead { display: none; }
+
+    .table.table-cards tbody tr { padding: 10px 16px; border-bottom: 1px solid #e2e8f0; }
+    .table.table-cards tbody tr:last-child { border-bottom: none; }
+    .table.table-cards tbody tr[hidden] { display: none; }
+
+    .table.table-cards td {
+        display: flow-root;
+        padding: 5px 0;
+        border-bottom: none;
+        text-align: right;
+        white-space: normal;
+    }
+    .table.table-cards td::before {
+        content: attr(data-label);
+        float: left;
+        margin-right: 14px;
+        color: var(--muted);
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        line-height: 1.75;
+        text-transform: uppercase;
+    }
+    .table.table-cards td:not([data-label]) { text-align: left; }
+
+    /* Si app.js no alcanzó a preparar la tabla, se desplaza hacia los lados */
+    .table:not(.table-cards) { min-width: 620px; }
+    .table-wide:not(.table-cards) { min-width: 900px; }
 }
 
 @media (max-width: 480px) {

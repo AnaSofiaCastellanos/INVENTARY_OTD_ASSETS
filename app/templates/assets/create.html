@@ -58,22 +58,16 @@
                             <div class="form-group">
                                 <label for="category_id">Categoría</label>
                                 <select id="category_id" name="category_id" required>
-                                    <!-- Opciones de ejemplo: aquí van las de la base de datos. -->
                                     <option value="" disabled selected>Selecciona una categoría</option>
-                                    <option value="1">Torre</option>
-                                    <option value="2">Monitor</option>
-                                    <option value="3">Teclado</option>
-                                    <option value="4">Mouse</option>
-                                    <option value="8">Cable de video</option>
-                                    <option value="14">Amarre</option>
-                                    <option value="19">Impresora</option>
+                                    {% for category in categories: %}
+                                        <option value="{{category['id']}}">{{category["name"]}} </option>
+                                    {% endfor %}
                                 </select>
                                 <small class="error-msg"></small>
                             </div>
                             <div class="form-group">
                                 <label for="variant_id">Variante <span class="optional">(opcional)</span></label>
                                 <select id="variant_id" name="variant_id" data-depends-on="category_id">
-                                    <!-- Opciones de ejemplo: aquí van las de la base de datos. -->
                                     <option value="">Sin variante</option>
                                     <option value="1" data-parent="8">VGA</option>
                                     <option value="2" data-parent="8">HDMI</option>
@@ -91,10 +85,10 @@
                             <div class="form-group">
                                 <label for="status">Estado</label>
                                 <select id="status" name="status" required>
-                                    <option value="operativo" selected>Operativo</option>
-                                    <option value="dañado">Dañado</option>
-                                    <option value="en reparación">En reparación</option>
-                                    <option value="de baja">De baja</option>
+                                    <option value="" disabled selected>Selecciona un estado</option>
+                                    {% for value, label in status.items() %}
+                                        <option value="{{ value }}">{{ label }}</option>
+                                    {% endfor %}
                                 </select>
                                 <small class="error-msg"></small>
                             </div>
@@ -111,8 +105,10 @@
                             <div class="form-group span-2">
                                 <label for="location_id">Ubicación</label>
                                 <select id="location_id" name="location_id" required>
-                                    <!-- Opciones de ejemplo: aquí van las de la base de datos. -->
-                                    <option value="1" selected>Almacén Conecta Calle 80</option>
+                                    <option value="" disabled selected>Selecciona una ubicación</option>
+                                    {% for location in locations: %}
+                                        <option value="{{location['id']}}">{{location["name"]}} </option>
+                                    {% endfor %}
                                 </select>
                                 <small class="error-msg"></small>
                             </div>
