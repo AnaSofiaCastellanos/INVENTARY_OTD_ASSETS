@@ -1,10 +1,12 @@
 from flask import Blueprint, render_template
+from app.models.CategoryModel import *
 
 bp=Blueprint("categories",__name__)
 
 @bp.route("/categories")
 def showPage():
-    return render_template("categories/index.html")
+    categories = CategoryModel.getAllCategories()
+    return render_template("categories/index.html", categories=categories)
 
 @bp.route("/categories/create")
 def showForm():
