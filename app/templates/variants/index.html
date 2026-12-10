@@ -66,55 +66,14 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <!-- Filas de ejemplo: aquí van los registros reales de la tabla variants. -->
+                                {% for variant in variants %}
                                 <tr data-category="Cable de red">
-                                    <td class="muted">15</td>
-                                    <td><strong>Fibra óptica LC-LC</strong></td>
-                                    <td>Cable de red</td>
+                                    <td class="muted">{{ variant["id"] }}</td>
+                                    <td><strong>{{ variant["name"] }}</strong></td>
+                                    <td>{{ variant["category_id"] }}</td>
                                     <td class="num">1</td>
                                 </tr>
-                                <tr data-category="Cable de red">
-                                    <td class="muted">9</td>
-                                    <td><strong>RJ45</strong></td>
-                                    <td>Cable de red</td>
-                                    <td class="num">2</td>
-                                </tr>
-                                <tr data-category="Cable de video">
-                                    <td class="muted">3</td>
-                                    <td><strong>DisplayPort</strong></td>
-                                    <td>Cable de video</td>
-                                    <td class="num">1</td>
-                                </tr>
-                                <tr data-category="Cable de video">
-                                    <td class="muted">2</td>
-                                    <td><strong>HDMI</strong></td>
-                                    <td>Cable de video</td>
-                                    <td class="num">3</td>
-                                </tr>
-                                <tr data-category="Cable de video">
-                                    <td class="muted">1</td>
-                                    <td><strong>VGA</strong></td>
-                                    <td>Cable de video</td>
-                                    <td class="num">3</td>
-                                </tr>
-                                <tr data-category="Hardware">
-                                    <td class="muted">16</td>
-                                    <td><strong>Audífonos de agentes</strong></td>
-                                    <td>Hardware</td>
-                                    <td class="num">1</td>
-                                </tr>
-                                <tr data-category="Teclado">
-                                    <td class="muted">10</td>
-                                    <td><strong>Combo teclado y mouse</strong></td>
-                                    <td>Teclado</td>
-                                    <td class="num">1</td>
-                                </tr>
-                                <tr data-category="Teclado">
-                                    <td class="muted">11</td>
-                                    <td><strong>Inalámbrico</strong></td>
-                                    <td>Teclado</td>
-                                    <td class="num">1</td>
-                                </tr>
+                                {% endfor %}
                             </tbody>
                         </table>
                     </div>
