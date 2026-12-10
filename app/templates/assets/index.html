@@ -20,9 +20,12 @@
                 <a href="/dashboard">Inicio</a>
                 <a href="/assets" class="active" aria-current="page">Activos</a>
                 <a href="/categories">Categorías</a>
+                <a href="/variants">Variantes</a>
+                <a href="/transactions">Transacciones</a>
                 <a href="/locations">Ubicaciones</a>
                 <a href="/suppliers">Proveedores</a>
                 <a href="/users">Usuarios</a>
+                <a href="/logs">Actividad</a>
             </nav>
             <div class="app-sidebar-footer">
                 <a href="/logout">Cerrar sesión</a>
@@ -70,87 +73,21 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <!-- Filas de ejemplo: aquí van los registros reales. -->
-                                <tr data-category="Torre" data-status="operativo">
-                                    <td class="muted">1</td>
-                                    <td><a class="row-link" href="details.html">Torre</a></td>
-                                    <td>Torre</td>
-                                    <td>MXL1234ABC</td>
-                                    <td>HP <span class="cell-sub">ProDesk 400 G4</span></td>
-                                    <td><span class="badge" data-status="operativo">Operativo</span></td>
-                                    <td class="num">1 unidad</td>
-                                    <td class="col-wide">Almacén Conecta Calle 80</td>
-                                </tr>
-                                <tr data-category="Torre" data-status="dañado">
-                                    <td class="muted">2</td>
-                                    <td><a class="row-link" href="details.html">Torre</a></td>
-                                    <td>Torre</td>
-                                    <td>—</td>
-                                    <td>— <span class="cell-sub">Intel Core i5</span></td>
-                                    <td><span class="badge" data-status="dañado">Dañado</span></td>
-                                    <td class="num">1 unidad</td>
-                                    <td class="col-wide">Almacén Conecta Calle 80</td>
-                                </tr>
-                                <tr data-category="Monitor" data-status="en reparación">
-                                    <td class="muted">3</td>
-                                    <td><a class="row-link" href="details.html">Monitor</a></td>
-                                    <td>Monitor</td>
-                                    <td>CN0ABC123</td>
-                                    <td>Dell <span class="cell-sub">E2216H</span></td>
-                                    <td><span class="badge" data-status="en reparación">En reparación</span></td>
-                                    <td class="num">1 unidad</td>
-                                    <td class="col-wide">Almacén Conecta Calle 80</td>
-                                </tr>
-                                <tr data-category="Teclado" data-status="operativo">
-                                    <td class="muted">4</td>
-                                    <td><a class="row-link" href="details.html">Teclado</a></td>
-                                    <td>Teclado</td>
-                                    <td>—</td>
-                                    <td>HP <span class="cell-sub">KBAR211</span></td>
-                                    <td><span class="badge" data-status="operativo">Operativo</span></td>
-                                    <td class="num">1 unidad</td>
-                                    <td class="col-wide">Almacén Conecta Calle 80</td>
-                                </tr>
-                                <tr data-category="Teclado" data-status="dañado">
-                                    <td class="muted">5</td>
-                                    <td><a class="row-link" href="details.html">Teclado</a> <span class="cell-sub">Combo teclado y mouse</span></td>
-                                    <td>Teclado</td>
-                                    <td>—</td>
-                                    <td>Janus <span class="cell-sub">KY-K841</span></td>
-                                    <td><span class="badge" data-status="dañado">Dañado</span></td>
-                                    <td class="num">1 unidad</td>
-                                    <td class="col-wide">Almacén Conecta Calle 80</td>
-                                </tr>
-                                <tr data-category="Mouse" data-status="de baja" class="row-off">
-                                    <td class="muted">6</td>
-                                    <td><a class="row-link" href="details.html">Mouse</a></td>
-                                    <td>Mouse</td>
-                                    <td>—</td>
-                                    <td>Genius <span class="cell-sub">DX-110</span></td>
-                                    <td><span class="badge" data-status="de baja">De baja</span></td>
-                                    <td class="num">0 unidad</td>
-                                    <td class="col-wide">Almacén Conecta Calle 80</td>
-                                </tr>
-                                <tr data-category="Cable de video" data-status="operativo">
-                                    <td class="muted">7</td>
-                                    <td><a class="row-link" href="details.html">Cable HDMI</a> <span class="cell-sub">HDMI</span></td>
-                                    <td>Cable de video</td>
-                                    <td>—</td>
-                                    <td>—</td>
-                                    <td><span class="badge" data-status="operativo">Operativo</span></td>
-                                    <td class="num">4 unidad <span class="badge badge-warn">Bajo</span></td>
-                                    <td class="col-wide">Almacén Conecta Calle 80</td>
-                                </tr>
-                                <tr data-category="Amarre" data-status="operativo">
-                                    <td class="muted">8</td>
-                                    <td><a class="row-link" href="details.html">Amarres plásticos</a></td>
-                                    <td>Amarre</td>
-                                    <td>—</td>
-                                    <td>—</td>
-                                    <td><span class="badge" data-status="operativo">Operativo</span></td>
-                                    <td class="num">2 bolsa</td>
-                                    <td class="col-wide">Almacén Conecta Calle 80</td>
-                                </tr>
+                                {% for asset in assets: %}
+                                    <tr data-category="Torre" data-status="operativo">
+                                        <td class="muted">{{asset["id"]}} </td>
+                                        <td><a class="row-link" href="details.html">{{ asset["name"] }} </a></td>
+                                        <td>{{ asset["category"] }} </td>
+                                        <td>{{ asset["serial"] }} </td>
+                                        <td>{{ asset["brand"] }} <span class="cell-sub"> {{ asset["model"] }} </span></td>
+                                        <td><span class="badge" data-status="operativo">{{asset["status"]}} </span></td>
+                                        <td class="num">
+                                            {{ asset["current_stock"] }} 
+                                            {{ "unidad" if asset["current_stock"] == 1 else "unidades" }}
+                                        </td>
+                                        <td class="col-wide">{{asset["location"]}} </td>
+                                    </tr>
+                                {% endfor %}
                             </tbody>
                         </table>
                     </div>

@@ -1,7 +1,7 @@
 import os
 from dotenv import load_dotenv
 from flask import Flask, redirect, request, session,url_for
-from app.routers import auth,assets,dashboard,categories,locations,users,suppliers
+from app.routers import auth,assets,dashboard,categories,locations,users,suppliers,logs,transactions,variants
 
 load_dotenv()
 
@@ -30,6 +30,15 @@ app.register_blueprint(users.bp)
 
 #Routes Suppliers
 app.register_blueprint(suppliers.bp)
+
+#Routes Logs
+app.register_blueprint(logs.bp)
+
+#Routes Transactions
+app.register_blueprint(transactions.bp)
+
+#Routes Variants
+app.register_blueprint(variants.bp)
 
 @app.before_request
 def requireLogin():

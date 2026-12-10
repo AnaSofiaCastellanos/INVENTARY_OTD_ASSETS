@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividad | Gestión de Activos OTD</title>
+    <link rel="icon" type="image/png" href="../static/images/logo.png" sizes="16x16">
+    <link rel="stylesheet" href="../../static/css/form_access.css">
+    <link rel="stylesheet" href="../../static/css/theme.css">
+    <link rel="stylesheet" href="../../static/css/app.css">
+</head>
+<body class="app-body">
+    <div class="app-shell" id="appShell">
+        <aside class="app-sidebar" id="appSidebar">
+            <a class="app-brand" href="/dashboard">
+                <img class="app-brand-logo" src="../static/images/logo.png" alt="Logo" onerror="this.style.display='none'">
+                <span class="app-brand-name">Gestión de Activos OTD</span>
+            </a>
+            <nav class="app-nav" aria-label="Secciones">
+                <a href="/dashboard">Inicio</a>
+                <a href="/assets">Activos</a>
+                <a href="/categories">Categorías</a>
+                <a href="/variants">Variantes</a>
+                <a href="/transactions">Transacciones</a>
+                <a href="/locations" >Ubicaciones</a>
+                <a href="/suppliers">Proveedores</a>
+                <a href="/users">Usuarios</a>
+                <a href="/logs"  class="active" aria-current="page">Actividad</a>
+            </nav>
+            <div class="app-sidebar-footer">
+                <a href="/logout">Cerrar sesión</a>
+            </div>
+        </aside>
+
+        <div class="nav-backdrop" id="navBackdrop"></div>
+
+        <div class="app-main">
+            <header class="app-topbar">
+                <button type="button" class="nav-toggle" id="navToggle" aria-controls="appSidebar" aria-expanded="false">Menú</button>
+                <div class="app-topbar-title">
+                    <h1>Actividad</h1>
+                    <p class="app-subtitle">Lo que cada usuario ha hecho en el sistema</p>
+                </div>
+            </header>
+
+            <main class="app-content">
+                <section class="card">
+                    <div class="toolbar" data-table-filter="logsTable">
+                        <input type="search" class="toolbar-search" placeholder="Buscar por usuario o acción" aria-label="Buscar en la actividad" data-filter-text>
+                        <select aria-label="Filtrar por tabla" data-filter-col="table" data-autofill>
+                            <option value="">Todas las tablas</option>
+                        </select>
+                        <span class="toolbar-count" data-filter-count></span>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="table" id="logsTable">
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Usuario</th>
+                                    <th>Acción</th>
+                                    <th>Tabla</th>
+                                    <th class="num">Registro n.º</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Filas de ejemplo: aquí van los registros reales de la tabla logs. -->
+                                <tr data-table="transactions">
+                                    <td class="muted nowrap">2026-12-09 15:20</td>
+                                    <td>Usuario Administrador</td>
+                                    <td><strong>Crear</strong></td>
+                                    <td>transactions</td>
+                                    <td class="num">5</td>
+                                </tr>
+                                <tr data-table="assets">
+                                    <td class="muted nowrap">2026-12-09 14:10</td>
+                                    <td>Usuario Operador</td>
+                                    <td><strong>Editar</strong></td>
+                                    <td>assets</td>
+                                    <td class="num">1</td>
+                                </tr>
+                                <tr data-table="">
+                                    <td class="muted nowrap">2026-12-09 08:02</td>
+                                    <td>Usuario Operador</td>
+                                    <td><strong>Iniciar sesión</strong></td>
+                                    <td>—</td>
+                                    <td class="num">—</td>
+                                </tr>
+                                <tr data-table="users">
+                                    <td class="muted nowrap">2026-12-08 17:45</td>
+                                    <td>Usuario Administrador</td>
+                                    <td><strong>Crear</strong></td>
+                                    <td>users</td>
+                                    <td class="num">4</td>
+                                </tr>
+                                <tr data-table="assets">
+                                    <td class="muted nowrap">2026-12-08 11:25</td>
+                                    <td>Usuario Administrador</td>
+                                    <td><strong>Editar</strong></td>
+                                    <td>assets</td>
+                                    <td class="num">3</td>
+                                </tr>
+                                <tr data-table="variants">
+                                    <td class="muted nowrap">2026-12-05 09:30</td>
+                                    <td>Usuario Administrador</td>
+                                    <td><strong>Eliminar</strong></td>
+                                    <td>variants</td>
+                                    <td class="num">19</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="empty-note table-empty" data-filter-empty="logsTable" hidden>Ningún registro coincide con la búsqueda.</p>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="../../static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Variantes | Gestión de Activos OTD</title>
+    <link rel="icon" type="image/png" href="../static/images/logo.png" sizes="16x16">
+    <link rel="stylesheet" href="../../static/css/form_access.css">
+    <link rel="stylesheet" href="../../static/css/theme.css">
+    <link rel="stylesheet" href="../../static/css/app.css">
+</head>
+<body class="app-body">
+    <div class="app-shell" id="appShell">
+        <aside class="app-sidebar" id="appSidebar">
+            <a class="app-brand" href="/dashboard">
+                <img class="app-brand-logo" src="../static/images/logo.png" alt="Logo" onerror="this.style.display='none'">
+                <span class="app-brand-name">Gestión de Activos OTD</span>
+            </a>
+            <nav class="app-nav" aria-label="Secciones">
+                <a href="/dashboard">Inicio</a>
+                <a href="/assets">Activos</a>
+                <a href="/categories">Categorías</a>
+                <a href="/variants" class="active" aria-current="page">Variantes</a>
+                <a href="/transactions">Transacciones</a>
+                <a href="/locations">Ubicaciones</a>
+                <a href="/suppliers">Proveedores</a>
+                <a href="/users">Usuarios</a>
+                <a href="/logs">Actividad</a>
+            </nav>
+            <div class="app-sidebar-footer">
+                <a href="/logout">Cerrar sesión</a>
+            </div>
+        </aside>
+
+        <div class="nav-backdrop" id="navBackdrop"></div>
+
+        <div class="app-main">
+            <header class="app-topbar">
+                <button type="button" class="nav-toggle" id="navToggle" aria-controls="appSidebar" aria-expanded="false">Menú</button>
+                <div class="app-topbar-title">
+                    <h1>Variantes</h1>
+                    <p class="app-subtitle">Tipos dentro de una categoría, como HDMI o VGA en los cables de video</p>
+                </div>
+                <div class="app-topbar-actions">
+                    <a class="btn btn-primary" href="/variants/create">Nueva variante</a>
+                </div>
+            </header>
+
+            <main class="app-content">
+                <section class="card">
+                    <div class="toolbar" data-table-filter="variantsTable">
+                        <input type="search" class="toolbar-search" placeholder="Buscar variante" aria-label="Buscar variante" data-filter-text>
+                        <select aria-label="Filtrar por categoría" data-filter-col="category" data-autofill>
+                            <option value="">Todas las categorías</option>
+                        </select>
+                        <span class="toolbar-count" data-filter-count></span>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="table" id="variantsTable">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Nombre</th>
+                                    <th>Categoría</th>
+                                    <th class="num">Activos</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Filas de ejemplo: aquí van los registros reales de la tabla variants. -->
+                                <tr data-category="Cable de red">
+                                    <td class="muted">15</td>
+                                    <td><strong>Fibra óptica LC-LC</strong></td>
+                                    <td>Cable de red</td>
+                                    <td class="num">1</td>
+                                </tr>
+                                <tr data-category="Cable de red">
+                                    <td class="muted">9</td>
+                                    <td><strong>RJ45</strong></td>
+                                    <td>Cable de red</td>
+                                    <td class="num">2</td>
+                                </tr>
+                                <tr data-category="Cable de video">
+                                    <td class="muted">3</td>
+                                    <td><strong>DisplayPort</strong></td>
+                                    <td>Cable de video</td>
+                                    <td class="num">1</td>
+                                </tr>
+                                <tr data-category="Cable de video">
+                                    <td class="muted">2</td>
+                                    <td><strong>HDMI</strong></td>
+                                    <td>Cable de video</td>
+                                    <td class="num">3</td>
+                                </tr>
+                                <tr data-category="Cable de video">
+                                    <td class="muted">1</td>
+                                    <td><strong>VGA</strong></td>
+                                    <td>Cable de video</td>
+                                    <td class="num">3</td>
+                                </tr>
+                                <tr data-category="Hardware">
+                                    <td class="muted">16</td>
+                                    <td><strong>Audífonos de agentes</strong></td>
+                                    <td>Hardware</td>
+                                    <td class="num">1</td>
+                                </tr>
+                                <tr data-category="Teclado">
+                                    <td class="muted">10</td>
+                                    <td><strong>Combo teclado y mouse</strong></td>
+                                    <td>Teclado</td>
+                                    <td class="num">1</td>
+                                </tr>
+                                <tr data-category="Teclado">
+                                    <td class="muted">11</td>
+                                    <td><strong>Inalámbrico</strong></td>
+                                    <td>Teclado</td>
+                                    <td class="num">1</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="empty-note table-empty" data-filter-empty="variantsTable" hidden>Ninguna variante coincide con la búsqueda.</p>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="../../static/js/app.js"></script>
+</body>
+</html>

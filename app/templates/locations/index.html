@@ -17,12 +17,15 @@
                 <span class="app-brand-name">Gestión de Activos OTD</span>
             </a>
             <nav class="app-nav" aria-label="Secciones">
-                <a href="/dashboard" >Inicio</a>
+                <a href="/dashboard">Inicio</a>
                 <a href="/assets">Activos</a>
-                <a href="/categories" >Categorías</a>
-                <a href="/locations" class="active" aria-current="page">Ubicaciones</a>
+                <a href="/categories">Categorías</a>
+                <a href="/variants">Variantes</a>
+                <a href="/transactions">Transacciones</a>
+                <a href="/locations"  class="active" aria-current="page">Ubicaciones</a>
                 <a href="/suppliers">Proveedores</a>
                 <a href="/users">Usuarios</a>
+                <a href="/logs">Actividad</a>
             </nav>
             <div class="app-sidebar-footer">
                 <a href="/logout">Cerrar sesión</a>
@@ -51,16 +54,19 @@
                                 <tr>
                                     <th>#</th>
                                     <th>Nombre</th>
+                                    <th>Dirección</th>
                                     <th class="num">Activos</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <!-- Filas de ejemplo: aquí van los registros reales. -->
+                                {% for location in locations: %}
                                 <tr>
-                                    <td class="muted">1</td>
-                                    <td><strong>Almacén Conecta Calle 80</strong></td>
-                                    <td class="num">8</td>
+                                    <td class="muted">{{location["id"]}} </td>
+                                    <td><strong>{{location["name"]}}</strong></td>
+                                    <td class="muted">{{location["address"] or "—"}}</td>
+                                    <td class="num">{{location["address"]}} </td>
                                 </tr>
+                                {% endfor %}
                             </tbody>
                         </table>
                     </div>
