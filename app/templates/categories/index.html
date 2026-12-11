@@ -61,6 +61,7 @@
                                     <th>Forma de control</th>
                                     <th class="num">Activos</th>
                                     <th>Estado</th>
+                                    <th class="actions">Acciones</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -68,13 +69,27 @@
                                 <tr>
                                     <td class="muted">{{ category["id"] }}</td>
                                     <td><strong>{{ category["name"] }}</strong></td>
-                                    <td>{{ category["control"] }}</td>
+                                    <td>{{ category["control"].capitalize() }}</td>
                                     <td class="num">{{category["total_assets"]}} </td>
                                     {% if category["active"] == 1 %}
                                         <td><span class="badge badge-ok"> Activo</span></td>
                                     {% else %}
                                         <td><span class="badge badge-error"> Inactivo</span></td>
                                     {% endif %}
+                                    <td class="actions">
+                                        <div class="row-actions">
+                                            <a class="btn btn-sm btn-secondary" href="/categories/edit/{{ category['id'] }}">Editar</a>
+                                            {% if category["active"] == 1 %}
+                                                <form method="POST" action="/categories/deactivate/{{ category['id'] }}" onsubmit="return confirm('¿Inactivar esta categoría?')">
+                                                    <button type="submit" class="btn btn-sm btn-danger">Inactivar</button>
+                                                </form>
+                                            {% else %}
+                                                <form method="POST" action="/categories/activate/{{ category['id'] }}">
+                                                    <button type="submit" class="btn btn-sm btn-success">Activar</button>
+                                                </form>
+                                            {% endif %}
+                                        </div>
+                                    </td>
                                 </tr>
                             {% endfor %}    
                             </tbody>

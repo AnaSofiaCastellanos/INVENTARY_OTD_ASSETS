@@ -15,7 +15,7 @@ status = {
 
 @bp.route("/assets")
 def showPage():
-    assets=AssetModel.getAll()
+    assets=AssetModel.getActive()
     return render_template("assets/index.html",assets=assets, categories=categories, status=status)
 
 @bp.route("/assets/create")

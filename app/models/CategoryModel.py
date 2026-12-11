@@ -17,7 +17,7 @@ class CategoryModel:
     def getAllCategories():
         conn = connect()
         try:
-            categories = conn.execute(SELECT_CATEGORY + " GROUP BY c.id ORDER BY c.name ASC")
+            categories = conn.execute(SELECT_CATEGORY + " GROUP BY c.id ORDER BY c.id ASC")
             return categories.fetchall()
         except sqlite3.Error as error:
             print("Description error: ", error)
@@ -38,11 +38,11 @@ class CategoryModel:
             conn.close()
 
     @staticmethod
-    def getCategoryByActive(active:bool):
+    def getCategoryByActive():
         conn = connect()
         try:
             categories = conn.execute(
-                SELECT_CATEGORY + " WHERE c.active = ? GROUP BY c.id ORDER BY c.name ASC", (active,))
+                SELECT_CATEGORY + " WHERE c.active = 1 GROUP BY c.id ORDER BY c.name ASC")
             return categories.fetchall()
         except sqlite3.Error as error:
             print("Description error: ", error)

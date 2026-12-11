@@ -115,6 +115,17 @@
     border: 1px solid var(--border);
 }
 .app-body .btn-secondary:hover { background: var(--bg); }
+
+/* Botones pequeños, para las filas de una tabla */
+.app-body .btn-sm { padding: 6px 12px; border-radius: 6px; font-size: 0.82rem; }
+
+/* Inactivar o eliminar */
+.app-body .btn-danger { background: var(--card); color: #b91c1c; border: 1px solid #fecaca; }
+.app-body .btn-danger:hover { background: #fef2f2; border-color: #fca5a5; }
+
+/* Volver a activar */
+.app-body .btn-success { background: var(--card); color: #166534; border: 1px solid #bbf7d0; }
+.app-body .btn-success:hover { background: #f0fdf4; border-color: #86efac; }
 .app-body .btn:focus-visible,
 .app-nav a:focus-visible,
 .row-link:focus-visible,
@@ -212,6 +223,11 @@
 .table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .table .row-off td { color: var(--muted); }
 .table .col-wide { min-width: 170px; }
+
+/* Columna de acciones: los botones de cada fila, pegados a la derecha */
+.table .actions { width: 1%; text-align: right; white-space: nowrap; }
+.row-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.row-actions form { margin: 0; }
 
 .muted { color: var(--muted); }
 .nowrap { white-space: nowrap; }
@@ -512,6 +528,7 @@
         text-transform: uppercase;
     }
     .table.table-cards td:not([data-label]) { text-align: left; }
+    .table.table-cards td.actions { width: auto; padding-top: 8px; }
 
     /* Si app.js no alcanzó a preparar la tabla, se desplaza hacia los lados */
     .table:not(.table-cards) { min-width: 620px; }

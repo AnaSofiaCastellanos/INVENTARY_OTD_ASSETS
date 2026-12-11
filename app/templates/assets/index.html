@@ -53,7 +53,7 @@
                         <select aria-label="Filtrar por categoría" data-filter-col="category">
                             <option value="">Todas las categorías</option>
                             {% for category in categories: %}
-                                <option value="{{category['id']}}">{{category["name"]}} </option>
+                                <option value="{{category['name']}}">{{category["name"]}} </option>
                             {% endfor %}
                         </select>
                         <select aria-label="Filtrar por estado" data-filter-col="status">
@@ -76,22 +76,37 @@
                                     <th>Estado</th>
                                     <th class="num">Stock</th>
                                     <th class="col-wide">Ubicación</th>
+                                    <th class="actions">Acciones</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {% for asset in assets: %}
-                                    <tr data-category="Torre" data-status="operativo">
+                                    <tr data-category="{{ asset['category'] }}" data-status="{{ asset['status'] }}">
                                         <td class="muted">{{asset["id"]}} </td>
                                         <td><a class="row-link" href="/assets/details/{{asset['id'] }}">{{ asset["name"] }} </a></td>
                                         <td>{{ asset["category"] }} </td>
                                         <td>{{ asset["serial"] }} </td>
                                         <td>{{ asset["brand"] }} <span class="cell-sub"> {{ asset["model"] }} </span></td>
-                                        <td><span class="badge" data-status="operativo">{{asset["status"].capitalize()}} </span></td>
+                                        <td><span class="badge" data-status="{{asset['status']}}">{{asset["status"].capitalize()}} </span></td>
                                         <td class="num">
                                             {{ asset["current_stock"] }} 
                                             {{ "unidad" if asset["current_stock"] == 1 else "unidades" }}
                                         </td>
                                         <td class="col-wide">{{asset["location"]}} </td>
+                                        <td class="actions">
+                                            <div class="row-actions">
+                                                <a class="btn btn-sm btn-secondary" href="/assets/edit/{{ asset['id'] }}">Editar</a>
+                                                {% if asset["active"] == 1 %}
+                                                    <form method="POST" action="/assets/deactivate/{{ asset['id'] }}" onsubmit="return confirm('¿Inactivar este activo?')">
+                                                        <button type="submit" class="btn btn-sm btn-danger">Inactivar</button>
+                                                    </form>
+                                                {% else %}
+                                                    <form method="POST" action="/assets/activate/{{ asset['id'] }}">
+                                                        <button type="submit" class="btn btn-sm btn-success">Activar</button>
+                                                    </form>
+                                                {% endif %}
+                                            </div>
+                                        </td>
                                     </tr>
                                 {% endfor %}
                             </tbody>

@@ -5,7 +5,7 @@ bp=Blueprint("categories",__name__)
 
 @bp.route("/categories")
 def showPage():
-    categories = CategoryModel.getAllCategories()
+    categories = CategoryModel.getCategoryByActive()
     return render_template("categories/index.html", categories=categories)
 
 @bp.route("/categories/create")

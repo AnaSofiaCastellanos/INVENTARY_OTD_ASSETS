@@ -96,6 +96,84 @@ class AssetModel:
         finally:
             conn.close()
 
+    @staticmethod
+    def countAssets(total_assets:bool=None, functional_status:bool=None, damaged_status:bool=None, repair_status:bool=None,on_leave_status:bool=None, current_stock:bool=None, out_stock:bool=None, min_stock:bool=None, id: int = None):
+        conn = connect()
+        try:
+            if id is not None: 
+                params=(id,)
+                if(total_assets):
+                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE location_id = ? AND active=1"
+
+                if(functional_status):
+                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE location_id = ? AND status='operativo' AND active=1"
+
+                if(damaged_status):
+                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE location_id = ? AND  status='dañado' AND active=1"
+
+                if(repair_status):
+                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE location_id = ? AND status='en reparación' AND active=1"
+
+                if(on_leave_status):
+                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE location_id = ? AND status='de baja' AND active=1"
+
+                if(current_stock):
+                    query = "SELECT COALESCE(SUM(current_stock), 0) AS total_assets FROM assets WHERE location_id = ? AND active=1"
+
+                if(out_stock):
+                    query = "SELECT COUNT(id) AS total_assetsFROM assets WHERE location_id = ? AND current_stock<=0 AND active=1"
+
+                if(min_stock):
+                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE location_id = ? AND current_stock<min_stock AND active=1"
+
+            else:
+                params=()
+                if(total_assets):
+                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE active=1"
+                
+                if(functional_status):
+                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE status='operativo' AND active=1"
+                
+                if(damaged_status):
+                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE status='dañado' AND active=1"
+                
+                if(repair_status):
+                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE status='en reparación' AND active=1"
+
+                if(on_leave_status):
+                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE status='de baja' AND active=1"
+                
+                if(current_stock):
+                    query = "SELECT COALESCE(SUM(current_stock), 0) AS total_assetsFROM assets WHERE active=1"
+                
+                if(out_stock):
+                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE current_stock<=0 AND active=1"
+                
+                if(min_stock):
+                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE current_stock<min_stock AND active=1"
+
+            row = conn.execute(query, params).fetchone()
+            return row["total_assets"]
+        except sqlite3.Error as error:
+            print("Description error: ", error)
+            return None
+        finally:
+            conn.close()
+
+    @staticmethod
+    def getBelowMinStock():
+        conn = connect()
+        try:
+            assets = conn.execute(
+                "SELECT id, name, current_stock, min_stock FROM assets"
+                " WHERE current_stock < min_stock AND active = 1"
+                " ORDER BY name ASC")
+            return assets.fetchall()
+        except sqlite3.Error as error:
+            print("Description error: ", error)
+            return []
+        finally:
+            conn.close()
         
 
         

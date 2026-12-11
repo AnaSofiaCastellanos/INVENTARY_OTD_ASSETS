@@ -6,7 +6,7 @@ bp=Blueprint("locations", __name__)
 
 @bp.route("/locations")
 def showPage():
-    locations=LocationModel.getAll()
+    locations=LocationModel.getActive()
     return render_template("locations/index.html", locations=locations)
 
 @bp.route("/locations/create")

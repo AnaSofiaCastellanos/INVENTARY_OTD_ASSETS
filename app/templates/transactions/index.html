@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Actividad | Gestión de Activos OTD</title>
+    <title>Transacciones | Gestión de Activos OTD</title>
     <link rel="icon" type="image/png" href="../static/images/logo.png" sizes="16x16">
     <link rel="stylesheet" href="../../static/css/form_access.css">
     <link rel="stylesheet" href="../../static/css/theme.css">
@@ -38,79 +38,158 @@
             <header class="app-topbar">
                 <button type="button" class="nav-toggle" id="navToggle" aria-controls="appSidebar" aria-expanded="false">Menú</button>
                 <div class="app-topbar-title">
-                    <h1>Actividad</h1>
-                    <p class="app-subtitle">Lo que cada usuario ha hecho en el sistema</p>
+                    <h1>Transacciones</h1>
+                    <p class="app-subtitle">Entradas, salidas y cambios de los activos</p>
                 </div>
             </header>
 
             <main class="app-content">
                 <section class="card">
-                    <div class="toolbar" data-table-filter="logsTable">
-                        <input type="search" class="toolbar-search" placeholder="Buscar por usuario o acción" aria-label="Buscar en la actividad" data-filter-text>
-                        <select aria-label="Filtrar por tabla" data-filter-col="table" data-autofill>
-                            <option value="">Todas las tablas</option>
+                    <div class="card-header">
+                        <h2>Movimientos de stock</h2>
+                    </div>
+                    <div class="toolbar" data-table-filter="transactionsTable">
+                        <input type="search" class="toolbar-search" placeholder="Buscar por activo, usuario o nota" aria-label="Buscar movimientos" data-filter-text>
+                        <select aria-label="Filtrar por tipo" data-filter-col="type" data-autofill>
+                            <option value="">Todos los tipos</option>
                         </select>
                         <span class="toolbar-count" data-filter-count></span>
                     </div>
                     <div class="table-wrap">
-                        <table class="table" id="logsTable">
+                        <table class="table table-wide" id="transactionsTable">
                             <thead>
                                 <tr>
                                     <th>Fecha</th>
+                                    <th>Activo</th>
+                                    <th>Tipo</th>
+                                    <th class="num">Cantidad</th>
                                     <th>Usuario</th>
-                                    <th>Acción</th>
-                                    <th>Tabla</th>
-                                    <th class="num">Registro n.º</th>
+                                    <th>Proveedor</th>
+                                    <th class="col-wide">Nota</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <!-- Filas de ejemplo: aquí van los registros reales de la tabla logs. -->
-                                <tr data-table="transactions">
+                                <!-- Filas de ejemplo: aquí van los registros reales de la tabla transactions. -->
+                                <tr data-type="entrada">
                                     <td class="muted nowrap">2026-12-09 15:20</td>
-                                    <td>Usuario Administrador</td>
-                                    <td><strong>Crear</strong></td>
-                                    <td>transactions</td>
-                                    <td class="num">5</td>
-                                </tr>
-                                <tr data-table="assets">
-                                    <td class="muted nowrap">2026-12-09 14:10</td>
-                                    <td>Usuario Operador</td>
-                                    <td><strong>Editar</strong></td>
-                                    <td>assets</td>
-                                    <td class="num">1</td>
-                                </tr>
-                                <tr data-table="">
-                                    <td class="muted nowrap">2026-12-09 08:02</td>
-                                    <td>Usuario Operador</td>
-                                    <td><strong>Iniciar sesión</strong></td>
-                                    <td>—</td>
-                                    <td class="num">—</td>
-                                </tr>
-                                <tr data-table="users">
-                                    <td class="muted nowrap">2026-12-08 17:45</td>
-                                    <td>Usuario Administrador</td>
-                                    <td><strong>Crear</strong></td>
-                                    <td>users</td>
+                                    <td>Cartucho de tóner <span class="cell-sub">HP</span></td>
+                                    <td><span class="badge" data-type="entrada">Entrada</span></td>
                                     <td class="num">4</td>
-                                </tr>
-                                <tr data-table="assets">
-                                    <td class="muted nowrap">2026-12-08 11:25</td>
                                     <td>Usuario Administrador</td>
-                                    <td><strong>Editar</strong></td>
-                                    <td>assets</td>
+                                    <td>Proveedor de ejemplo</td>
+                                    <td class="col-wide">Compra del mes.</td>
+                                </tr>
+                                <tr data-type="salida">
+                                    <td class="muted nowrap">2026-12-09 10:05</td>
+                                    <td>Cable de red largo</td>
+                                    <td><span class="badge" data-type="salida">Salida</span></td>
+                                    <td class="num">2</td>
+                                    <td>Usuario Operador</td>
+                                    <td>—</td>
+                                    <td class="col-wide">Puestos nuevos de la sala 2.</td>
+                                </tr>
+                                <tr data-type="salida">
+                                    <td class="muted nowrap">2026-12-08 16:40</td>
+                                    <td>Soporte de monitor</td>
+                                    <td><span class="badge" data-type="salida">Salida</span></td>
                                     <td class="num">3</td>
+                                    <td>Usuario Operador</td>
+                                    <td>—</td>
+                                    <td class="col-wide">Estaciones 14 a 16.</td>
                                 </tr>
-                                <tr data-table="variants">
-                                    <td class="muted nowrap">2026-12-05 09:30</td>
+                                <tr data-type="ajuste">
+                                    <td class="muted nowrap">2026-12-08 09:15</td>
+                                    <td>Espiral plástico <span class="cell-sub">Adler</span></td>
+                                    <td><span class="badge" data-type="ajuste">Ajuste</span></td>
+                                    <td class="num">-1</td>
                                     <td>Usuario Administrador</td>
-                                    <td><strong>Eliminar</strong></td>
-                                    <td>variants</td>
-                                    <td class="num">19</td>
+                                    <td>—</td>
+                                    <td class="col-wide">Diferencia en el conteo físico.</td>
+                                </tr>
+                                <tr data-type="entrada">
+                                    <td class="muted nowrap">2026-12-05 11:30</td>
+                                    <td>Soporte de monitor</td>
+                                    <td><span class="badge" data-type="entrada">Entrada</span></td>
+                                    <td class="num">10</td>
+                                    <td>Usuario Administrador</td>
+                                    <td>Proveedor de ejemplo</td>
+                                    <td class="col-wide">—</td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
-                    <p class="empty-note table-empty" data-filter-empty="logsTable" hidden>Ningún registro coincide con la búsqueda.</p>
+                    <p class="empty-note table-empty" data-filter-empty="transactionsTable" hidden>Ningún movimiento coincide con la búsqueda.</p>
+                </section>
+
+                <section class="card">
+                    <div class="card-header">
+                        <h2>Cambios de estado y ubicación</h2>
+                    </div>
+                    <div class="toolbar" data-table-filter="historyTable">
+                        <input type="search" class="toolbar-search" placeholder="Buscar por activo, ubicación o usuario" aria-label="Buscar cambios" data-filter-text>
+                        <select aria-label="Filtrar por estado" data-filter-col="status" data-autofill>
+                            <option value="">Todos los estados</option>
+                        </select>
+                        <span class="toolbar-count" data-filter-count></span>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="table table-wide" id="historyTable">
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Activo</th>
+                                    <th>Estado</th>
+                                    <th>Ubicación</th>
+                                    <th>Usuario</th>
+                                    <th class="col-wide">Nota</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Filas de ejemplo: aquí van los registros reales de la tabla asset_history. -->
+                                <tr data-status="operativo">
+                                    <td class="muted nowrap">2026-12-09 14:10</td>
+                                    <td>Torre <span class="cell-sub">HP ProDesk 400 G4 · MXL1234ABC</span></td>
+                                    <td><span class="badge" data-status="operativo">Operativo</span></td>
+                                    <td>Sala de operación, piso 2</td>
+                                    <td>Usuario Operador</td>
+                                    <td class="col-wide">Reemplazo del equipo de la estación 14.</td>
+                                </tr>
+                                <tr data-status="en reparación">
+                                    <td class="muted nowrap">2026-12-08 11:25</td>
+                                    <td>Monitor <span class="cell-sub">Dell E2216H · CN0ABC123</span></td>
+                                    <td><span class="badge" data-status="en reparación">En reparación</span></td>
+                                    <td>Almacén Conecta Calle 80</td>
+                                    <td>Usuario Administrador</td>
+                                    <td class="col-wide">No enciende; se envía a revisión.</td>
+                                </tr>
+                                <tr data-status="operativo">
+                                    <td class="muted nowrap">2026-12-05 16:40</td>
+                                    <td>Torre <span class="cell-sub">HP ProDesk 400 G4 · MXL1234ABC</span></td>
+                                    <td><span class="badge" data-status="operativo">Operativo</span></td>
+                                    <td>Almacén Conecta Calle 80</td>
+                                    <td>Usuario Operador</td>
+                                    <td class="col-wide">Se cambió la fuente de poder.</td>
+                                </tr>
+                                <tr data-status="dañado">
+                                    <td class="muted nowrap">2026-12-04 13:50</td>
+                                    <td>Teclado <span class="cell-sub">Janus KY-K841</span></td>
+                                    <td><span class="badge" data-status="dañado">Dañado</span></td>
+                                    <td>Almacén Conecta Calle 80</td>
+                                    <td>Usuario Administrador</td>
+                                    <td class="col-wide">Teclas sueltas.</td>
+                                </tr>
+                                <tr data-status="de baja">
+                                    <td class="muted nowrap">2026-12-03 09:00</td>
+                                    <td>Mouse <span class="cell-sub">Genius DX-110</span></td>
+                                    <td><span class="badge" data-status="de baja">De baja</span></td>
+                                    <td>Almacén Conecta Calle 80</td>
+                                    <td>Usuario Administrador</td>
+                                    <td class="col-wide">No tiene arreglo.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="empty-note table-empty" data-filter-empty="historyTable" hidden>Ningún cambio coincide con la búsqueda.</p>
                 </section>
             </main>
         </div>

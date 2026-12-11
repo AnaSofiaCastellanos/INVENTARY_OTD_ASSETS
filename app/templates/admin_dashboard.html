@@ -48,22 +48,44 @@
 
             <main class="app-content">
                 <section class="kpi-grid" aria-label="Cifras principales">
-                    <!-- Cifras de ejemplo. -->
                     <article class="kpi">
                         <p class="kpi-label">Activos registrados</p>
-                        <p class="kpi-value">8</p>
+                        <p class="kpi-value">{{total_assets}} </p>
                     </article>
+
                     <article class="kpi">
-                        <p class="kpi-label">Unidades en stock</p>
-                        <p class="kpi-value">11</p>
-                    </article>
+                        <p class="kpi-label">Funcionales</p>
+                        <p class="kpi-value">{{functional_status}} </p>
+                    </article> 
+
                     <article class="kpi">
                         <p class="kpi-label">Dañados</p>
-                        <p class="kpi-value">2</p>
+                        <p class="kpi-value">{{damaged_assets}} </p>
                     </article>
+
+                    <article class="kpi">
+                        <p class="kpi-label">En reparación</p>
+                        <p class="kpi-value"> {{repair_status}}</p>
+                    </article>
+
+                    <article class="kpi">
+                        <p class="kpi-label">Unidades en stock</p>
+                        <p class="kpi-value">{{current_stock_assets}}</p>
+                    </article>
+
+                    <article class="kpi">
+                        <p class="kpi-label">Unidades sin stock</p>
+                        <p class="kpi-value">{{out_stock}}</p>
+                    </article>
+
                     <article class="kpi">
                         <p class="kpi-label">Bajo el stock mínimo</p>
-                        <p class="kpi-value">1</p>
+                        <p class="kpi-value">{{min_stock_assets}} </p>
+                    </article>
+
+                    <article class="kpi">
+                        <p class="kpi-label">Movimientos del día</p>
+                        <p class="kpi-value"></p>
                     </article>
                 </section>
 
@@ -75,37 +97,13 @@
                         </div>
                         <div class="card-body">
                             <ul class="bar-list">
-                                <!-- Datos de ejemplo. -->
+                                {% for category in categories %}
                                 <li>
-                                    <span class="bar-name">Torre</span>
-                                    <span class="bar" aria-hidden="true"><span style="width: 100.0%"></span></span>
-                                    <span class="bar-value">2</span>
+                                    <span class="bar-name">{{ category["name"] }}</span>
+                                    <span class="bar" aria-hidden="true"><span style="width: {{ (category['total_assets'] / max_total * 100) | round(1) }}%"></span></span>
+                                    <span class="bar-value">{{ category["total_assets"] }}</span>
                                 </li>
-                                <li>
-                                    <span class="bar-name">Teclado</span>
-                                    <span class="bar" aria-hidden="true"><span style="width: 100.0%"></span></span>
-                                    <span class="bar-value">2</span>
-                                </li>
-                                <li>
-                                    <span class="bar-name">Monitor</span>
-                                    <span class="bar" aria-hidden="true"><span style="width: 50.0%"></span></span>
-                                    <span class="bar-value">1</span>
-                                </li>
-                                <li>
-                                    <span class="bar-name">Mouse</span>
-                                    <span class="bar" aria-hidden="true"><span style="width: 50.0%"></span></span>
-                                    <span class="bar-value">1</span>
-                                </li>
-                                <li>
-                                    <span class="bar-name">Cable de video</span>
-                                    <span class="bar" aria-hidden="true"><span style="width: 50.0%"></span></span>
-                                    <span class="bar-value">1</span>
-                                </li>
-                                <li>
-                                    <span class="bar-name">Amarre</span>
-                                    <span class="bar" aria-hidden="true"><span style="width: 50.0%"></span></span>
-                                    <span class="bar-value">1</span>
-                                </li>
+                                {% endfor %}
                             </ul>
                         </div>
                     </section>
@@ -117,16 +115,14 @@
                             </div>
                             <div class="card-body">
                                 <ul class="status-list">
-                                    <!-- Datos de ejemplo. -->
-                                    <li><span class="badge" data-status="operativo">Operativo</span> <strong>4</strong></li>
-                                    <li><span class="badge" data-status="dañado">Dañado</span> <strong>2</strong></li>
-                                    <li><span class="badge" data-status="en reparación">En reparación</span> <strong>1</strong></li>
-                                    <li><span class="badge" data-status="de baja">De baja</span> <strong>1</strong></li>
+                                    {% for value, label in status.items() %}
+                                        <li><span class="badge" data-status="{{value}}">{{value | capitalize }}</span><strong>{{label}}</strong></li>
+                                    {% endfor %}
                                 </ul>
                             </div>
                         </section>
                         <section class="card">
-                            <div class="card-header">
+                            <div class="card-header"
                                 <h2>Bajo el stock mínimo</h2>
                             </div>
                             <div class="table-wrap">
@@ -139,12 +135,15 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <!-- Filas de ejemplo: aquí van los registros reales. -->
-                                        <tr>
-                                            <td><a class="row-link" href="assets/details.html">Cable HDMI</a></td>
-                                            <td class="num">4</td>
-                                            <td class="num">10</td>
-                                        </tr>
+                                        {% for ms_asset in min_stock %}
+                                            <tr>
+                                                <td><a class="row-link" href="/assets/details/{{ ms_asset['id'] }}">{{ ms_asset["name"] }}</a></td>
+                                                <td class="num">{{ ms_asset["current_stock"] }}</td>
+                                                <td class="num">{{ ms_asset["min_stock"] }}</td>
+                                            </tr>
+                                            {% else %}
+                                            <tr><td colspan="3" class="muted">Ningún activo está bajo el mínimo.</td></tr>
+                                        {% endfor %}
                                     </tbody>
                                 </table>
                             </div>
@@ -155,7 +154,7 @@
                 <section class="card">
                     <div class="card-header">
                         <h2>Últimos registros</h2>
-                        <a class="card-link" href="assets/index.html">Ver todos</a>
+                        <a class="card-link" href="/assets">Ver todos</a>
                     </div>
                     <div class="table-wrap">
                         <table class="table">

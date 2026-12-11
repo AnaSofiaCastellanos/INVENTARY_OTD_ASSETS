@@ -62,6 +62,7 @@
                                     <th>Rol</th>
                                     <th>Estado</th>
                                     <th>Creado</th>
+                                    <th class="actions">Acciones</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -81,6 +82,20 @@
                                     <td><span class="badge badge-error">Inactivo</span></td>
                                     {% endif %}
                                     <td class="muted nowrap">{{ user["created_at"].strftime("%d/%m/%Y %H:%M:%S") }}</td>
+                                    <td class="actions">
+                                        <div class="row-actions">
+                                            <a class="btn btn-sm btn-secondary" href="/users/edit/{{ user['id'] }}">Editar</a>
+                                            {% if user["active"] == 1 %}
+                                                <form method="POST" action="/users/deactivate/{{ user['id'] }}" onsubmit="return confirm('¿Inactivar este usuario?')">
+                                                    <button type="submit" class="btn btn-sm btn-danger">Inactivar</button>
+                                                </form>
+                                            {% else %}
+                                                <form method="POST" action="/users/activate/{{ user['id'] }}">
+                                                    <button type="submit" class="btn btn-sm btn-success">Activar</button>
+                                                </form>
+                                            {% endif %}
+                                        </div>
+                                    </td>
                                 </tr>
                                 {% endfor %}
                             </tbody>
