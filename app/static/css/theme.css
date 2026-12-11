@@ -31,3 +31,187 @@
 .form-group select:focus {
     box-shadow: 0 0 0 3px var(--focus-ring);
 }
+
+
+/* ---------- Tema claro / oscuro para las vistas internas ---------- */
+:root {
+    color-scheme: light;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --surface-hover: #f8fafc;
+    --table-head: #f8fafc;
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #111827;
+    --card: #1f2937;
+    --text: #e5e7eb;
+    --muted: #a1aab8;
+    --border: #374151;
+    --surface-hover: #273449;
+    --table-head: #273449;
+    --brand-soft: #303a50;
+    --link: #93c5fd;
+    --focus-ring: rgba(147, 197, 253, .3);
+}
+.app-body, .app-sidebar, .app-topbar, .app-content, .card, .kpi,
+.card-header, .toolbar, .table, .app-body input, .app-body select,
+.app-body textarea {
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+:root[data-theme="dark"] .app-body { background: var(--bg); color: var(--text); }
+:root[data-theme="dark"] .app-sidebar,
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .kpi { background: var(--card); }
+:root[data-theme="dark"] .app-brand,
+:root[data-theme="dark"] .app-topbar h1,
+:root[data-theme="dark"] .card-header h2,
+:root[data-theme="dark"] .kpi-value { color: var(--text); }
+:root[data-theme="dark"] .app-nav a:hover { background: var(--surface-hover); color: var(--text); }
+:root[data-theme="dark"] .app-nav a.active,
+:root[data-theme="dark"] .app-nav a.active:hover { background: var(--brand); color: #fff; }
+:root[data-theme="dark"] .card-header,
+:root[data-theme="dark"] .toolbar,
+:root[data-theme="dark"] .status-list li,
+:root[data-theme="dark"] .table td { border-color: var(--border); }
+:root[data-theme="dark"] .table th { background: var(--table-head); color: var(--muted); border-color: var(--border); }
+:root[data-theme="dark"] .table tbody tr:hover { background: var(--surface-hover); }
+:root[data-theme="dark"] .toolbar input,
+:root[data-theme="dark"] .toolbar select,
+:root[data-theme="dark"] .app-body input:not([type="checkbox"]):not([type="radio"]),
+:root[data-theme="dark"] .app-body select,
+:root[data-theme="dark"] .app-body textarea {
+    background: #111827;
+    color: var(--text);
+    border-color: var(--border);
+}
+:root[data-theme="dark"] .toolbar input::placeholder,
+:root[data-theme="dark"] .app-body input::placeholder,
+:root[data-theme="dark"] .app-body textarea::placeholder { color: #9ca3af; }
+:root[data-theme="dark"] .app-body .btn-secondary { background: var(--card); color: var(--text); border-color: var(--border); }
+:root[data-theme="dark"] .app-body .btn-secondary:hover { background: var(--surface-hover); }
+:root[data-theme="dark"] .badge { background: #374151; color: #e5e7eb; }
+:root[data-theme="dark"] .nav-backdrop { background: rgba(0,0,0,.62); }
+
+/* Control del tema */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+    font-size: .9rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.theme-toggle:hover { background: var(--brand-soft); }
+.theme-toggle:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+@media (max-width: 640px) {
+    .app-topbar { flex-wrap: wrap; }
+    .app-topbar-actions { flex-wrap: wrap; }
+    .theme-toggle-label { display: none; }
+}
+
+/* ==========================================================
+   MEJORAS VISUALES DEL TEMA OSCURO
+   Barras, menú lateral y estados del inventario
+   ========================================================== */
+
+:root[data-theme="dark"] {
+
+    /* Elemento seleccionado del menú lateral */
+    --nav-active-bg: #4f46e5;
+
+    /* Colores de las barras */
+    --chart-1: #818cf8;
+    --chart-2: #38bdf8;
+    --chart-3: #34d399;
+    --chart-4: #fbbf24;
+    --chart-5: #f472b6;
+    --chart-6: #a78bfa;
+}
+
+/* ---------- Menú lateral ---------- */
+
+:root[data-theme="dark"] .app-nav a.active,
+:root[data-theme="dark"] .app-nav a.active:hover {
+    background: var(--nav-active-bg);
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.3);
+}
+
+:root[data-theme="dark"] .app-nav a:hover:not(.active) {
+    background: #303d52;
+    color: #ffffff;
+}
+
+/* ---------- Barras de activos por categoría ---------- */
+
+:root[data-theme="dark"] .bar {
+    background: #111827;
+    height: 9px;
+}
+
+:root[data-theme="dark"] .bar-list li:nth-child(1) .bar span {
+    background: var(--chart-1);
+}
+
+:root[data-theme="dark"] .bar-list li:nth-child(2) .bar span {
+    background: var(--chart-2);
+}
+
+:root[data-theme="dark"] .bar-list li:nth-child(3) .bar span {
+    background: var(--chart-3);
+}
+
+:root[data-theme="dark"] .bar-list li:nth-child(4) .bar span {
+    background: var(--chart-4);
+}
+
+:root[data-theme="dark"] .bar-list li:nth-child(5) .bar span {
+    background: var(--chart-5);
+}
+
+:root[data-theme="dark"] .bar-list li:nth-child(6) .bar span {
+    background: var(--chart-6);
+}
+
+/* ---------- Estados del inventario ---------- */
+
+/* Operativo: verde */
+:root[data-theme="dark"] .badge[data-status="operativo"] {
+    background: #14532d;
+    color: #86efac;
+    border: 1px solid #166534;
+}
+
+/* Dañado: rojo */
+:root[data-theme="dark"] .badge[data-status="dañado"] {
+    background: #7f1d1d;
+    color: #fca5a5;
+    border: 1px solid #991b1b;
+}
+
+/* En reparación: amarillo */
+:root[data-theme="dark"] .badge[data-status="en reparación"] {
+    background: #78350f;
+    color: #fcd34d;
+    border: 1px solid #92400e;
+}
+
+/* De baja: gris */
+:root[data-theme="dark"] .badge[data-status="de baja"] {
+    background: #374151;
+    color: #d1d5db;
+    border: 1px solid #4b5563;
+}
