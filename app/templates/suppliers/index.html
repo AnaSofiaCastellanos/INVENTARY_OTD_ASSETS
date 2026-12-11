@@ -42,6 +42,7 @@
                     <p class="app-subtitle">Empresas que surten el almacén</p>
                 </div>
                 <div class="app-topbar-actions">
+                    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar a tema oscuro" title="Cambiar tema"><span class="theme-toggle-icon" aria-hidden="true">🌙</span><span class="theme-toggle-label">Tema oscuro</span></button>
                     <a class="btn btn-primary" href="/suppliers/create">Nuevo proveedor</a>
                 </div>
             </header>
@@ -64,21 +65,19 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <!-- Filas de ejemplo: aquí van los registros reales. -->
+                                {% for supplier in suppliers %}
                                 <tr>
-                                    <td class="muted">1</td>
-                                    <td><strong>Proveedor de ejemplo S.A.S.</strong></td>
-                                    <td>601 555 0100</td>
-                                    <td><a class="row-link" href="mailto:ventas@proveedor.example">ventas@proveedor.example</a></td>
-                                    <td><span class="badge badge-ok">Activo</span></td>
-                                </tr>
-                                <tr>
-                                    <td class="muted">2</td>
-                                    <td><strong>Suministros de ejemplo</strong></td>
-                                    <td>—</td>
-                                    <td>—</td>
-                                    <td><span class="badge">Inactivo</span></td>
-                                </tr>
+                                    <td class="muted">{{ supplier["id"] }}</td>
+                                    <td><strong>{{ supplier["name"] }}</strong></td>
+                                    <td>{{ supplier["phone"] }}</td>
+                                    <td><a class="row-link" href="mailto:{{ supplier['email'] }}">{{ supplier["email"] }}</a></td>
+                                    {% if supplier["active"] == 1 %}
+                                        <td><span class="badge badge-ok">Activo</span></td>
+                                    {% else %}
+                                        <td><span class="badge badge-error">Inactivo</span></td>
+                                    {% endif %}
+                                </tr>s
+                                {% endfor %}
                             </tbody>
                         </table>
                     </div>

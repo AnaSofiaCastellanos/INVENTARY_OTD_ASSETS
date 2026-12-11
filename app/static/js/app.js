@@ -2,6 +2,86 @@
     "use strict";
 
     // ------------------------------------------------------------
+    // Tema claro / oscuro (preferencia persistente en este navegador)
+    // ------------------------------------------------------------
+    function initTheme() {
+        var root = document.documentElement;
+        var toggle = document.getElementById("themeToggle");
+        var saved = null;
+
+        try {
+            saved = localStorage.getItem("otd-theme");
+        } catch (error) {}
+
+        // Icono de sol
+        var sunIcon = `
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2"/>
+                <path d="M12 20v2"/>
+                <path d="m4.93 4.93 1.42 1.42"/>
+                <path d="m17.65 17.65 1.42 1.42"/>
+                <path d="M2 12h2"/>
+                <path d="M20 12h2"/>
+                <path d="m6.35 17.65-1.42 1.42"/>
+                <path d="m19.07 4.93-1.42 1.42"/>
+            </svg>
+        `;
+
+        // Icono de luna
+        var moonIcon = `
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472
+                        c.405-.022.617.463.402.807a6.5 6.5 0 0 0
+                        8.268 8.268c.344-.215.829-.003.803.397z"/>
+            </svg>
+        `;
+
+        function applyTheme(theme) {
+            var dark = theme === "dark";
+
+            root.setAttribute("data-theme", dark ? "dark" : "light");
+
+            if (toggle) {
+                toggle.querySelector(".theme-toggle-icon").innerHTML =
+                    dark ? sunIcon : moonIcon;
+
+                toggle.querySelector(".theme-toggle-label").textContent = "";
+
+                toggle.setAttribute(
+                    "aria-label",
+                    dark ? "Cambiar a tema claro" : "Cambiar a tema oscuro"
+                );
+
+                toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+
+                toggle.title = dark
+                    ? "Cambiar a tema claro"
+                    : "Cambiar a tema oscuro";
+            }
+        }
+
+    applyTheme(saved === "dark" ? "dark" : "light");
+
+    if (toggle) {
+        toggle.addEventListener("click", function () {
+            var currentTheme = root.getAttribute("data-theme");
+            var newTheme = currentTheme === "dark" ? "light" : "dark";
+
+            applyTheme(newTheme);
+
+            try {
+                localStorage.setItem("otd-theme", newTheme);
+            } catch (error) {}
+        });
+    }
+}
+
+    // ------------------------------------------------------------
     // Menú lateral en pantallas pequeñas
     // ------------------------------------------------------------
     function initNav() {
@@ -308,6 +388,7 @@
     }
 
     document.addEventListener("DOMContentLoaded", function () {
+        initTheme();
         initNav();
         initToggles();
         initDependentSelects();
