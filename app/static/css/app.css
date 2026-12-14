@@ -550,3 +550,76 @@
     .app-nav a,
     .app-body .btn { transition: none; }
 }
+
+/* ---------- Cuadro de confirmación ---------- */
+.confirm-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    transition: opacity 0.18s;
+}
+.confirm-overlay[hidden] { display: none; }
+.confirm-overlay.show { opacity: 1; }
+
+.confirm-dialog {
+    width: 100%;
+    max-width: 420px;
+    padding: 28px 24px 22px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
+    text-align: center;
+    transform: translateY(12px) scale(0.97);
+    transition: transform 0.18s;
+}
+.confirm-overlay.show .confirm-dialog { transform: none; }
+
+.confirm-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+}
+.confirm-dialog[data-type="danger"] .confirm-icon { background: rgba(220, 38, 38, 0.12); color: #dc2626; }
+.confirm-dialog[data-type="success"] .confirm-icon { background: rgba(22, 163, 74, 0.12); color: #16a34a; }
+.confirm-dialog[data-type="info"] .confirm-icon { background: rgba(37, 99, 235, 0.12); color: var(--primary); }
+
+.confirm-title { font-size: 1.15rem; margin-bottom: 8px; }
+.confirm-text {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 22px;
+    overflow-wrap: anywhere;
+}
+
+.confirm-actions { display: flex; gap: 10px; }
+.confirm-actions .btn { flex: 1; }
+
+.app-body .btn-danger-solid { background: #dc2626; color: #fff; border: 1px solid #dc2626; }
+.app-body .btn-danger-solid:hover { background: #b91c1c; border-color: #b91c1c; }
+.app-body .btn-success-solid { background: #16a34a; color: #fff; border: 1px solid #16a34a; }
+.app-body .btn-success-solid:hover { background: #15803d; border-color: #15803d; }
+
+html.modal-open { overflow: hidden; }
+
+@media (max-width: 480px) {
+    .confirm-actions { flex-direction: column-reverse; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .confirm-overlay,
+    .confirm-dialog { transition: none; }
+}

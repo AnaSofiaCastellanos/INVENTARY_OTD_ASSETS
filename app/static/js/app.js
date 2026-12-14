@@ -397,3 +397,125 @@
         document.querySelectorAll("[data-table-filter]").forEach(initTableFilter);
     });
 })();
+
+// ------------------------------------------------------------
+// Cuadro de confirmación para formularios con data-confirm
+// ------------------------------------------------------------
+function initConfirm() {
+var ICONS = {
+    danger: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
+    success: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
+    info: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>'
+};
+
+var overlay = null;
+var dialog = null;
+var okBtn = null;
+var cancelBtn = null;
+var pendingForm = null;
+var lastFocus = null;
+
+function build() {
+    overlay = document.createElement("div");
+    overlay.className = "confirm-overlay";
+    overlay.hidden = true;
+    overlay.innerHTML =
+        '<div class="confirm-dialog" role="alertdialog" aria-modal="true" ' +
+        'aria-labelledby="confirmTitle" aria-describedby="confirmText">' +
+        '<div class="confirm-icon" aria-hidden="true"></div>' +
+        '<h2 class="confirm-title" id="confirmTitle"></h2>' +
+        '<p class="confirm-text" id="confirmText"></p>' +
+        '<div class="confirm-actions">' +
+        '<button type="button" class="btn btn-secondary" data-confirm-cancel>Cancelar</button>' +
+        '<button type="button" class="btn" data-confirm-ok>Confirmar</button>' +
+        '</div></div>';
+    document.body.appendChild(overlay);
+
+    dialog = overlay.querySelector(".confirm-dialog");
+    okBtn = overlay.querySelector("[data-confirm-ok]");
+    cancelBtn = overlay.querySelector("[data-confirm-cancel]");
+
+    overlay.addEventListener("click", function (e) {
+        if (e.target === overlay) close();
+    });
+    cancelBtn.addEventListener("click", close);
+    okBtn.addEventListener("click", accept);
+    document.addEventListener("keydown", onKey);
+}
+
+function open(form) {
+    if (!overlay) build();
+
+    var type = form.getAttribute("data-confirm-type") || "danger";
+    if (!ICONS[type]) type = "danger";
+
+    pendingForm = form;
+    lastFocus = document.activeElement;
+
+    dialog.setAttribute("data-type", type);
+    dialog.querySelector(".confirm-icon").innerHTML = ICONS[type];
+    dialog.querySelector(".confirm-title").textContent =
+        form.getAttribute("data-confirm-title") || "Confirmar acción";
+    dialog.querySelector(".confirm-text").textContent =
+        form.getAttribute("data-confirm");
+    okBtn.textContent = form.getAttribute("data-confirm-ok") || "Confirmar";
+    okBtn.className = "btn " + (
+        type === "danger" ? "btn-danger-solid" :
+        type === "success" ? "btn-success-solid" : "btn-primary"
+    );
+
+    overlay.hidden = false;
+    document.documentElement.classList.add("modal-open");
+    requestAnimationFrame(function () { overlay.classList.add("show"); });
+    cancelBtn.focus();
+}
+
+function close() {
+    if (!overlay || overlay.hidden) return;
+    overlay.classList.remove("show");
+    overlay.hidden = true;
+    document.documentElement.classList.remove("modal-open");
+    pendingForm = null;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+
+function accept() {
+    var form = pendingForm;
+    close();
+    if (form) form.submit();
+}
+
+function onKey(e) {
+    if (!overlay || overlay.hidden) return;
+    if (e.key === "Escape") {
+        close();
+    } else if (e.key === "Tab") {
+        var first = cancelBtn;
+        var last = okBtn;
+        if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+        }
+    }
+}
+
+document.addEventListener("submit", function (e) {
+    var form = e.target;
+    if (!form.hasAttribute || !form.hasAttribute("data-confirm")) return;
+    e.preventDefault();
+    open(form);
+});
+}
+document.addEventListener("DOMContentLoaded", function () {
+    initTheme();
+    initNav();
+    initConfirm();
+    initToggles();
+    initDependentSelects();
+    document.querySelectorAll("form.app-form").forEach(initForm);
+    initTableCards();
+    document.querySelectorAll("[data-table-filter]").forEach(initTableFilter);
+});

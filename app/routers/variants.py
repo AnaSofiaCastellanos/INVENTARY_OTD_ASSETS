@@ -1,4 +1,4 @@
-from flask import Blueprint,render_template
+from flask import Blueprint, redirect,render_template, request, url_for
 
 from app.models.VariantsModel import *
 from app.models.CategoryModel import *
@@ -15,3 +15,36 @@ def showPage():
 @bp.route("/variants/create")
 def showForm():
     return render_template("variants/create.html")
+
+@bp.route("/variants/update/<int:id>")
+def showFormUpdate(id):
+    variant = VariantsModel.getVariantById(id)
+    return render_template("variants/update.html", variant=variant)
+
+@bp.post("/variants/deactivate/<int:id>")
+def deactivateVariant(id):
+    variant = VariantsModel.getVariantById(id)
+    VariantsModel.updateStatus(variant["id"], 0)
+    return redirect(url_for("variants.showPage", variant=variant))
+
+@bp.post("/variants/activate/<int:id>")
+def activateVariant(id):
+    variant = VariantsModel.getVariantById(id)
+    VariantsModel.updateStatus(variant["id"], 1)
+    return redirect(url_for("variants.showPage", variant=variant))
+
+@bp.post("/variants/create")
+def createVariant():
+    category_id = request.form.get("category_id", "").strip()
+    name = request.form.get("name", "").strip()
+
+    if not category_id or not name:
+        return render_template("errors/missing_fields.html"), 400
+
+    variant_model = VariantsModel(category_id, name)
+    variant_id = variant_model.createVariant(category_id, name)
+
+    if variant_id:
+        return redirect(url_for("variants.showPage"))
+    else:
+        return render_template("errors/variant_exists.html"), 409

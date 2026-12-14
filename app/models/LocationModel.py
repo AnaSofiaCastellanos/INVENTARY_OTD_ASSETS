@@ -12,6 +12,21 @@ class LocationModel:
         self.name:str=name
 
     @staticmethod
+    def createLocation(name:str)->int:
+        conn=connect()
+        try:
+            row=conn.execute(
+                "INSERT INTO locations (name) VALUES(?)",
+                (name,))
+            conn.commit()
+
+            return row.lastrowid
+        except sqlite3.IntegrityError:
+            return False
+        finally:
+            conn.close()
+
+    @staticmethod
     def getAll():
         conn=connect()
         try:

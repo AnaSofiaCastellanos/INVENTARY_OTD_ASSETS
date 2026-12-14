@@ -8,10 +8,25 @@ SELECT_CATEGORY = (
     " LEFT JOIN assets a ON a.category_id = c.id")
 
 class CategoryModel:
-    def __init__(self, name:str, control:str, active:bool):
+    def __init__(self, name:str, control:str):
         self.name:str=name
         self.control:str=control
-        self.active:bool=active
+    
+
+    @staticmethod
+    def createCategory(name:str, control:str)->int:
+        conn=connect()
+        try:
+            row=conn.execute(
+                "INSERT INTO categories (name, control) VALUES(?,?)",
+                (name, control))
+            conn.commit()
+
+            return row.lastrowid
+        except sqlite3.IntegrityError:
+            return False
+        finally:
+            conn.close()
 
     @staticmethod
     def getAllCategories():
@@ -49,5 +64,23 @@ class CategoryModel:
             return []
         finally:
             conn.close()
+
+    @staticmethod
+    def updateStatus(category_id:int, status:int)->bool:
+        conn = connect()
+        try:
+            conn.execute(
+                "UPDATE categories SET active = ? WHERE id = ?",
+                (status, category_id))
+            conn.commit()
+            return True
+        except sqlite3.Error as error:
+            print("Description error: ", error)
+            return False
+        finally:
+            conn.close()
+
+
+
 
 

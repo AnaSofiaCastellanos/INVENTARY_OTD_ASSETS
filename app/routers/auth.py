@@ -50,7 +50,7 @@ def login():
             session["user_email"] = user["email"]
             session["user_role"] = user["role"]
 
-            return redirect(url_for("dashboard.showForm"))  
+            return redirect(url_for("dashboard.showPage"))  
         
         elif user and password_ok and user ["role"]=="operador":
             session["user_id"] = user["id"]
@@ -58,7 +58,7 @@ def login():
             session["user_email"] = user["email"]
             session["user_role"] = user["role"]
 
-            return redirect(url_for("dashboard.showForm"))        
+            return redirect(url_for("dashboard.showPage"))        
     return redirect(url_for("auth.showForm"))
 
 @bp.route("/forgot-password")
