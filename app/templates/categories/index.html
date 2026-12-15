@@ -79,13 +79,23 @@
                                     {% endif %}
                                     <td class="actions">
                                         <div class="row-actions">
-                                            <a class="btn btn-sm btn-secondary" href="/categories/edit/{{ category['id'] }}">Editar</a>
+                                            <a class="btn btn-sm btn-secondary" href="/categories/update/{{ category['id'] }}">Editar</a>
                                             {% if category["active"] == 1 %}
-                                                <form method="POST" action="/categories/deactivate/{{ category['id'] }}" onsubmit="return confirm('¿Inactivar esta categoría?')">
+                                                <form method="POST"
+                                                    action="/categories/deactivate/{{ category['id'] }}"
+                                                    data-confirm="La categoría «{{ category['name'] }}» dejará de estar disponible al registrar activos y materiales. Podrás volver a activarla cuando quieras."
+                                                    data-confirm-title="¿Inactivar categoría?"
+                                                    data-confirm-ok="Inactivar"
+                                                    data-confirm-type="danger">
                                                     <button type="submit" class="btn btn-sm btn-danger">Inactivar</button>
                                                 </form>
                                             {% else %}
-                                                <form method="POST" action="/categories/activate/{{ category['id'] }}">
+                                                <form method="POST"
+                                                    action="/categories/activate/{{ category['id'] }}"
+                                                    data-confirm="La categoría «{{ category['name'] }}» volverá a estar disponible al registrar activos y materiales."
+                                                    data-confirm-title="¿Activar categoría?"
+                                                    data-confirm-ok="Activar"
+                                                    data-confirm-type="success">
                                                     <button type="submit" class="btn btn-sm btn-success">Activar</button>
                                                 </form>
                                             {% endif %}

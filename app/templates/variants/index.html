@@ -83,15 +83,25 @@
                                     <td class="actions">
                                         <div class="row-actions">
                                             <a class="btn btn-sm btn-secondary" href="/variants/update/{{ variant['id'] }}">Editar</a>
-                                            {% if variant["active"] == 1 %}
-                                                <form method="POST" action="/variants/deactivate/{{ variant['id'] }}" onsubmit="return confirm('¿Inactivar esta variante?')">
-                                                    <button type="submit" class="btn btn-sm btn-danger">Inactivar</button>
-                                                </form>
-                                            {% else %}
-                                                <form method="POST" action="/variants/activate/{{ variant['id'] }}">
-                                                    <button type="submit" class="btn btn-sm btn-success">Activar</button>
-                                                </form>
-                                            {% endif %}
+                                    {% if variant["status"] == 1 %}
+                                      <form method="POST"
+                                        action="/variants/deactivate/{{ variant['id'] }}"
+                                        data-confirm="La variante «{{ variant['name'] }}» dejará de estar disponible al registrar activos. Podrás volver a activarla cuando quieras."
+                                        data-confirm-title="¿Inactivar variante?"
+                                        data-confirm-ok="Inactivar"
+                                        data-confirm-type="danger">
+                                            <button type="submit" class="btn btn-sm btn-danger">Inactivar</button>
+                                     </form>
+                                    {% else %}
+                                    <form method="POST"
+                                        action="/variants/activate/{{ variant['id'] }}"
+                                        data-confirm="La variante «{{ variant['name'] }}» volverá a estar disponible al registrar activos."
+                                        data-confirm-title="¿Activar variante?"
+                                        data-confirm-ok="Activar"
+                                        data-confirm-type="success">
+                                            <button type="submit" class="btn btn-sm btn-success">Activar</button>
+                                    </form>
+                                    {% endif %}
                                         </div>
                                     </td>
                                 </tr>
