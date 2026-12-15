@@ -1,6 +1,6 @@
 import os
 from dotenv import load_dotenv
-from flask import Flask, redirect, request, session,url_for
+from flask import Flask, redirect, render_template, request, session,url_for
 from app.routers import auth,assets,dashboard,categories,locations,users,suppliers,logs,transactions,variants
 
 load_dotenv()
@@ -47,5 +47,13 @@ def requireLogin():
 
     if "user_id" not in session:
         return redirect(url_for("auth.showForm"))
+
+@app.errorhandler(404)
+def notFound(error):
+    return render_template("errors/404.html"), 404
+
+@app.errorhandler(500)
+def serverError(error):
+    return render_template("errors/500.html"), 500
 
 

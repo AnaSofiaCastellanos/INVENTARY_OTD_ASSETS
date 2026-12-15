@@ -42,7 +42,7 @@ class CategoryModel:
         conn = connect()
         try:
             categories = conn.execute(
-                SELECT_CATEGORY + " WHERE c.active = 1 GROUP BY c.id ORDER BY c.name ASC")
+                SELECT_CATEGORY + " WHERE c.active = 1 GROUP BY c.id ORDER BY c.id ASC")
             return categories.fetchall()
         except sqlite3.Error as error:
             print("Description error: ", error)

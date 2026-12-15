@@ -3,7 +3,7 @@ import sqlite3
 from app.db.db import connect
 
 SELECT_ASSETS = (
-    "SELECT a.id, a.name, a.serial, a.brand, a.model, a.status, a.current_stock,"
+    "SELECT a.id, a.name, a.serial, a.brand, a.model, a.status, a.current_stock, a.created_at,"
     " c.name AS category, v.name AS variant, l.name AS location"
     " FROM assets a"
     " INNER JOIN categories c ON c.id = a.category_id"
@@ -78,6 +78,20 @@ class AssetModel:
             conn.close()
 
     @staticmethod
+    def getRecent(limit: int = 5):
+        conn = connect()
+        try:
+            assets = conn.execute(
+                SELECT_ASSETS + " WHERE a.active = 1"
+                " ORDER BY a.created_at DESC, a.id DESC LIMIT ?", (limit,))
+            return assets.fetchall()
+        except sqlite3.Error as error:
+            print("Description error: ", error)
+            return []
+        finally:
+            conn.close()
+
+    @staticmethod
     def countLocationAssets(id:int):
         conn=connect()
         try:
@@ -144,7 +158,7 @@ class AssetModel:
                     query = "SELECT COUNT(id) AS total_assets FROM assets WHERE status='de baja' AND active=1"
                 
                 if(current_stock):
-                    query = "SELECT COALESCE(SUM(current_stock), 0) AS total_assetsFROM assets WHERE active=1"
+                    query = "SELECT COALESCE(SUM(current_stock), 0) AS total_assets FROM assets WHERE active=1"
                 
                 if(out_stock):
                     query = "SELECT COUNT(id) AS total_assets FROM assets WHERE current_stock<=0 AND active=1"
@@ -174,6 +188,60 @@ class AssetModel:
             return []
         finally:
             conn.close()
+
+    @staticmethod
+    def getComputerDetails(id: int):
+        conn = connect()
+        try:
+            details = conn.execute(
+                "SELECT processor, ram_gb, disk_type, storage_gb, disk_serial"
+                " FROM computer_details WHERE asset_id = ?", (id,))
+            return details.fetchone()
+        except sqlite3.Error as error:
+            print("Description error: ", error)
+            return None
+        finally:
+            conn.close()
+
+    @staticmethod
+    def getAssetHistorial(id:int):
+        conn=connect()
+        try:
+            historial=conn.execute(
+                "SELECT datetime(h.created_at, 'localtime') AS created_at, h.status,  "
+                "l.name AS location, u.name AS user, h.notes "
+                "FROM asset_history h "
+                "INNER JOIN locations l ON l.id = h.location_id "
+                "INNER JOIN users u ON u.id = h.user_id "
+                "WHERE h.asset_id = ? "
+                "ORDER BY h.created_at DESC, h.id DESC;",(id,))
+            return historial.fetchall()
+        except sqlite3.Error as error:
+            print("Description error: ", error)
+            return []
+        finally:
+            conn.close()
+
+    @staticmethod
+    def getTransactions(id:int):
+        conn=connect()
+        try:
+            transactions=conn.execute(
+                "SELECT datetime(t.created_at, 'localtime') AS created_at, t.type, t.quantity, "
+                "u.name AS user, s.name AS supplier, t.notes "
+                "FROM transactions t "
+                "INNER JOIN users u ON u.id = t.user_id "
+                "LEFT JOIN suppliers s ON s.id = t.supplier_id "
+                "WHERE t.asset_id = ?"
+                "ORDER BY t.created_at DESC, t.id DESC;", (id,))
+            return transactions.fetchall()
+        except sqlite3.Error as error:
+            print("Description error: ", error)
+            return []
+        finally:
+            conn.close()
+
+    
         
 
         

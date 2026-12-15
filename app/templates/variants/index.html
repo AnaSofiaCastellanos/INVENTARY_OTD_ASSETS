@@ -82,7 +82,7 @@
                                     <td class="num">{{ variant["total_stock"]}} </td>
                                     <td class="actions">
                                         <div class="row-actions">
-                                            <a class="btn btn-sm btn-secondary" href="/variants/edit/{{ variant['id'] }}">Editar</a>
+                                            <a class="btn btn-sm btn-secondary" href="/variants/update/{{ variant['id'] }}">Editar</a>
                                             {% if variant["active"] == 1 %}
                                                 <form method="POST" action="/variants/deactivate/{{ variant['id'] }}" onsubmit="return confirm('¿Inactivar esta variante?')">
                                                     <button type="submit" class="btn btn-sm btn-danger">Inactivar</button>

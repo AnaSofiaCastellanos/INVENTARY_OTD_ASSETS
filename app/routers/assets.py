@@ -24,8 +24,22 @@ def showForm():
 
 @bp.route("/assets/details/<int:id>")
 def showAssetDetails(id:int):
+
     asset=AssetModel.getById(id)
-    return render_template("assets/details.html", asset=asset)
+    if not asset:
+        return render_template("errors/not_found.html"),404
+    
+    computer_detail=None
+
+    if(asset["category"])=="Torre":
+        computer_detail=AssetModel.getComputerDetails(asset["id"])
+
+    historial=AssetModel.getAssetHistorial(asset["id"])
+    print(historial)
+    transactions=AssetModel.getTransactions(asset["id"])
+    print(transactions)
+        
+    return render_template("assets/details.html", asset=asset, computer_detail=computer_detail, historial=historial, transactions=transactions)
 
 
 

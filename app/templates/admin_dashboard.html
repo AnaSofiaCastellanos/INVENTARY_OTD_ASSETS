@@ -86,7 +86,7 @@
 
                     <article class="kpi">
                         <p class="kpi-label">Movimientos del día</p>
-                        <p class="kpi-value"></p>
+                        <p class="kpi-value">{{total_transactions}} </p>
                     </article>
                 </section>
 
@@ -143,7 +143,7 @@
                                                 <td class="num">{{ ms_asset["min_stock"] }}</td>
                                             </tr>
                                             {% else %}
-                                            <tr><td colspan="3" class="muted">Ningún activo está bajo el mínimo.</td></tr>
+                                            <tr><td colspan="3" class="muted">Ningún activo está bajo el mínimo</td></tr>
                                         {% endfor %}
                                     </tbody>
                                 </table>
@@ -157,51 +157,34 @@
                         <h2>Últimos registros</h2>
                         <a class="card-link" href="/assets">Ver todos</a>
                     </div>
-                    <div class="table-wrap">
-                        <table class="table">
-                            <thead>
-                                <tr>
-                                    <th>Nombre</th>
-                                    <th>Categoría</th>
-                                    <th>Estado</th>
-                                    <th>Registrado</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <!-- Filas de ejemplo: aquí van los registros reales. -->
-                                <tr>
-                                    <td><a class="row-link" href="assets/details.html">Amarres plásticos</a></td>
-                                    <td>Amarre</td>
-                                    <td><span class="badge" data-status="operativo">Operativo</span></td>
-                                    <td class="muted">2026-12-05 10:20</td>
-                                </tr>
-                                <tr>
-                                    <td><a class="row-link" href="assets/details.html">Cable HDMI</a></td>
-                                    <td>Cable de video</td>
-                                    <td><span class="badge" data-status="operativo">Operativo</span></td>
-                                    <td class="muted">2026-12-05 10:15</td>
-                                </tr>
-                                <tr>
-                                    <td><a class="row-link" href="assets/details.html">Torre</a></td>
-                                    <td>Torre</td>
-                                    <td><span class="badge" data-status="operativo">Operativo</span></td>
-                                    <td class="muted">2026-12-04 13:50</td>
-                                </tr>
-                                <tr>
-                                    <td><a class="row-link" href="assets/details.html">Torre</a></td>
-                                    <td>Torre</td>
-                                    <td><span class="badge" data-status="dañado">Dañado</span></td>
-                                    <td class="muted">2026-12-04 13:50</td>
-                                </tr>
-                                <tr>
-                                    <td><a class="row-link" href="assets/details.html">Monitor</a></td>
-                                    <td>Monitor</td>
-                                    <td><span class="badge" data-status="en reparación">En reparación</span></td>
-                                    <td class="muted">2026-12-04 13:50</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
+                    {% if recent_assets:  %}
+                        <div class="table-wrap">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Nombre</th>
+                                        <th>Categoría</th>
+                                        <th>Estado</th>
+                                        <th>Registrado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for r_asset in recent_assets: %}
+                                        <tr>
+                                            <td><a class="row-link" href="/assets/details/{{r_asset['id']}}">{{r_asset["name"]}} </a></td>
+                                            <td>{{r_asset["category"]}}</td>
+                                            <td><span class="badge" data-status="{{r_asset['status']}}">{{r_asset["status"].capitalize()}}</span></td>
+                                            <td class="muted">{{r_asset["created_at"]}}</td>
+                                        </tr>
+                                    {% endfor%}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else: %}
+                        <div class="card-body">
+                            <p class="empty-note">Todavía no hay activos registrados</p>
+                        </div>
+                    {% endif%}
                 </section>
             </main>
         </div>

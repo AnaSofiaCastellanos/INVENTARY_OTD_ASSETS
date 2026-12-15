@@ -1,10 +1,18 @@
 from flask import Blueprint, redirect, render_template, session, url_for
+import datetime
 from app.models.AssetModel import *
 from app.models.CategoryModel import *
+from app.models.TransactionModel import *
+from app.models.LogModel import *
 
 bd=Blueprint("dashboard", __name__)
 
+now=datetime.now()
+
 categories=CategoryModel.getCategoryByActive()
+transactions=TransactionModel.countTransactionsByDate(now)
+recent_assets=AssetModel.getRecent(10)
+
 max_total = max([c["total_assets"] for c in categories], default=0) or 1
 
 @bd.route("/dashboard")
@@ -43,7 +51,9 @@ def showPage():
                                categories=categories,
                                max_total=max_total,
                                status=status,
-                               min_stock=min_stock
+                               min_stock=min_stock,
+                               total_transactions=transactions, 
+                               recent_assets=recent_assets
                             )
 
     if session["user_role"] == "operador":

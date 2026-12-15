@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Torre | Gestión de Activos OTD</title>
+    <title>{{asset["name"].title()}} | Gestión de Activos OTD</title>
     <link rel="icon" type="image/png" href="../../static/images/logo.png" sizes="16x16">
     <link rel="stylesheet" href="../../static/css/form_access.css">
     <link rel="stylesheet" href="../../static/css/theme.css">
@@ -38,8 +38,8 @@
             <header class="app-topbar">
                 <button type="button" class="nav-toggle" id="navToggle" aria-controls="appSidebar" aria-expanded="false">Menú</button>
                 <div class="app-topbar-title">
-                    <h1>Torre</h1>
-                    <p class="app-subtitle">Activo n.º 1</p>
+                    <h1>{{asset["name"].title()}} </h1>
+                    <p class="app-subtitle">Activo n.º{{asset["id"]}} </p>
                 </div>
                 <div class="app-topbar-actions">
                     <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar a tema oscuro" title="Cambiar tema"><span class="theme-toggle-icon" aria-hidden="true">🌙</span><span class="theme-toggle-label">Tema oscuro</span></button>
@@ -52,161 +52,162 @@
                     <div class="card-header">
                         <h2>Información general</h2>
                         <div class="badge-row">
-                            <span class="badge" data-status="operativo">Operativo</span>
+                            <span class="badge" data-status="{{asset['status']}}">{{asset["status"].capitalize()}}</span>
                         </div>
                     </div>
                     <div class="card-body">
                         <dl class="detail-grid">
-                            <!-- Datos de ejemplo. -->
                             <div>
                                 <dt>Categoría</dt>
-                                <dd>Torre</dd>
+                                <dd>{{asset["category"]}}</dd>
                             </div>
                             <div>
                                 <dt>Variante</dt>
-                                <dd>—</dd>
+                                <dd>{{ asset["variant"] if asset["variant"] else "—" }}</dd>
                             </div>
                             <div>
                                 <dt>Serial</dt>
-                                <dd>MXL1234ABC</dd>
+                                <dd>{{ asset["serial"] if asset["serial"] else "—" }} </dd>
                             </div>
                             <div>
                                 <dt>Marca</dt>
-                                <dd>HP</dd>
+                                <dd>{{ asset["brand"] if asset["brand"] else "—" }} </dd>
                             </div>
                             <div>
                                 <dt>Modelo</dt>
-                                <dd>ProDesk 400 G4</dd>
+                                <dd>{{ asset["model"] if asset["model"] else "—" }} </dd>
                             </div>
                             <div>
                                 <dt>Ubicación</dt>
-                                <dd>Almacén Conecta Calle 80</dd>
+                                <dd>{{asset["location"]}} </dd>
                             </div>
                             <div>
                                 <dt>Stock actual</dt>
-                                <dd>1 unidad</dd>
+                                <dd>{{ asset["current_stock"] }} {{ "unidad" if asset["current_stock"] == 1 else "unidades" }}</dd>
                             </div>
                             <div>
                                 <dt>Stock mínimo</dt>
-                                <dd>0 unidad</dd>
+                                <dd>
+                                    {% if asset["min_stock"] %}
+                                        {{ asset["min_stock"] }} {{ "unidad" if asset["min_stock"] == 1 else "unidades" }}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </dd>
                             </div>
                             <div>
                                 <dt>Registrado</dt>
-                                <dd>2026-12-04 13:50</dd>
+                                <dd>{{asset["created_at"]}}</dd>
                             </div>
                             <div class="span-all">
                                 <dt>Observaciones</dt>
-                                <dd>Sin observaciones.</dd>
+                                <dd>{{ asset["notes"] if asset["notes"] else "Sin observaciones" }} </dd>
                             </div>
                         </dl>
                     </div>
                 </section>
 
-                <section class="card">
-                    <div class="card-header">
-                        <h2>Detalle de cómputo</h2>
-                    </div>
-                    <div class="card-body">
-                        <dl class="detail-grid">
-                            <!-- Datos de ejemplo. -->
-                            <div>
-                                <dt>Procesador</dt>
-                                <dd>Intel Core i5-7500</dd>
-                            </div>
-                            <div>
-                                <dt>Memoria RAM</dt>
-                                <dd>8 GB</dd>
-                            </div>
-                            <div>
-                                <dt>Disco</dt>
-                                <dd>256 GB SSD</dd>
-                            </div>
-                            <div>
-                                <dt>Serial del disco</dt>
-                                <dd>S3Z1NX0K123456</dd>
-                            </div>
-                        </dl>
-                    </div>
-                </section>
+                {% if asset["category"]=="Torre": %}
+                    <section class="card">
+                        <div class="card-header">
+                            <h2>Detalle de cómputo</h2>
+                        </div>
+                        <div class="card-body">
+                            <dl class="detail-grid">
+                                <div>
+                                    <dt>Procesador</dt>
+                                    <dd>{{computer_detail["processor"] if computer_detail["processor"] else "—"}} </dd>
+                                </div>
+                                <div>
+                                    <dt>Memoria RAM</dt>
+                                    <dd>{{computer_detail["ram_gb"] if computer_detail["ram_gb"] else "—" }} </dd>
+                                </div>
+                                <div>
+                                    <dt>Disco</dt>
+                                    <dd>{{computer_detail["disk_type"] if computer_detail["disk_type"] else "—"}} </dd>
+                                </div>
+                                <div>
+                                    <dt>Serial del disco</dt>
+                                    <dd>{{computer_detail["disk_serial"] if computer_detail["disk_serial"] else "—"}} </dd>
+                                </div>
+                            </dl>
+                        </div>
+                    </section>
+                {% endif %}
 
                 <section class="card">
                     <div class="card-header">
                         <h2>Historial de estado y ubicación</h2>
                     </div>
-                    <div class="table-wrap">
-                        <table class="table">
-                            <thead>
-                                <tr>
-                                    <th>Fecha</th>
-                                    <th>Estado</th>
-                                    <th>Ubicación</th>
-                                    <th>Usuario</th>
-                                    <th>Nota</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <!-- Filas de ejemplo: aquí van los registros reales. -->
-                                <tr>
-                                    <td class="muted nowrap">2026-12-05 16:40</td>
-                                    <td><span class="badge" data-status="operativo">Operativo</span></td>
-                                    <td>Almacén Conecta Calle 80</td>
-                                    <td>Usuario Operador</td>
-                                    <td>Se cambió la fuente de poder.</td>
-                                </tr>
-                                <tr>
-                                    <td class="muted nowrap">2026-12-04 13:50</td>
-                                    <td><span class="badge" data-status="dañado">Dañado</span></td>
-                                    <td>Almacén Conecta Calle 80</td>
-                                    <td>Usuario Administrador</td>
-                                    <td>Registro inicial.</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
+                    
+                    {% if historial: %}
+                        <div class="table-wrap">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Fecha</th>
+                                        <th>Estado</th>
+                                        <th>Ubicación</th>
+                                        <th>Usuario</th>
+                                        <th>Nota</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for h in historial: %}
+                                        <tr>
+                                            <td class="muted nowrap">{{h["created_at"]}} </td>
+                                            <td><span class="badge" data-status="{{ h['status'] }}">{{ h["status"] | capitalize }}</span></td>
+                                            <td>{{h['location']}} </td>
+                                            <td>{{h['user']}} </td>
+                                            <td>{{h['notes'] if h['notes'] else "—"}} </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else: %}
+                        <div class="card-body">
+                            <p class="empty-note">Este activo todavía no tiene historial vigente</p>
+                        </div>
+                    {% endif %}
                 </section>
 
                 <section class="card">
                     <div class="card-header">
                         <h2>Movimientos de stock</h2>
                     </div>
-                    <div class="table-wrap">
-                        <table class="table">
-                            <thead>
-                                <tr>
-                                    <th>Fecha</th>
-                                    <th>Tipo</th>
-                                    <th class="num">Cantidad</th>
-                                    <th>Usuario</th>
-                                    <th>Proveedor</th>
-                                    <th>Nota</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <!-- Filas de ejemplo: aquí van los movimientos de este activo (tabla transactions). -->
-                                <tr>
-                                    <td class="muted nowrap">2026-12-09 10:05</td>
-                                    <td><span class="badge" data-type="salida">Salida</span></td>
-                                    <td class="num">1</td>
-                                    <td>Usuario Operador</td>
-                                    <td>—</td>
-                                    <td>Se entrega para la estación 14.</td>
-                                </tr>
-                                <tr>
-                                    <td class="muted nowrap">2026-12-04 13:50</td>
-                                    <td><span class="badge" data-type="entrada">Entrada</span></td>
-                                    <td class="num">1</td>
-                                    <td>Usuario Administrador</td>
-                                    <td>Proveedor de ejemplo</td>
-                                    <td>Registro inicial.</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <!-- Si el activo no tiene movimientos, en lugar de la tabla va esta frase:
-                    <div class="card-body">
-                        <p class="empty-note">Este activo todavía no tiene movimientos.</p>
-                    </div>
-                    -->
+                    {% if transactions: %}
+                        <div class="table-wrap">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Fecha</th>
+                                        <th>Tipo</th>
+                                        <th class="num">Cantidad</th>
+                                        <th>Usuario</th>
+                                        <th>Proveedor</th>
+                                        <th>Nota</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for t in transactions: %}
+                                        <tr>
+                                            <td class="muted nowrap">{{t["created_at"]}} </td>
+                                            <td><span class="badge" data-type="{{t['type']}}">{{t["type"].capitalize()}}</span></td>
+                                            <td class="num">{{t["quantity"]}}</td>
+                                            <td>{{t["created_at"]}}</td>
+                                            <td>{{t["supplier"] if t["supplier"]else "—"}}</td>
+                                            <td>{{t["notes"] if t["notes"] else "—"}}</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="card-body">
+                            <p class="empty-note">Este activo todavía no tiene movimientos</p>
+                        </div>
+                    {% endif %}
                 </section>
             </main>
         </div>

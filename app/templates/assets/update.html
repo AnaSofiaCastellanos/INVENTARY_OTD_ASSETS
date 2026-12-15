@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar activo | Gestión de Activos OTD</title>
+    <link rel="icon" type="image/png" href="../../static/images/logo.png" sizes="16x16">
+    <link rel="stylesheet" href="../../static/css/form_access.css">
+    <link rel="stylesheet" href="../../static/css/theme.css">
+    <link rel="stylesheet" href="../../static/css/app.css">
+</head>
+<body class="app-body">
+    <div class="app-shell" id="appShell">
+        <aside class="app-sidebar" id="appSidebar">
+            <a class="app-brand" href="/dashboard">
+                <img class="app-brand-logo" src="../../static/images/logo.png" alt="Logo" onerror="this.style.display='none'">
+                <span class="app-brand-name">Gestión de Activos OTD</span>
+            </a>
+            <nav class="app-nav" aria-label="Secciones">
+                <a href="/dashboard">Inicio</a>
+                <a href="/assets" class="active" aria-current="page">Activos</a>
+                <a href="/categories">Categorías</a>
+                <a href="/variants">Variantes</a>
+                <a href="/transactions">Transacciones</a>
+                <a href="/locations">Ubicaciones</a>
+                <a href="/suppliers">Proveedores</a>
+                <a href="/users">Usuarios</a>
+                <a href="/logs">Actividad</a>
+            </nav>
+            <div class="app-sidebar-footer">
+                <a href="/logout">Cerrar sesión</a>
+            </div>
+        </aside>
+
+        <div class="nav-backdrop" id="navBackdrop"></div>
+
+        <div class="app-main">
+            <header class="app-topbar">
+                <button type="button" class="nav-toggle" id="navToggle" aria-controls="appSidebar" aria-expanded="false">Menú</button>
+                <div class="app-topbar-title">
+                    <h1>Editar activo</h1>
+                    <p class="app-subtitle">Activo n.º {{ asset["id"] }}</p>
+                </div>
+                <div class="app-topbar-actions">
+                    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar a tema oscuro" title="Cambiar tema"><span class="theme-toggle-icon" aria-hidden="true">🌙</span><span class="theme-toggle-label">Tema oscuro</span></button>
+                    <a class="btn btn-secondary" href="/assets">Volver a la lista</a>
+                </div>
+            </header>
+
+            <main class="app-content">
+                <section class="card form-card">
+                    <form id="assetForm" class="app-form card-body" method="POST" novalidate>
+                        <div class="form-grid">
+                            <div class="form-group span-2">
+                                <label for="name">Nombre</label>
+                                <input type="text" id="name" name="name" maxlength="120" value="{{ asset['name'] }}" placeholder="Ej.: Teclado, Memoria RAM 8 GB DDR3" required>
+                                <small class="error-msg"></small>
+                            </div>
+                            <div class="form-group">
+                                <label for="category_id">Categoría</label>
+                                <select id="category_id" name="category_id" required>
+                                    <option value="" disabled {{ "selected" if not asset["category_id"] }}>Selecciona una categoría</option>
+                                    {% for category in categories %}
+                                        <option value="{{ category['id'] }}" {{ "selected" if category["id"] == asset["category_id"] }}>{{ category["name"] }}</option>
+                                    {% endfor %}
+                                </select>
+                                <small class="error-msg"></small>
+                            </div>
+                            <div class="form-group">
+                                <label for="variant_id">Variante <span class="optional">(opcional)</span></label>
+                                <select id="variant_id" name="variant_id" data-depends-on="category_id">
+                                    <option value="">Sin variante</option>
+                                    {% for variant in variants %}
+                                        <option value="{{ variant['id'] }}" data-parent="{{ variant['category_id'] }}" {{ "selected" if variant["id"] == asset["variant_id"] }}>{{ variant["name"] }}</option>
+                                    {% endfor %}
+                                </select>
+                                <small class="error-msg"></small>
+                            </div>
+                            <div class="form-group">
+                                <label for="serial">Serial <span class="optional">(opcional)</span></label>
+                                <input type="text" id="serial" name="serial" maxlength="80" value="{{ asset['serial'] or '' }}" placeholder="Déjalo vacío si no tiene">
+                                <small class="error-msg"></small>
+                            </div>
+                            <div class="form-group">
+                                <label for="status">Estado</label>
+                                <select id="status" name="status" required>
+                                    {% for value, label in status.items() %}
+                                        <option value="{{ value }}" {{ "selected" if value == asset["status"] }}>{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                                <small class="error-msg"></small>
+                            </div>
+                            <div class="form-group">
+                                <label for="brand">Marca <span class="optional">(opcional)</span></label>
+                                <input type="text" id="brand" name="brand" maxlength="60" value="{{ asset['brand'] or '' }}" placeholder="Ej.: HP, Dell, Genius">
+                                <small class="error-msg"></small>
+                            </div>
+                            <div class="form-group">
+                                <label for="model">Modelo <span class="optional">(opcional)</span></label>
+                                <input type="text" id="model" name="model" maxlength="80" value="{{ asset['model'] or '' }}" placeholder="Ej.: KBAR211">
+                                <small class="error-msg"></small>
+                            </div>
+                            <div class="form-group span-2">
+                                <label for="location_id">Ubicación</label>
+                                <select id="location_id" name="location_id" required>
+                                    <option value="" disabled {{ "selected" if not asset["location_id"] }}>Selecciona una ubicación</option>
+                                    {% for location in locations %}
+                                        <option value="{{ location['id'] }}" {{ "selected" if location["id"] == asset["location_id"] }}>{{ location["name"] }}</option>
+                                    {% endfor %}
+                                </select>
+                                <small class="error-msg"></small>
+                            </div>
+                        </div>
+
+                        <div class="form-grid form-grid-3">
+                            <div class="form-group">
+                                <label for="unit">Unidad de medida</label>
+                                <input type="text" id="unit" name="unit" maxlength="20" value="{{ asset['unit'] or 'unidad' }}" list="unitOptions" required>
+                                <datalist id="unitOptions">
+                                    <option value="unidad"></option>
+                                    <option value="bolsa"></option>
+                                    <option value="rollo"></option>
+                                    <option value="juego"></option>
+                                    <option value="caja"></option>
+                                    <option value="metro"></option>
+                                </datalist>
+                                <small class="error-msg"></small>
+                            </div>
+                            <div class="form-group">
+                                <label for="current_stock">Stock actual</label>
+                                <input type="number" id="current_stock" name="current_stock" min="0" step="0.01" value="{{ asset['current_stock'] }}" required>
+                                <small class="error-msg"></small>
+                            </div>
+                            <div class="form-group">
+                                <label for="min_stock">Stock mínimo</label>
+                                <input type="number" id="min_stock" name="min_stock" min="0" step="0.01" value="{{ asset['min_stock'] }}" required>
+                                <small class="error-msg"></small>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="notes">Observaciones <span class="optional">(opcional)</span></label>
+                            <textarea id="notes" name="notes" maxlength="255" rows="3" placeholder="Ej.: le falta una tecla, cable pelado">{{ asset["notes"] or "" }}</textarea>
+                            <small class="error-msg"></small>
+                        </div>
+
+                        <div class="check-group">
+                            <label class="check">
+                                <input type="checkbox" id="has_computer_details" name="has_computer_details" value="1" data-toggles="computerDetails" {{ "checked" if computer_detail }}>
+                                <span>Es una torre o un portátil: agregar detalle de cómputo</span>
+                            </label>
+                        </div>
+
+                        <fieldset class="form-section" id="computerDetails" {{ "" if computer_detail else "hidden disabled" }}>
+                            <legend>Detalle de cómputo</legend>
+                            <div class="form-grid">
+                                <div class="form-group span-2">
+                                    <label for="processor">Procesador</label>
+                                    <input type="text" id="processor" name="processor" maxlength="80" value="{{ computer_detail['processor'] if computer_detail else '' }}" placeholder="Ej.: Intel Core i5-8500" required>
+                                    <small class="error-msg"></small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="ram_gb">Memoria RAM (GB)</label>
+                                    <input type="number" id="ram_gb" name="ram_gb" min="1" step="1" value="{{ computer_detail['ram_gb'] if computer_detail else '' }}" placeholder="Ej.: 8" required>
+                                    <small class="error-msg"></small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="disk_type">Tipo de disco</label>
+                                    <select id="disk_type" name="disk_type" required>
+                                        <option value="" disabled {{ "selected" if not computer_detail }}>Selecciona un tipo</option>
+                                        {% for disk in ["HDD", "SSD", "NVMe"] %}
+                                        <option value="{{ disk }}" {{ "selected" if computer_detail and computer_detail["disk_type"] == disk }}>{{ disk }}</option>
+                                        {% endfor %}
+                                    </select>
+                                    <small class="error-msg"></small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="storage_gb">Almacenamiento (GB)</label>
+                                    <input type="number" id="storage_gb" name="storage_gb" min="1" step="1" value="{{ computer_detail['storage_gb'] if computer_detail else '' }}" placeholder="Ej.: 256" required>
+                                    <small class="error-msg"></small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="disk_serial">Serial del disco <span class="optional">(opcional)</span></label>
+                                    <input type="text" id="disk_serial" name="disk_serial" maxlength="80" value="{{ (computer_detail['disk_serial'] or '') if computer_detail else '' }}">
+                                    <small class="error-msg"></small>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <div class="check-group">
+                            <label class="check">
+                                <input type="checkbox" id="active" name="active" value="1" {{ "checked" if asset["active"] == 1 }}>
+                                <span>Activo en el inventario</span>
+                            </label>
+                        </div>
+
+                        <div class="form-actions">
+                            <a class="btn btn-secondary" href="/assets">Cancelar</a>
+                            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+                        </div>
+                    </form>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="../../static/js/app.js"></script>
+</body>
+</html>
