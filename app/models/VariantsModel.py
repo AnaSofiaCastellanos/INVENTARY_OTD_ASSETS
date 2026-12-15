@@ -3,7 +3,7 @@ from app.db.db import connect
 
 # Cada variante con el nombre de su categoría y las unidades en stock que la usan
 SELECT_VARIANT = (
-    "SELECT v.id, v.category_id, v.name, c.name AS category, v.status, "
+    "SELECT v.id, v.category_id, v.name, c.name AS category, v.active, "
     " COALESCE(SUM(a.current_stock), 0) AS total_stock"
     " FROM variants v"
     " INNER JOIN categories c ON c.id = v.category_id"
@@ -25,6 +25,21 @@ class VariantsModel:
 
             return row.lastrowid
         except sqlite3.IntegrityError:
+            return False
+        finally:
+            conn.close()
+
+    @staticmethod   
+    def updateStatus(variant_id: int, status: int) -> bool:
+        conn = connect()
+        try:
+            conn.execute(
+                "UPDATE variants SET active = ? WHERE id = ?",
+                (status, variant_id))
+            conn.commit()
+            return True
+        except sqlite3.Error as error:
+            print("Description error: ", error)
             return False
         finally:
             conn.close()
@@ -63,20 +78,5 @@ class VariantsModel:
         except sqlite3.Error as error:
             print("Description error: ", error)
             return []
-        finally:
-            conn.close()
-
-    @staticmethod   
-    def updateStatus(variant_id: int, status: int) -> bool:
-        conn = connect()
-        try:
-            conn.execute(
-                "UPDATE variants SET status = ? WHERE id = ?",
-                (status, variant_id))
-            conn.commit()
-            return True
-        except sqlite3.Error as error:
-            print("Description error: ", error)
-            return False
         finally:
             conn.close()

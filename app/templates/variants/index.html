@@ -62,54 +62,57 @@
                         </select>
                         <span class="toolbar-count" data-filter-count></span>
                     </div>
-                    <div class="table-wrap">
-                        <table class="table" id="variantsTable">
-                            <thead>
-                                <tr>
-                                    <th>#</th>
-                                    <th>Nombre</th>
-                                    <th>Categoría</th>
-                                    <th class="num">Activos</th>
-                                    <th class="actions">Acciones</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% for variant in variants %}
-                                <tr data-category="{{ variant['category'] }}">
-                                    <td class="muted">{{ variant["id"] }}</td>
-                                    <td><strong>{{ variant["name"] }}</strong></td>
-                                    <td>{{ variant["category"] }}</td>
-                                    <td class="num">{{ variant["total_stock"]}} </td>
-                                    <td class="actions">
-                                        <div class="row-actions">
-                                            <a class="btn btn-sm btn-secondary" href="/variants/update/{{ variant['id'] }}">Editar</a>
-                                    {% if variant["status"] == 1 %}
-                                      <form method="POST"
-                                        action="/variants/deactivate/{{ variant['id'] }}"
-                                        data-confirm="La variante «{{ variant['name'] }}» dejará de estar disponible al registrar activos. Podrás volver a activarla cuando quieras."
-                                        data-confirm-title="¿Inactivar variante?"
-                                        data-confirm-ok="Inactivar"
-                                        data-confirm-type="danger">
-                                            <button type="submit" class="btn btn-sm btn-danger">Inactivar</button>
-                                     </form>
-                                    {% else %}
-                                    <form method="POST"
-                                        action="/variants/activate/{{ variant['id'] }}"
-                                        data-confirm="La variante «{{ variant['name'] }}» volverá a estar disponible al registrar activos."
-                                        data-confirm-title="¿Activar variante?"
-                                        data-confirm-ok="Activar"
-                                        data-confirm-type="success">
-                                            <button type="submit" class="btn btn-sm btn-success">Activar</button>
-                                    </form>
-                                    {% endif %}
-                                        </div>
-                                    </td>
-                                </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    </div>
-                    <p class="empty-note table-empty" data-filter-empty="variantsTable" hidden>Ninguna variante coincide con la búsqueda.</p>
+                    {% if variants: %}
+                        <div class="table-wrap">
+                            <table class="table" id="variantsTable">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Nombre</th>
+                                        <th>Categoría</th>
+                                        <th class="num">Activos</th>
+                                        <th class="actions">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for variant in variants %}
+                                    <tr data-category="{{ variant['category'] }}">
+                                        <td class="muted">{{ variant["id"] }}</td>
+                                        <td><strong>{{ variant["name"] }}</strong></td>
+                                        <td>{{ variant["category"] }}</td>
+                                        <td class="num">{{ variant["total_stock"]}} </td>
+                                        <td class="actions">
+                                            <div class="row-actions">
+                                                <a class="btn btn-sm btn-secondary" href="/variants/update/{{ variant['id'] }}">Editar</a>
+                                        {% if variant["active"] == 1 %}
+                                        <form method="POST"
+                                            action="/variants/deactivate/{{ variant['id'] }}"
+                                            data-confirm="La variante «{{ variant['name'] }}» dejará de estar disponible al registrar activos. Podrás volver a activarla cuando quieras."
+                                            data-confirm-title="¿Inactivar variante?"
+                                            data-confirm-ok="Inactivar"
+                                            data-confirm-type="danger">
+                                                <button type="submit" class="btn btn-sm btn-danger">Inactivar</button>
+                                        </form>
+                                        {% else %}
+                                        <form method="POST"
+                                            action="/variants/activate/{{ variant['id'] }}"
+                                            data-confirm="La variante «{{ variant['name'] }}» volverá a estar disponible al registrar activos."
+                                            data-confirm-title="¿Activar variante?"
+                                            data-confirm-ok="Activar"
+                                            data-confirm-type="success">
+                                                <button type="submit" class="btn btn-sm btn-success">Activar</button>
+                                        </form>
+                                        {% endif %}
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else : %}
+                        <p class="empty-note table-empty" data-filter-empty="variantsTable" hidden>Ninguna variante coincide con la búsqueda</p>
+                    {% endif %}
                 </section>
             </main>
         </div>

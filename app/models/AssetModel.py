@@ -3,7 +3,7 @@ import sqlite3
 from app.db.db import connect
 
 SELECT_ASSETS = (
-    "SELECT a.id, a.name, a.serial, a.brand, a.model, a.status, a.current_stock, a.created_at,"
+    "SELECT a.id, a.name, a.serial, a.brand, a.model, a.status, a.current_stock, a.created_at, a.condition, "
     " c.name AS category, v.name AS variant, l.name AS location"
     " FROM assets a"
     " INNER JOIN categories c ON c.id = a.category_id"
@@ -28,6 +28,25 @@ class AssetModel:
         self.activo:bool=activo
         self.creadoEn:datetime=creadoEn
 
+    @staticmethod
+    def updateAsset(category_id:int, variant_id:int, name:str, serial:str, brand:str, model:str, status:str, unit:str, current_stock:int, min_stock:int, location_id:int, notes:str, condition:str):
+        conn=connect()
+        try:
+            cursor=conn.execute("UPDATE assets SET category_id = ?, variant_id = ?, name = ?, serial = ?,"
+            " brand = ?, model = ?, status = ?, unit = ?, current_stock = ?,"
+            " min_stock = ?, location_id = ?, notes = ?, condition = ?"
+            " WHERE id = ?",
+            (category_id, variant_id, name, serial, brand, model, status, unit,
+             current_stock, min_stock, location_id, notes, condition, id))
+            conn.commit()
+
+            return cursor.rowcount == 1
+        except sqlite3.Error as error:
+            print("Description error: ", error)
+            return False
+        finally:
+            conn.close()
+            
     @staticmethod
     def getAll():
         conn = connect()
@@ -240,6 +259,8 @@ class AssetModel:
             return []
         finally:
             conn.close()
+
+
 
     
         

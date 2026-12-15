@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Editar activo | Gestión de Activos OTD</title>
+    <title>Editar {{asset["name"]}} | Gestión de Activos OTD</title>
     <link rel="icon" type="image/png" href="../../static/images/logo.png" sizes="16x16">
     <link rel="stylesheet" href="../../static/css/form_access.css">
     <link rel="stylesheet" href="../../static/css/theme.css">
@@ -38,8 +38,8 @@
             <header class="app-topbar">
                 <button type="button" class="nav-toggle" id="navToggle" aria-controls="appSidebar" aria-expanded="false">Menú</button>
                 <div class="app-topbar-title">
-                    <h1>Editar activo</h1>
-                    <p class="app-subtitle">Activo n.º {{ asset["id"] }}</p>
+                    <h1>Editar Activo {{asset["name"]}}</h1>
+                    <p class="app-subtitle">Activo N.º {{ asset["id"] }}</p>
                 </div>
                 <div class="app-topbar-actions">
                     <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar a tema oscuro" title="Cambiar tema"><span class="theme-toggle-icon" aria-hidden="true">🌙</span><span class="theme-toggle-label">Tema oscuro</span></button>
@@ -51,17 +51,23 @@
                 <section class="card form-card">
                     <form id="assetForm" class="app-form card-body" method="POST" novalidate>
                         <div class="form-grid">
-                            <div class="form-group span-2">
+                            <div class="form-group">
                                 <label for="name">Nombre</label>
                                 <input type="text" id="name" name="name" maxlength="120" value="{{ asset['name'] }}" placeholder="Ej.: Teclado, Memoria RAM 8 GB DDR3" required>
                                 <small class="error-msg"></small>
                             </div>
                             <div class="form-group">
+                                <label for="serial">Serial <span class="optional">(opcional)</span></label>
+                                <input type="text" id="serial" name="serial" maxlength="80" value="{{ asset['serial'] or '' }}" placeholder="Déjalo vacío si no tiene">
+                                <small class="error-msg"></small>
+                            </div>
+
+                            <div class="form-group">
                                 <label for="category_id">Categoría</label>
                                 <select id="category_id" name="category_id" required>
-                                    <option value="" disabled {{ "selected" if not asset["category_id"] }}>Selecciona una categoría</option>
+                                    <option value="" disabled {{ 'selected' if not asset['category_id'] }}>Selecciona una categoría</option>
                                     {% for category in categories %}
-                                        <option value="{{ category['id'] }}" {{ "selected" if category["id"] == asset["category_id"] }}>{{ category["name"] }}</option>
+                                        <option value="{{ category['id'] }}" {{ 'selected' if category['id'] == asset['category'] }}>{{ category["name"] }}</option>
                                     {% endfor %}
                                 </select>
                                 <small class="error-msg"></small>
@@ -71,25 +77,32 @@
                                 <select id="variant_id" name="variant_id" data-depends-on="category_id">
                                     <option value="">Sin variante</option>
                                     {% for variant in variants %}
-                                        <option value="{{ variant['id'] }}" data-parent="{{ variant['category_id'] }}" {{ "selected" if variant["id"] == asset["variant_id"] }}>{{ variant["name"] }}</option>
+                                        <option value="{{ variant['id'] }}" data-parent="{{ variant['category_id'] }}" {{ 'selected' if variant['id'] == asset['variant_id'] }}>{{ variant["name"] }}</option>
                                     {% endfor %}
                                 </select>
                                 <small class="error-msg"></small>
                             </div>
-                            <div class="form-group">
-                                <label for="serial">Serial <span class="optional">(opcional)</span></label>
-                                <input type="text" id="serial" name="serial" maxlength="80" value="{{ asset['serial'] or '' }}" placeholder="Déjalo vacío si no tiene">
-                                <small class="error-msg"></small>
-                            </div>
+
                             <div class="form-group">
                                 <label for="status">Estado</label>
                                 <select id="status" name="status" required>
                                     {% for value, label in status.items() %}
-                                        <option value="{{ value }}" {{ "selected" if value == asset["status"] }}>{{ label }}</option>
+                                        <option value="{{ value }}" {{ 'selected' if value == asset['status'] }}>{{ label }}</option>
                                     {% endfor %}
                                 </select>
                                 <small class="error-msg"></small>
                             </div>
+                            
+                            <div class="form-group">
+                                <label for="condition">Condición</label>
+                                <select id="condition" name="condition" required>
+                                    {% for value, label in conditions.items() %}
+                                        <option value="{{ value }}" {{ 'selected' if value == asset['condition'] }}>{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                                <small class="error-msg"></small>
+                            </div>
+
                             <div class="form-group">
                                 <label for="brand">Marca <span class="optional">(opcional)</span></label>
                                 <input type="text" id="brand" name="brand" maxlength="60" value="{{ asset['brand'] or '' }}" placeholder="Ej.: HP, Dell, Genius">
@@ -100,6 +113,7 @@
                                 <input type="text" id="model" name="model" maxlength="80" value="{{ asset['model'] or '' }}" placeholder="Ej.: KBAR211">
                                 <small class="error-msg"></small>
                             </div>
+                            
                             <div class="form-group span-2">
                                 <label for="location_id">Ubicación</label>
                                 <select id="location_id" name="location_id" required>
@@ -186,13 +200,6 @@
                                 </div>
                             </div>
                         </fieldset>
-
-                        <div class="check-group">
-                            <label class="check">
-                                <input type="checkbox" id="active" name="active" value="1" {{ "checked" if asset["active"] == 1 }}>
-                                <span>Activo en el inventario</span>
-                            </label>
-                        </div>
 
                         <div class="form-actions">
                             <a class="btn btn-secondary" href="/assets">Cancelar</a>

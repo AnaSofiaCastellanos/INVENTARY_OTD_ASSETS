@@ -53,6 +53,7 @@
                         <h2>Información general</h2>
                         <div class="badge-row">
                             <span class="badge" data-status="{{asset['status']}}">{{asset["status"].capitalize()}}</span>
+                            <span class="badge {{ 'badge-info' if asset['condition'] == 'nuevo' }}">{{ asset["condition"] | capitalize }}</span>
                         </div>
                     </div>
                     <div class="card-body">
