@@ -73,3 +73,18 @@ class LocationModel:
             return None
         finally:
             conn.close()
+
+    @staticmethod
+    def updateLocation(id:int, name:str)->int:
+        conn=connect()
+        try:
+            row=conn.execute(
+                "UPDATE locations SET name = ? WHERE id = ?",
+                (name, id))
+            conn.commit()
+
+            return row.rowcount
+        except sqlite3.IntegrityError:
+            return False
+        finally:
+            conn.close()

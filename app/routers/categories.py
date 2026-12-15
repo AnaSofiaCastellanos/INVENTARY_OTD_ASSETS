@@ -57,3 +57,20 @@ def createCategory():
     else:
         return render_template("errors/category_exists.html"), 409
 
+@bp.post("/categories/update/<int:id>")
+def updateCategory(id):
+    name = request.form.get("name", "").strip()
+    control = request.form.get("control", "").strip()
+
+    if not name or not control:
+        return render_template("errors/missing_fields.html"), 400
+
+    category_model = CategoryModel(name, control)
+    category_id = category_model.updateCategory(id, name, control)
+
+    if category_id:
+        return redirect(url_for("categories.showPage"))
+    else:
+        return render_template("errors/category_exists.html"), 409
+
+
