@@ -19,7 +19,23 @@ def showForm():
 @bp.route("/variants/update/<int:id>")
 def showFormUpdate(id):
     variant = VariantsModel.getVariantById(id)
-    return render_template("variants/update.html", variant=variant)
+    return render_template("variants/update.html", variant=variant, categories=categories)
+
+@bp.post("/variants/update/<int:id>")
+def updateVariant(id):
+    category_id = request.form.get("category_id", "").strip()
+    name = request.form.get("name", "").strip()
+
+    if not category_id or not name:
+        return render_template("errors/missing_fields.html"), 400
+
+    variant_model = VariantsModel(category_id, name)
+    variant_id = variant_model.updateVariant(id, category_id, name)
+
+    if variant_id:
+        return redirect(url_for("variants.showPage"))
+    else:
+        return render_template("errors/variant_exists.html"), 409
 
 @bp.post("/variants/deactivate/<int:id>")
 def deactivateVariant(id):

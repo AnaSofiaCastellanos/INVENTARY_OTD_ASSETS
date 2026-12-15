@@ -80,3 +80,17 @@ class VariantsModel:
             return []
         finally:
             conn.close()
+
+    @staticmethod
+    def updateVariant(variant_id: int, category_id: int, name: str) -> bool:
+        conn = connect()
+        try:
+            conn.execute(
+                "UPDATE variants SET category_id = ?, name = ? WHERE id = ?",
+                (category_id, name, variant_id))
+            conn.commit()
+            return True
+        except sqlite3.IntegrityError:
+            return False
+        finally:
+            conn.close()

@@ -80,7 +80,20 @@ class CategoryModel:
         finally:
             conn.close()
 
-
+    @staticmethod
+    def updateCategory(category_id:int, name:str, control:str)->bool:
+        conn = connect()
+        try:
+            conn.execute(
+                "UPDATE categories SET name = ?, control = ? WHERE id = ?",
+                (name, control, category_id))
+            conn.commit()
+            return True
+        except sqlite3.Error as error:
+            print("Description error: ", error)
+            return False
+        finally:
+            conn.close()
 
 
 

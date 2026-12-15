@@ -69,13 +69,13 @@
                                     <td class="num">{{location["total_assets"]}} </td>
                                     <td class="actions">
                                         <div class="row-actions">
-                                            <a class="btn btn-sm btn-secondary" href="/locations/edit/{{ location['id'] }}">Editar</a>
+                                            <a class="btn btn-sm btn-secondary" href="/locations/update/{{ location['id'] }}">Editar</a>
                                             {% if location["active"] == 1 %}
                                                 <form method="POST" action="/locations/deactivate/{{ location['id'] }}" onsubmit="return confirm('¿Inactivar esta locación?')">
                                                     <button type="submit" class="btn btn-sm btn-danger">Inactivar</button>
                                                 </form>
                                             {% else %}
-                                                <form method="POST" action="/location/activate/{{ location['id'] }}">
+                                                <form method="POST" action="/locations/activate/{{ location['id'] }}">
                                                     <button type="submit" class="btn btn-sm btn-success">Activar</button>
                                                 </form>
                                             {% endif %}
