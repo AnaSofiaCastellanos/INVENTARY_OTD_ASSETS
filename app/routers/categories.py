@@ -13,19 +13,31 @@ def showForm():
     return render_template("categories/create.html")
 
 @bp.route("/categories/update/<int:id>")
-def showFormUpdate(id):
+def showFormUpdate(id:int):
     category = CategoryModel.getCategoryById(id)
+
+    if not category: 
+        return render_template("errors/not_found.html"),404
+    
     return render_template("categories/update.html", category=category)
 
 @bp.post("/categories/deactivate/<int:id>")
-def showFormDeactivate(id):
+def updateStatusDeactivate(id:int):
     category = CategoryModel.getCategoryById(id)
+
+    if not category: 
+        return render_template("errors/not_found.html"),404
+    
     CategoryModel.updateStatus(category["id"], 0)
     return redirect(url_for("categories.showPage", category=category))
 
 @bp.post("/categories/activate/<int:id>")
-def showFormActivate(id):
+def updateStatusActivate(id:int):
     category = CategoryModel.getCategoryById(id)
+
+    if not category: 
+        return render_template("errors/not_found.html"),404
+
     CategoryModel.updateStatus(category["id"], 1)
     return redirect(url_for("categories.showPage", category=category))
 

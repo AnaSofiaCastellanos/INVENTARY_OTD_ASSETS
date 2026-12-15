@@ -19,17 +19,29 @@ def showForm():
 @bp.route("/variants/update/<int:id>")
 def showFormUpdate(id):
     variant = VariantsModel.getVariantById(id)
+
+    if not variant: 
+        return render_template("errors/not_found.html"),404
+
     return render_template("variants/update.html", variant=variant)
 
 @bp.post("/variants/deactivate/<int:id>")
 def deactivateVariant(id):
     variant = VariantsModel.getVariantById(id)
+
+    if not variant: 
+        return render_template("errors/not_found.html"),404
+    
     VariantsModel.updateStatus(variant["id"], 0)
     return redirect(url_for("variants.showPage", variant=variant))
 
 @bp.post("/variants/activate/<int:id>")
 def activateVariant(id):
     variant = VariantsModel.getVariantById(id)
+
+    if not variant: 
+        return render_template("errors/not_found.html"),404
+    
     VariantsModel.updateStatus(variant["id"], 1)
     return redirect(url_for("variants.showPage", variant=variant))
 

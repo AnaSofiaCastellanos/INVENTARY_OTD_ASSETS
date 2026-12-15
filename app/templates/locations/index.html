@@ -55,7 +55,7 @@
                                 <tr>
                                     <th>#</th>
                                     <th>Nombre</th>
-                                    <th>Dirección</th>
+                                    <th>Piso</th>
                                     <th class="num">Activos</th>
                                     <th class="actions">Acciones</th>
                                 </tr>
@@ -65,7 +65,7 @@
                                 <tr>
                                     <td class="muted">{{location["id"]}} </td>
                                     <td><strong>{{location["name"]}}</strong></td>
-                                    <td class="muted">{{location["address"] or "—"}}</td>
+                                    <td class="muted">{{location["floor"] or "—"}}</td>
                                     <td class="num">{{location["total_assets"]}} </td>
                                     <td class="actions">
                                         <div class="row-actions">

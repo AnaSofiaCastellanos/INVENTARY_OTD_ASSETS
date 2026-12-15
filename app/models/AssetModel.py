@@ -3,7 +3,8 @@ import sqlite3
 from app.db.db import connect
 
 SELECT_ASSETS = (
-    "SELECT a.id, a.name, a.serial, a.brand, a.model, a.status, a.current_stock, a.created_at, a.condition, "
+    "SELECT a.id, a.name, a.serial, a.brand, a.model, a.status, a.condition, a.current_stock, a.created_at,"
+    " a.category_id, a.variant_id, a.location_id, a.unit, a.min_stock, a.notes, a.active, a.station, "
     " c.name AS category, v.name AS variant, l.name AS location"
     " FROM assets a"
     " INNER JOIN categories c ON c.id = a.category_id"
@@ -29,18 +30,49 @@ class AssetModel:
         self.creadoEn:datetime=creadoEn
 
     @staticmethod
-    def updateAsset(category_id:int, variant_id:int, name:str, serial:str, brand:str, model:str, status:str, unit:str, current_stock:int, min_stock:int, location_id:int, notes:str, condition:str):
+    def updateAsset(id, category_id:int, variant_id:int, name:str, serial:str, brand:str, model:str, status:str, unit:str, current_stock:int, min_stock:int, location_id:int, notes:str, condition:str,station:str):
         conn=connect()
         try:
             cursor=conn.execute("UPDATE assets SET category_id = ?, variant_id = ?, name = ?, serial = ?,"
             " brand = ?, model = ?, status = ?, unit = ?, current_stock = ?,"
-            " min_stock = ?, location_id = ?, notes = ?, condition = ?"
+            " min_stock = ?, location_id = ?, notes = ?, condition = ?, station=?"
             " WHERE id = ?",
             (category_id, variant_id, name, serial, brand, model, status, unit,
-             current_stock, min_stock, location_id, notes, condition, id))
+             current_stock, min_stock, location_id, notes, condition, station, id))
             conn.commit()
 
             return cursor.rowcount == 1
+        except sqlite3.Error as error:
+            print("Description error: ", error)
+            return False
+        finally:
+            conn.close()
+
+    @staticmethod
+    def saveComputerDetails(asset_id:int, processor:str, ram_gb:int, disk_type:str, storage_gb:int, disk_serial:str) -> bool:
+        conn=connect()
+        try:
+            conn.execute(
+                "INSERT OR REPLACE INTO computer_details"
+                " (asset_id, processor, ram_gb, disk_type, storage_gb, disk_serial)"
+                " VALUES (?,?,?,?,?,?)",
+                (asset_id, processor, ram_gb, disk_type, storage_gb, disk_serial))
+            conn.commit()
+            return True
+        except sqlite3.Error as error:
+            print("Description error: ", error)
+            return False
+        finally:
+            conn.close()
+
+    @staticmethod
+    def updateStatus(id:int, active:int)->bool:
+        conn=connect()
+        try:
+            conn.execute(
+                "UPDATE assets SET active=? WHERE id=?", (active, id))
+            conn.commit()
+            return True
         except sqlite3.Error as error:
             print("Description error: ", error)
             return False
@@ -75,7 +107,7 @@ class AssetModel:
     def getById(id: int):
         conn = connect()
         try:
-            asset = conn.execute(SELECT_ASSETS + " WHERE a.id = ? AND a.active = 1", (id,))
+            asset = conn.execute(SELECT_ASSETS + " WHERE a.id = ?", (id,))
             return asset.fetchone()
         except sqlite3.Error as error:
             print("Description error: ", error)
@@ -130,7 +162,7 @@ class AssetModel:
             conn.close()
 
     @staticmethod
-    def countAssets(total_assets:bool=None, functional_status:bool=None, damaged_status:bool=None, repair_status:bool=None,on_leave_status:bool=None, current_stock:bool=None, out_stock:bool=None, min_stock:bool=None, id: int = None):
+    def countAssets(total_assets:bool=None, functional_status:bool=None, damaged_status:bool=None, repair_status:bool=None,on_leave_status:bool=None, current_stock:bool=None, out_stock:bool=None, min_stock:bool=None, id: int = None, news:bool=None, used:bool=None):
         conn = connect()
         try:
             if id is not None: 
@@ -159,6 +191,12 @@ class AssetModel:
                 if(min_stock):
                     query = "SELECT COUNT(id) AS total_assets FROM assets WHERE location_id = ? AND current_stock<min_stock AND active=1"
 
+                if(news):
+                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE location_id = ? AND condition='nuevo' AND active=1"
+
+                if(used):
+                   query = "SELECT COUNT(id) AS total_assets FROM assets WHERE location_id = ? AND condition='usado' AND active=1"
+
             else:
                 params=()
                 if(total_assets):
@@ -184,6 +222,12 @@ class AssetModel:
                 
                 if(min_stock):
                     query = "SELECT COUNT(id) AS total_assets FROM assets WHERE current_stock<min_stock AND active=1"
+
+                if(news):
+                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE condition='nuevo' AND active=1"
+                
+                if(used):
+                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE condition='usado' AND active=1"
 
             row = conn.execute(query, params).fetchone()
             return row["total_assets"]

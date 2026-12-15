@@ -60,8 +60,13 @@
                     </article> 
 
                     <article class="kpi">
-                        <p class="kpi-label">Dañados</p>
-                        <p class="kpi-value">{{damaged_assets}} </p>
+                        <p class="kpi-label">Unidades sin stock</p>
+                        <p class="kpi-value">{{out_stock}}</p>
+                    </article>
+                
+                    <article class="kpi">
+                        <p class="kpi-label">Nuevos</p>
+                        <p class="kpi-value">{{news}} </p>
                     </article>
 
                     <article class="kpi">
@@ -72,18 +77,23 @@
                     <article class="kpi">
                         <p class="kpi-label">Unidades en stock</p>
                         <p class="kpi-value">{{current_stock_assets}}</p>
-                    </article>
+                    </article> 
 
                     <article class="kpi">
-                        <p class="kpi-label">Unidades sin stock</p>
-                        <p class="kpi-value">{{out_stock}}</p>
+                        <p class="kpi-label">Dañados</p>
+                        <p class="kpi-value">{{damaged_assets}} </p>
                     </article>
-
+                     
                     <article class="kpi">
                         <p class="kpi-label">Bajo el stock mínimo</p>
                         <p class="kpi-value">{{min_stock_assets}} </p>
                     </article>
 
+                    <article class="kpi">
+                        <p class="kpi-label">Usados</p>
+                        <p class="kpi-value">{{used}} </p>
+                    </article>
+                    
                     <article class="kpi">
                         <p class="kpi-label">Movimientos del día</p>
                         <p class="kpi-value">{{total_transactions}} </p>
@@ -123,7 +133,7 @@
                             </div>
                         </section>
                         <section class="card">
-                            <div class="card-header"
+                            <div class="card-header">
                                 <h2>Bajo el stock mínimo</h2>
                             </div>
                             <div class="table-wrap">

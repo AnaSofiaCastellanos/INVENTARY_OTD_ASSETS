@@ -49,7 +49,7 @@
 
             <main class="app-content">
                 <section class="card form-card">
-                    <form id="assetForm" class="app-form card-body" method="POST" novalidate>
+                    <form id="assetForm" class="app-form card-body" action="/assets/update/{{ asset['id'] }}" method="POST" novalidate>
                         <div class="form-grid">
                             <div class="form-group">
                                 <label for="name">Nombre</label>
@@ -92,7 +92,6 @@
                                 </select>
                                 <small class="error-msg"></small>
                             </div>
-                            
                             <div class="form-group">
                                 <label for="condition">Condición</label>
                                 <select id="condition" name="condition" required>
@@ -114,7 +113,7 @@
                                 <small class="error-msg"></small>
                             </div>
                             
-                            <div class="form-group span-2">
+                            <div class="form-group">
                                 <label for="location_id">Ubicación</label>
                                 <select id="location_id" name="location_id" required>
                                     <option value="" disabled {{ "selected" if not asset["location_id"] }}>Selecciona una ubicación</option>
@@ -122,6 +121,11 @@
                                         <option value="{{ location['id'] }}" {{ "selected" if location["id"] == asset["location_id"] }}>{{ location["name"] }}</option>
                                     {% endfor %}
                                 </select>
+                                <small class="error-msg"></small>
+                            </div>
+                            <div class="form-group">
+                                <label for="station">Estación <span class="optional">(opcional)</span></label>
+                                <input type="text" id="station" name="station" maxlength="20" value="{{ asset['station'] or '' }}" placeholder="Ej.: 14">
                                 <small class="error-msg"></small>
                             </div>
                         </div>

@@ -3,7 +3,7 @@ from app.db.db import connect
 
 # Cada ubicación con el número de activos que tiene
 SELECT_LOCATIONS = (
-    "SELECT l.id, l.name, l.address, l.status, COUNT(a.id) AS total_assets"
+    "SELECT l.id, l.name, l.floor, l.active, COUNT(a.id) AS total_assets"
     " FROM locations l"
     " LEFT JOIN assets a ON a.location_id = l.id")
 

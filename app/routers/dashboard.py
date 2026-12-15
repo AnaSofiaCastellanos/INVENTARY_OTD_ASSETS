@@ -25,6 +25,8 @@ def showPage():
     current_stock_assets=AssetModel.countAssets(None,None,None,None,None, True)
     out_stock=AssetModel.countAssets(None,None,None,None,None,None,True)
     min_stock_assets=AssetModel.countAssets(None,None,None,None,None,None,None,True)
+    news=AssetModel.countAssets(None, None,None, None, None, None, None, None, None, True)
+    used=AssetModel.countAssets(None, None,None, None, None, None, None, None, None, None, True)
 
     status={
         "operativo":functional_status,
@@ -53,7 +55,9 @@ def showPage():
                                status=status,
                                min_stock=min_stock,
                                total_transactions=transactions, 
-                               recent_assets=recent_assets
+                               recent_assets=recent_assets, 
+                               news=news,
+                               used=used
                             )
 
     if session["user_role"] == "operador":

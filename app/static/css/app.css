@@ -165,7 +165,7 @@
 /* ---------- Cifras del inicio ---------- */
 .kpi-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 16px;
     margin-bottom: 20px;
 }
@@ -350,22 +350,35 @@
     border-top: 1px solid #e2e8f0;
 }
 
-/* ---------- Detalle ---------- */
-.detail-grid {
+/* ---------- Detalle de un activo: datos agrupados ---------- */
+.detail-groups {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px 24px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px 40px;
 }
-.detail-grid .span-all { grid-column: 1 / -1; }
-.detail-grid dt {
+.detail-group h3,
+.detail-notes h3 {
     color: var(--muted);
     font-size: 0.76rem;
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
+    padding-bottom: 8px;
     margin-bottom: 4px;
+    border-bottom: 1px solid var(--border);
 }
-.detail-grid dd { font-size: 0.98rem; overflow-wrap: anywhere; }
+.detail-list {
+    display: grid;
+    grid-template-columns: minmax(96px, 36%) minmax(0, 1fr);
+}
+.detail-list dt,
+.detail-list dd { padding: 7px 0; font-size: 0.95rem; }
+.detail-list dt { color: var(--muted); }
+.detail-list dd { font-weight: 600; overflow-wrap: anywhere; }
+.detail-notes { margin-top: 24px; }
+.detail-notes p { padding-top: 7px; font-size: 0.95rem; }
+.detail-list .is-empty,
+.detail-notes .is-empty { color: var(--muted); font-weight: 400; }
 
 /* ---------- Adaptación al tamaño de la pantalla ----------
    De la pantalla más ancha a la más angosta:
