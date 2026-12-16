@@ -30,6 +30,24 @@ class AssetModel:
         self.creadoEn:datetime=creadoEn
 
     @staticmethod
+    def createAsset(name:str, category_id:int, variant_id:int, serial:str, status:str, condition:str,  brand:str, model:str,unit:str, current_stock:int, min_stock:int, location_id:int, station:str, notes:str):
+        conn=connect()
+        try: 
+            cursor=conn.execute("INSERT INTO assets (category_id, variant_id, name, seriaL,"
+            " brand, model, status, unit, current_stock,"
+            " min_stock, location_id, notes, condition, station",
+            (category_id, variant_id, name, serial, brand, model, status, unit,
+            current_stock, min_stock, location_id, notes, condition, station))
+            conn.commit()
+
+            return cursor.lastrowid
+        except sqlite3.Error as error:
+            print("Description error: ", error)
+            return False
+        finally:
+            conn.close()
+
+    @staticmethod
     def updateAsset(id, category_id:int, variant_id:int, name:str, serial:str, brand:str, model:str, status:str, unit:str, current_stock:int, min_stock:int, location_id:int, notes:str, condition:str,station:str):
         conn=connect()
         try:

@@ -43,22 +43,29 @@ def showUpdateForm(id:int):
 @bp.post("/assets/create")
 def createAsset():
     name=request.form.get("name", "").strip()
-    category_id=request.form.get("category_id", "").strip()
-    variant_id=request.form.get("variant_id", "").strip() or None
-    serial=request.form.get("serial", "").strip() or None
+    category_id=request.form.get("category_id", type=int)
     status=request.form.get("status", "").strip()
     condition=request.form.get("condition", "").strip()
-    brand=request.form.get("brand", "").strip() or None
-    model=request.form.get("model", "").strip() or None
-    location_id=request.form.get("location_id", "").strip()
-    station=request.form.get("station", "").strip() or None
+    location_id=request.form.get("location_id", type=int)
     unit=request.form.get("unit", "").strip()
-    current_stock=request.form.get("current_stock", "").strip()
-    min_stock=request.form.get("min_stock", "").strip()
-    notes=request.form.get("notes", "").strip() or None
+    current_stock=request.form.get("current_stock", type=float)
+    min_stock=request.form.get("min_stock", type=float)
 
     if not name or not category_id or not status or not condition or not location_id or not unit or current_stock is None or min_stock is None:
         return render_template("errors/missing_fields.html"),400
+
+    variant_id=request.form.get("variant_id", "").strip() or None
+    serial=request.form.get("serial", "").strip() or None
+    brand=request.form.get("brand", "").strip() or None
+    model=request.form.get("model", "").strip() or None
+    station=request.form.get("station", "").strip() or None
+    notes=request.form.get("notes", "").strip() or None
+
+    asset_id=AssetModel.createAsset(name, category_id, variant_id, serial, status, condition, brand, model, unit, current_stock, min_stock, location_id, station, notes)
+
+    if not asset_id: 
+        return render_template("errors/not_saved.html"),400
+
 
     if(request.form.get("has_computer_details")):
         processor=request.form.get("processor", "").strip()
@@ -73,7 +80,7 @@ def createAsset():
         if not AssetModel.saveComputerDetails(id, processor, ram_gb, disk_type, storage_gb, disk_serial):
             return render_template("errors/not_saved.html"),400
 
-    
+    return redirect(url_for("assets.showAssetDetails", id=asset_id))
 
 @bp.post("/assets/update/<int:id>")
 def updateAsset(id:int):

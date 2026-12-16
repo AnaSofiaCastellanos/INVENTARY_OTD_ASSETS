@@ -14,7 +14,7 @@ class SupplierModel:
     def getAllSuppliers():
         conn = connect()
         try:
-            suppliers = conn.execute("SELECT * FROM suppliers ORDER BY name ASC")
+            suppliers = conn.execute("SELECT * FROM suppliers ORDER BY id ASC")
             return suppliers.fetchall()
         except sqlite3.Error as error:
             print("Description error: ", error)

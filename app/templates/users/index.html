@@ -73,21 +73,30 @@
                                     <td><strong>{{ user["name"] }}</strong></td>
                                     <td>{{ user["email"] }}</td>
                                     {% if user["role"] == "admin" %}
-                                    <td><span class="badge badge-info">{{ user["role"] }}</span></td>
+                                        <td><span class="badge badge-info">{{ user["role"].capitalize() }}</span></td>
                                     {% else %}
-                                    <td><span class="badge badge-secondary">{{ user["role"] }}</span></td>
+                                        <td><span class="badge badge-secondary">{{ user["role"].capitalize() }}</span></td>
                                     {% endif %}
                                     {% if user["active"] == 1 %}
-                                    <td><span class="badge badge-ok">Activo</span></td>
+                                        <td><span class="badge badge-ok">Activo</span></td>
                                     {% else %}
-                                    <td><span class="badge badge-error">Inactivo</span></td>
+                                        <td><span class="badge badge-error">Inactivo</span></td>
                                     {% endif %}
                                     <td class="muted nowrap">{{ user["created_at"].strftime("%d/%m/%Y %H:%M:%S") }}</td>
                                     <td class="actions">
                                         <div class="row-actions">
-                                            <a class="btn btn-sm btn-secondary" href="/users/edit/{{ user['id'] }}">Editar</a>
+                                            {% if user["role"] == 'admin' %}
+                                                <form method="POST" action="/users/update-to-operator/{{ user['id'] }}">
+                                                    <button type="submit" class="btn btn-sm btn-secondary">Cambiar a Operativo</button>
+                                                </form>
+                                            {% else %}
+                                                <form method="POST" action="/users/update-to-admin/{{ user['id'] }}">
+                                                    <button type="submit" class="btn btn-sm btn-info">Cambiar a Administrativo</button>
+                                                </form>
+                                            {% endif %}
+                                            
                                             {% if user["active"] == 1 %}
-                                                <form method="POST" action="/users/deactivate/{{ user['id'] }}" onsubmit="return confirm('¿Inactivar este usuario?')">
+                                                <form method="POST" action="/users/deactivate/{{ user['id'] }}">
                                                     <button type="submit" class="btn btn-sm btn-danger">Inactivar</button>
                                                 </form>
                                             {% else %}

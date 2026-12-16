@@ -53,6 +53,18 @@ class CategoryModel:
             conn.close()
 
     @staticmethod
+    def getCategoryName(name:str):
+        conn = connect()
+        try:
+            category = conn.execute(SELECT_CATEGORY + " WHERE c.name = ? GROUP BY c.id", (name,))
+            return category.fetchone()
+        except sqlite3.Error as error:
+            print("Description error: ", error)
+            return None
+        finally:
+            conn.close()
+
+    @staticmethod
     def getCategoryByActive():
         conn = connect()
         try:

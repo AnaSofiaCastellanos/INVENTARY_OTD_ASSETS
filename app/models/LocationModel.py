@@ -12,12 +12,12 @@ class LocationModel:
         self.name:str=name
 
     @staticmethod
-    def createLocation(name:str)->int:
+    def createLocation(name:str, floor:str)->int:
         conn=connect()
         try:
             row=conn.execute(
-                "INSERT INTO locations (name) VALUES(?)",
-                (name,))
+                "INSERT INTO locations (name, floor) VALUES(?,?)",
+                (name,floor))
             conn.commit()
 
             return row.lastrowid
@@ -27,10 +27,25 @@ class LocationModel:
             conn.close()
 
     @staticmethod
+    def updateLocation(id:int, name:str, floor:str)->int:
+        conn=connect()
+        try:
+            row=conn.execute(
+                "UPDATE locations SET name = ?, floor=? WHERE id = ?",
+                (name, floor, id))
+            conn.commit()
+    
+            return row.rowcount
+        except sqlite3.IntegrityError:
+            return False
+        finally:
+            conn.close()
+
+    @staticmethod
     def getAll():
         conn=connect()
         try:
-            locations=conn.execute(SELECT_LOCATIONS + " GROUP BY l.id ORDER BY l.name ASC")
+            locations=conn.execute(SELECT_LOCATIONS + " GROUP BY l.id ORDER BY l.id ASC")
             return locations.fetchall()
         except sqlite3.Error as error:
             print("Description error: ", error)
@@ -42,7 +57,7 @@ class LocationModel:
     def getActive():
         conn=connect()
         try:
-            locations=conn.execute(SELECT_LOCATIONS + " WHERE l.status = 1 GROUP BY l.id ORDER BY l.name ASC")
+            locations=conn.execute(SELECT_LOCATIONS + " WHERE l.active = 1 GROUP BY l.id ORDER BY l.name ASC")
             return locations.fetchall()
         except sqlite3.Error as error:
             print("Description error: ", error)
@@ -54,7 +69,7 @@ class LocationModel:
     def getById(id:int):
         conn=connect()
         try:
-            location=conn.execute(SELECT_LOCATIONS + " WHERE l.id = ? AND l.status = 1 GROUP BY l.id", (id,))
+            location=conn.execute(SELECT_LOCATIONS + " WHERE l.id = ? AND l.active = 1 GROUP BY l.id", (id,))
             return location.fetchone()
         except sqlite3.Error as error:
             print("Description error: ", error)
@@ -66,25 +81,10 @@ class LocationModel:
     def getByName(name:str):
         conn=connect()
         try:
-            location=conn.execute(SELECT_LOCATIONS + " WHERE l.name = ? AND l.status = 1 GROUP BY l.id", (name,))
+            location=conn.execute(SELECT_LOCATIONS + " WHERE l.name = ? AND l.active = 1 GROUP BY l.id", (name,))
             return location.fetchone()
         except sqlite3.Error as error:
             print("Description error: ", error)
             return None
-        finally:
-            conn.close()
-
-    @staticmethod
-    def updateLocation(id:int, name:str)->int:
-        conn=connect()
-        try:
-            row=conn.execute(
-                "UPDATE locations SET name = ? WHERE id = ?",
-                (name, id))
-            conn.commit()
-
-            return row.rowcount
-        except sqlite3.IntegrityError:
-            return False
         finally:
             conn.close()

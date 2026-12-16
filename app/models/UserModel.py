@@ -27,6 +27,44 @@ class UserModel:
             conn.close()
 
     @staticmethod
+    def updateAccessAttempts(id:int, attempts:int):
+        conn = connect()
+        try:
+            conn.execute("UPDATE users SET access_attempts = ? WHERE id = ?", (attempts, id))
+            conn.commit()
+            return True
+        except sqlite3.Error as error:
+            print("updateAccessAttempts:", error)
+            return False
+        finally:
+            conn.close()
+
+    @staticmethod
+    def updateStatus(id:int, active:int):
+        conn = connect()
+        try:
+            conn.execute("UPDATE users SET active = ? WHERE id = ?", (active, id))
+            conn.commit()
+            return True
+        except sqlite3.Error as error:
+            print("inactiveUser:", error)
+            return False
+        finally:
+            conn.close()
+
+    @staticmethod
+    def updateRole(id:int, role:str):
+        conn = connect()
+        try:
+            conn.execute("UPDATE users SET role = ? WHERE id = ?", (role, id))
+            conn.commit()
+            return True
+        except sqlite3.Error:
+            return False
+        finally:
+            conn.close()
+
+    @staticmethod
     def getAllUsers():
         conn = connect()
         try:
@@ -103,28 +141,3 @@ class UserModel:
             conn.close()
         return users
 
-    @staticmethod
-    def updateAccessAttempts(id:int, attempts:int):
-        conn = connect()
-        try:
-            conn.execute("UPDATE users SET access_attempts = ? WHERE id = ?", (attempts, id))
-            conn.commit()
-            return True
-        except sqlite3.Error as error:
-            print("updateAccessAttempts:", error)
-            return False
-        finally:
-            conn.close()
-
-    @staticmethod
-    def inactiveUser(id:int):
-        conn = connect()
-        try:
-            conn.execute("UPDATE users SET active = 0 WHERE id = ?", (id,))
-            conn.commit()
-            return True
-        except sqlite3.Error as error:
-            print("inactiveUser:", error)
-            return False
-        finally:
-            conn.close()

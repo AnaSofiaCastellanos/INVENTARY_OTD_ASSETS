@@ -56,6 +56,16 @@
                             <small class="error-msg"></small>
                         </div>
 
+                        <div class="form-group">
+                            <label for="control">Piso</label>
+                            <select id="control" name="control" required>
+                                <option value="" disabled selected>Selecciona un piso</option>
+                                <option value="7" {{ "selected" if location["floor"] == "7" }}>Piso 7 </option>
+                                <option value="8" {{ "selected" if location["floor"] == "7" }}>Piso 8 </option>
+                            </select>
+                            <small class="error-msg"></small>
+                        </div>
+
                         <div class="form-actions">
                             <a class="btn btn-secondary" href="/locations">Cancelar</a>
                             <button type="submit" class="btn btn-primary">Guardar cambios</button>

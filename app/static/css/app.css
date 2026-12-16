@@ -636,3 +636,15 @@ html.modal-open { overflow: hidden; }
     .confirm-overlay,
     .confirm-dialog { transition: none; }
 }
+
+/* Botón para dar el rol de administrador (mismo tamaño y forma que Inactivar y Activar) */
+.app-body .btn-info { background: var(--card); color: #1e40af; border: 1px solid #bfdbfe; }
+.app-body .btn-info:hover { background: #eff6ff; border-color: #93c5fd; }
+:root[data-theme="dark"] .app-body .btn-info { color: #93c5fd; border-color: #1e40af; }
+:root[data-theme="dark"] .app-body .btn-info:hover { background: #172554; border-color: #3b82f6; }
+
+/* Tema oscuro: Inactivar y Activar con mejor contraste */
+:root[data-theme="dark"] .app-body .btn-danger { color: #fca5a5; border-color: #991b1b; }
+:root[data-theme="dark"] .app-body .btn-danger:hover { background: #450a0a; border-color: #dc2626; }
+:root[data-theme="dark"] .app-body .btn-success { color: #86efac; border-color: #166534; }
+:root[data-theme="dark"] .app-body .btn-success:hover { background: #052e16; border-color: #16a34a; }

@@ -59,6 +59,7 @@
                         <div class="form-group">
                             <label for="control">Forma de control</label>
                             <select id="control" name="control" required>
+                                <option value="" disabled selected>Selecciona cómo se controla</option>
                                 <option value="unidad" {{ "selected" if category["control"] == "unidad" }}>Por unidad: cada elemento se registra por separado</option>
                                 <option value="cantidad" {{ "selected" if category["control"] == "cantidad" }}>Por cantidad: se lleva un stock</option>
                             </select>

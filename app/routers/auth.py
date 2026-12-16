@@ -90,7 +90,7 @@ def showResetPasswordPage():
 
 @bp.route("/logout")
 def logout():
-    log_model.create(session["user_id"],"Cierre de sesión de la cuenta del usuario", "users")
+    log_model.create(session["user_id"],"Logout Success","Cierre de sesión de la cuenta del usuario", "users")
 
     session.clear()
     return redirect(url_for("auth.showForm"))

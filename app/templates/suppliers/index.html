@@ -62,6 +62,7 @@
                                     <th>Teléfono</th>
                                     <th>Correo</th>
                                     <th>Estado</th>
+                                    <th class="actions">Acciones</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -76,7 +77,23 @@
                                     {% else %}
                                         <td><span class="badge badge-error">Inactivo</span></td>
                                     {% endif %}
-                                </tr>s
+                                    <td class="actions">
+                                        <div class="row-actions">
+                                            <a class="btn btn-sm btn-secondary" href="/suppliers/update/{{ supplier['id'] }}">Editar</a>
+                                            {% if supplier["active"] == 1 %}
+                                                <form method="POST"
+                                                    action="/suppliers/deactivate/{{ supplier['id'] }}">
+                                                    <button type="submit" class="btn btn-sm btn-danger">Inactivar</button>
+                                                </form>
+                                            {% else %}
+                                                <form method="POST"
+                                                    action="/suppliers/activate/{{ supplier['id'] }}">
+                                                    <button type="submit" class="btn btn-sm btn-success">Activar</button>
+                                                </form>
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                </tr>
                                 {% endfor %}
                             </tbody>
                         </table>

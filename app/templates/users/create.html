@@ -49,7 +49,7 @@
 
             <main class="app-content">
                 <section class="card form-card form-card-narrow">
-                    <form id="userForm" class="app-form card-body" method="POST" novalidate>
+                    <form id="userForm" class="app-form card-body" action="/users/create" method="POST" novalidate>
                         <div class="form-group">
                             <label for="name">Nombre completo</label>
                             <input type="text" id="name" name="name" minlength="3" maxlength="100" value="" placeholder="Nombre y apellido" required>
@@ -90,13 +90,6 @@
                                 </button>
                             </div>
                             <small class="error-msg"></small>
-                        </div>
-
-                        <div class="check-group">
-                            <label class="check">
-                                <input type="checkbox" id="active" name="active" value="1" checked>
-                                <span>Usuario activo</span>
-                            </label>
                         </div>
 
                         <div class="form-actions">
