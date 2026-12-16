@@ -22,12 +22,17 @@
                 <a href="/categories">Categorías</a>
                 <a href="/variants" class="active" aria-current="page">Variantes</a>
                 <a href="/transactions">Transacciones</a>
+                <a href="/sites">Sitios</a>
                 <a href="/locations">Ubicaciones</a>
                 <a href="/suppliers">Proveedores</a>
                 <a href="/users">Usuarios</a>
                 <a href="/logs">Actividad</a>
             </nav>
             <div class="app-sidebar-footer">
+                <div class="app-user">
+                    <span class="app-user-avatar" aria-hidden="true">{{ (username or "?")[0]|upper }}</span>
+                    <span class="app-user-name">{{ username }}</span>
+                </div>
                 <a href="/logout">Cerrar sesión</a>
             </div>
         </aside>
@@ -42,6 +47,7 @@
                     <p class="app-subtitle">Tipos dentro de una categoría, como HDMI o VGA en los cables de video</p>
                 </div>
                 <div class="app-topbar-actions">
+                    {% include "partials/site_selector.html" %}
                     <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar a tema oscuro" title="Cambiar tema">
                         <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
                         <span class="theme-toggle-label">Tema oscuro</span>

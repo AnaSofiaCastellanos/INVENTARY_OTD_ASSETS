@@ -1,4 +1,4 @@
-from flask import Blueprint, redirect, render_template, request
+from flask import Blueprint, redirect, render_template, request, session
 from app.models.LocationModel import *
 from app.models.AssetModel import *
 
@@ -10,7 +10,8 @@ floors={
 
 @bp.route("/locations")
 def showPage():
-    locations=LocationModel.getAll()
+    site_id=session.get("site_id")
+    locations=LocationModel.getAll(site_id)
     return render_template("locations/index.html", locations=locations)
 
 @bp.route("/locations/create")

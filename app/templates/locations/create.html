@@ -22,14 +22,23 @@
                 <a href="/categories">Categorías</a>
                 <a href="/variants">Variantes</a>
                 <a href="/transactions">Transacciones</a>
+                <a href="/sites">Sitios</a>
                 <a href="/locations"  class="active" aria-current="page">Ubicaciones</a>
                 <a href="/suppliers">Proveedores</a>
                 <a href="/users">Usuarios</a>
                 <a href="/logs">Actividad</a>
             </nav>
             <div class="app-sidebar-footer">
+                <div class="app-user">
+                    <span class="app-user-avatar" aria-hidden="true">{{ (username or "?")[0]|upper }}</span>
+                    <span class="app-user-name">{{ username }}</span>
+                </div>
                 <a href="/logout">Cerrar sesión</a>
-            </div>
+            </div>  <span class="app-user-avatar" aria-hidden="true">{{ (username or "?")[0]|upper }}</span>
+                    <span class="app-user-name">{{ username }}</span>
+                </div>
+                <a href="/logout">Cerrar sesión</a>
+            </div>class="theme-toggle"
         </aside>
 
         <div class="nav-backdrop" id="navBackdrop"></div>

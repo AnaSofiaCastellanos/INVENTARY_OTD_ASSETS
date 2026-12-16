@@ -7,6 +7,12 @@ SELECT_LOCATIONS = (
     " FROM locations l"
     " LEFT JOIN assets a ON a.location_id = l.id")
 
+SELECT_LOCATIONS_SITE = (
+    "SELECT l.id, l.name, l.floor, l.active, COUNT(a.id) AS total_assets"
+    " FROM locations l"
+    " LEFT JOIN assets a ON a.location_id = l.id"
+    " AND (? IS NULL OR a.site_id IN (SELECT id FROM locations WHERE site_id = ?))")
+
 class LocationModel:
     def __init__(self,name:str):
         self.name:str=name
@@ -42,10 +48,10 @@ class LocationModel:
             conn.close()
 
     @staticmethod
-    def getAll():
+    def getAll(site_id=None):
         conn=connect()
         try:
-            locations=conn.execute(SELECT_LOCATIONS + " GROUP BY l.id ORDER BY l.id ASC")
+            locations=conn.execute(SELECT_LOCATIONS_SITE + " GROUP BY l.id ORDER BY l.id ASC",(site_id, site_id))
             return locations.fetchall()
         except sqlite3.Error as error:
             print("Description error: ", error)

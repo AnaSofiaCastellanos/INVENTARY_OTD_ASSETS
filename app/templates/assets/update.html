@@ -22,12 +22,17 @@
                 <a href="/categories">Categorías</a>
                 <a href="/variants">Variantes</a>
                 <a href="/transactions">Transacciones</a>
+                <a href="/sites">Sitios</a>
                 <a href="/locations">Ubicaciones</a>
                 <a href="/suppliers">Proveedores</a>
                 <a href="/users">Usuarios</a>
                 <a href="/logs">Actividad</a>
             </nav>
             <div class="app-sidebar-footer">
+                <div class="app-user">
+                    <span class="app-user-avatar" aria-hidden="true">{{ (username or "?")[0]|upper }}</span>
+                    <span class="app-user-name">{{ username }}</span>
+                </div>
                 <a href="/logout">Cerrar sesión</a>
             </div>
         </aside>
@@ -42,6 +47,7 @@
                     <p class="app-subtitle">Activo N.º {{ asset["id"] }}</p>
                 </div>
                 <div class="app-topbar-actions">
+                    {% include "partials/site_selector.html" %}
                     <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar a tema oscuro" title="Cambiar tema"><span class="theme-toggle-icon" aria-hidden="true">🌙</span><span class="theme-toggle-label">Tema oscuro</span></button>
                     <a class="btn btn-secondary" href="/assets">Volver a la lista</a>
                 </div>
@@ -112,20 +118,34 @@
                                 <input type="text" id="model" name="model" maxlength="80" value="{{ asset['model'] or '' }}" placeholder="Ej.: KBAR211">
                                 <small class="error-msg"></small>
                             </div>
-                            
-                            <div class="form-group">
+                        </div>
+
+                        <div class="form-grid form-grid-3">
+                            <div class="form-group ">
                                 <label for="location_id">Ubicación</label>
                                 <select id="location_id" name="location_id" required>
-                                    <option value="" disabled {{ "selected" if not asset["location_id"] }}>Selecciona una ubicación</option>
-                                    {% for location in locations %}
-                                        <option value="{{ location['id'] }}" {{ "selected" if location["id"] == asset["location_id"] }}>{{ location["name"] }}</option>
+                                    <option value="" disabled {{ 'selected' if not asset['location_id'] }}>Selecciona una ubicación</option>
+                                    {% for location in locations: %}
+                                        <option value="{{location['id']}}" {{ 'selected' if location['id'] == asset['location_id'] }}>{{location["name"]}} </option>
                                     {% endfor %}
                                 </select>
                                 <small class="error-msg"></small>
                             </div>
+
+                            <div class="form-group ">
+                                <label for="site_id">Sitio</label>
+                                <select id="site_id" name="site_id" required>
+                                    <option value="" disabled {{ 'selected' if not asset["site_id"] }}>Selecciona un sitio</option>
+                                    {% for site in sites: %}
+                                        <option value="{{site['id']}}" {{ 'selected' if site['id'] == asset['site_id'] }}>{{site["name"]}} </option>
+                                    {% endfor %}
+                                </select>
+                                <small class="error-msg"></small>
+                            </div>
+
                             <div class="form-group">
                                 <label for="station">Estación <span class="optional">(opcional)</span></label>
-                                <input type="text" id="station" name="station" maxlength="20" value="{{ asset['station'] or '' }}" placeholder="Ej.: 14">
+                                <input type="text" id="station" name="station" maxlength="20" value="" placeholder="Ej.: 14">
                                 <small class="error-msg"></small>
                             </div>
                         </div>

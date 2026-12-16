@@ -22,12 +22,17 @@
                 <a href="/categories">Categorías</a>
                 <a href="/variants">Variantes</a>
                 <a href="/transactions">Transacciones</a>
+                <a href="/sites">Sitios</a>
                 <a href="/locations" >Ubicaciones</a>
                 <a href="/suppliers">Proveedores</a>
                 <a href="/users">Usuarios</a>
                 <a href="/logs"  class="active" aria-current="page">Actividad</a>
             </nav>
             <div class="app-sidebar-footer">
+                <div class="app-user">
+                    <span class="app-user-avatar" aria-hidden="true">{{ (username or "?")[0]|upper }}</span>
+                    <span class="app-user-name">{{ username }}</span>
+                </div>
                 <a href="/logout">Cerrar sesión</a>
             </div>
         </aside>
@@ -42,6 +47,7 @@
                     <p class="app-subtitle">Lo que cada usuario ha hecho en el sistema</p>
                 </div>
                 <div class="app-topbar-actions">
+                    {% include "partials/site_selector.html" %}
                     <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar a tema oscuro" title="Cambiar tema">
                         <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
                         <span class="theme-toggle-label">Tema oscuro</span>
@@ -53,8 +59,11 @@
                 <section class="card">
                     <div class="toolbar" data-table-filter="logsTable">
                         <input type="search" class="toolbar-search" placeholder="Buscar por usuario o acción" aria-label="Buscar en la actividad" data-filter-text>
-                        <select aria-label="Filtrar por tabla" data-filter-col="table" data-autofill>
+                        <select aria-label="Filtrar por tabla" data-filter-col="table">
                             <option value="">Todas las tablas</option>
+                            {% for value, label in tables.items(): %}
+                                <option value="{{value}} ">{{label.capitalize()}}</option>
+                            {%endfor%}
                         </select>
                         <span class="toolbar-count" data-filter-count></span>
                     </div>
@@ -70,53 +79,19 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <!-- Filas de ejemplo: aquí van los registros reales de la tabla logs. -->
+                                {% for log in logs: %}
                                 <tr data-table="transactions">
-                                    <td class="muted nowrap">2026-12-09 15:20</td>
-                                    <td>Usuario Administrador</td>
-                                    <td><strong>Crear</strong></td>
-                                    <td>transactions</td>
-                                    <td class="num">5</td>
+                                    <td class="muted nowrap">{{log["created_at"]}} </td>
+                                    <td>{{log["user"]}}</td>
+                                    <td><strong>{{log["action"]}}</strong></td>
+                                    <td>{{log["table_name"]}}</td>
+                                    <td class="num">{{log["id"]}}</td>
                                 </tr>
-                                <tr data-table="assets">
-                                    <td class="muted nowrap">2026-12-09 14:10</td>
-                                    <td>Usuario Operador</td>
-                                    <td><strong>Editar</strong></td>
-                                    <td>assets</td>
-                                    <td class="num">1</td>
-                                </tr>
-                                <tr data-table="">
-                                    <td class="muted nowrap">2026-12-09 08:02</td>
-                                    <td>Usuario Operador</td>
-                                    <td><strong>Iniciar sesión</strong></td>
-                                    <td>—</td>
-                                    <td class="num">—</td>
-                                </tr>
-                                <tr data-table="users">
-                                    <td class="muted nowrap">2026-12-08 17:45</td>
-                                    <td>Usuario Administrador</td>
-                                    <td><strong>Crear</strong></td>
-                                    <td>users</td>
-                                    <td class="num">4</td>
-                                </tr>
-                                <tr data-table="assets">
-                                    <td class="muted nowrap">2026-12-08 11:25</td>
-                                    <td>Usuario Administrador</td>
-                                    <td><strong>Editar</strong></td>
-                                    <td>assets</td>
-                                    <td class="num">3</td>
-                                </tr>
-                                <tr data-table="variants">
-                                    <td class="muted nowrap">2026-12-05 09:30</td>
-                                    <td>Usuario Administrador</td>
-                                    <td><strong>Eliminar</strong></td>
-                                    <td>variants</td>
-                                    <td class="num">19</td>
-                                </tr>
+                                {% endfor%}
                             </tbody>
                         </table>
                     </div>
-                    <p class="empty-note table-empty" data-filter-empty="logsTable" hidden>Ningún registro coincide con la búsqueda.</p>
+                    <p class="empty-note table-empty" data-filter-empty="logsTable" hidden>Ningún registro coincide con la búsqueda</p>
                 </section>
             </main>
         </div>

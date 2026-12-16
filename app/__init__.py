@@ -1,7 +1,8 @@
 import os
 from dotenv import load_dotenv
 from flask import Flask, redirect, render_template, request, session,url_for
-from app.routers import auth,assets,dashboard,categories,locations,users,suppliers,logs,transactions,variants
+from app.routers import auth,assets,dashboard,categories,locations,users,suppliers,logs,transactions,variants,sites
+from app.models.SiteModel import SiteModel
 
 load_dotenv()
 
@@ -40,6 +41,9 @@ app.register_blueprint(transactions.bp)
 #Routes Variants
 app.register_blueprint(variants.bp)
 
+#Routes Sitios
+app.register_blueprint(sites.bp)
+
 @app.before_request
 def requireLogin():
     if request.endpoint in PUBLIC or request.endpoint is None: 
@@ -55,5 +59,11 @@ def notFound(error):
 @app.errorhandler(500)
 def serverError(error):
     return render_template("errors/500.html"), 500
+
+@app.context_processor
+def siteContext():
+    if "user_id" not in session:
+        return {}
+    return {"sites_menu": SiteModel.getActive(), "current_site_id": session.get("site_id")}
 
 

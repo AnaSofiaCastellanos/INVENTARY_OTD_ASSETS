@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sitios | Gestión de Activos OTD</title>
+    <link rel="icon" type="image/png" href="../static/images/logo.png" sizes="16x16">
+    <link rel="stylesheet" href="../../static/css/form_access.css">
+    <link rel="stylesheet" href="../../static/css/theme.css">
+    <link rel="stylesheet" href="../../static/css/app.css">
+</head>
+<body class="app-body">
+    <div class="app-shell" id="appShell">
+        <aside class="app-sidebar" id="appSidebar">
+            <a class="app-brand" href="/dashboard">
+                <img class="app-brand-logo" src="../static/images/logo.png" alt="Logo" onerror="this.style.display='none'">
+                <span class="app-brand-name">Gestión de Activos OTD</span>
+            </a>
+            <nav class="app-nav" aria-label="Secciones">
+                <a href="/dashboard">Inicio</a>
+                <a href="/assets">Activos</a>
+                <a href="/categories">Categorías</a>
+                <a href="/variants">Variantes</a>
+                <a href="/transactions">Transacciones</a>
+                <a href="/sites" class="active" aria-current="page">Sitios</a>
+                <a href="/locations">Ubicaciones</a>
+                <a href="/suppliers">Proveedores</a>
+                <a href="/users">Usuarios</a>
+                <a href="/logs">Actividad</a>
+            </nav>
+            <div class="app-sidebar-footer">
+                <div class="app-user">
+                    <span class="app-user-avatar" aria-hidden="true">{{ (username or "?")[0]|upper }}</span>
+                    <span class="app-user-name">{{ username }}</span>
+                </div>
+                <a href="/logout">Cerrar sesión</a>
+            </div>
+        </aside>
+
+        <div class="nav-backdrop" id="navBackdrop"></div>
+
+        <div class="app-main">
+            <header class="app-topbar">
+                <button type="button" class="nav-toggle" id="navToggle" aria-controls="appSidebar" aria-expanded="false">Menú</button>
+                <div class="app-topbar-title">
+                    <h1>Sitios</h1>
+                    <p class="app-subtitle">Sedes de la empresa</p>
+                </div>
+                <div class="app-topbar-actions">
+                    {% include "partials/site_selector.html" %}
+                    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar a tema oscuro" title="Cambiar tema"><span class="theme-toggle-icon" aria-hidden="true">🌙</span><span class="theme-toggle-label">Tema oscuro</span></button>
+                    <a class="btn btn-primary" href="/sites/create">Nuevo sitio</a>
+                </div>
+            </header>
+
+            <main class="app-content">
+                <section class="card">
+                    <div class="table-wrap">
+                        <table class="table" id="sitesTable">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Nombre</th>
+                                    <th>Dirección</th>
+                                    <th class="num">Ubicaciones</th>
+                                    <th>Estado</th>
+                                    <th class="actions">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for site in sites %}
+                                <tr>
+                                    <td class="muted">{{ site["id"] }}</td>
+                                    <td><strong>{{ site["name"] }}</strong></td>
+                                    <td class="muted">{{ site["address"] or "—" }}</td>
+                                    <td class="num">{{ site["total_locations"] }}</td>
+                                    {% if site["active"] == 1 %}
+                                    <td><span class="badge badge-ok">Activo</span></td>
+                                    {% else %}
+                                    <td><span class="badge">Inactivo</span></td>
+                                    {% endif %}
+                                    <td class="actions">
+                                        <div class="row-actions">
+                                            <a class="btn btn-sm btn-secondary" href="/sites/update/{{ site['id'] }}">Editar</a>
+                                            {% if site["active"] == 1 %}
+                                                <form method="POST" action="/sites/deactivate/{{ site['id'] }}" onsubmit="return confirm('¿Inactivar este sitio?')">
+                                                    <button type="submit" class="btn btn-sm btn-danger">Inactivar</button>
+                                                </form>
+                                            {% else %}
+                                                <form method="POST" action="/sites/activate/{{ site['id'] }}">
+                                                    <button type="submit" class="btn btn-sm btn-success">Activar</button>
+                                                </form>
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% else %}
+                                <tr>
+                                    <td colspan="6" class="muted">Todavía no hay sitios registrados</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="../../static/js/app.js"></script>
+</body>
+</html>

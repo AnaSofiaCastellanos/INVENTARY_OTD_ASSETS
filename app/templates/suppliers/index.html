@@ -22,14 +22,23 @@
                 <a href="/categories">Categorías</a>
                 <a href="/variants">Variantes</a>
                 <a href="/transactions">Transacciones</a>
+                <a href="/sites">Sitios</a>
                 <a href="/locations" >Ubicaciones</a>
                 <a href="/suppliers" class="active" aria-current="page">Proveedores</a>
                 <a href="/users">Usuarios</a>
                 <a href="/logs" >Actividad</a>
             </nav>
             <div class="app-sidebar-footer">
+                <div class="app-user">
+                    <span class="app-user-avatar" aria-hidden="true">{{ (username or "?")[0]|upper }}</span>
+                    <span class="app-user-name">{{ username }}</span>
+                </div>
                 <a href="/logout">Cerrar sesión</a>
-            </div>
+            </div>  <span class="app-user-avatar" aria-hidden="true">{{ (username or "?")[0]|upper }}</span>
+                    <span class="app-user-name">{{ username }}</span>
+                </div>
+                <a href="/logout">Cerrar sesión</a>
+            </div>class="theme-toggle"
         </aside>
 
         <div class="nav-backdrop" id="navBackdrop"></div>
@@ -42,6 +51,7 @@
                     <p class="app-subtitle">Empresas que surten el almacén</p>
                 </div>
                 <div class="app-topbar-actions">
+                    {% include "partials/site_selector.html" %}
                     <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar a tema oscuro" title="Cambiar tema"><span class="theme-toggle-icon" aria-hidden="true">🌙</span><span class="theme-toggle-label">Tema oscuro</span></button>
                     <a class="btn btn-primary" href="/suppliers/create">Nuevo proveedor</a>
                 </div>

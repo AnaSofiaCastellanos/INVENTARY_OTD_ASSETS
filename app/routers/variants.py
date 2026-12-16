@@ -1,4 +1,4 @@
-from flask import Blueprint, redirect,render_template, request, url_for
+from flask import Blueprint, redirect,render_template, request, url_for, session
 
 from app.models.VariantsModel import *
 from app.models.CategoryModel import *
@@ -9,7 +9,9 @@ bp=Blueprint("variants", __name__)
 
 @bp.route("/variants")
 def showPage():
-    variants = VariantsModel.getAllVariants()
+    site_id=session.get("site_id")
+
+    variants = VariantsModel.getAllVariants(site_id)
     return render_template("variants/index.html", variants=variants, categories=categories)
 
 @bp.route("/variants/create")

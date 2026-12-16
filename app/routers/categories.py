@@ -1,16 +1,18 @@
-from flask import Blueprint, redirect, render_template, request, url_for
+from flask import Blueprint, redirect, render_template, request, session, url_for
 from app.models.CategoryModel import *
 
 bp=Blueprint("categories",__name__)
 
 @bp.route("/categories")
 def showPage():
-    categories = CategoryModel.getAllCategories()
-    return render_template("categories/index.html", categories=categories)
+    site_id=session.get("site_id")
+    
+    categories = CategoryModel.getAllCategories(site_id)
+    return render_template("categories/index.html", categories=categories,username=session["user_name"])
 
 @bp.route("/categories/create")
 def showForm():
-    return render_template("categories/create.html")
+    return render_template("categories/create.html",username=session["user_name"])
 
 @bp.route("/categories/update/<int:id>")
 def showFormUpdate(id:int):
@@ -19,7 +21,7 @@ def showFormUpdate(id:int):
     if not category: 
         return render_template("errors/not_found.html"),404
     
-    return render_template("categories/update.html", category=category)
+    return render_template("categories/update.html", category=category, username=session["user_name"])
 
 @bp.post("/categories/create")
 def createCategory():

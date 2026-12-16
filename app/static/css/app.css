@@ -648,3 +648,22 @@ html.modal-open { overflow: hidden; }
 :root[data-theme="dark"] .app-body .btn-danger:hover { background: #450a0a; border-color: #dc2626; }
 :root[data-theme="dark"] .app-body .btn-success { color: #86efac; border-color: #166534; }
 :root[data-theme="dark"] .app-body .btn-success:hover { background: #052e16; border-color: #16a34a; }
+
+.site-select { display: flex; align-items: center; gap: 8px; }
+.site-select label { color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+.site-select select { padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--text); font: inherit; font-size: 0.9rem; }
+
+.app-user { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.app-user-avatar {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--brand, var(--primary));
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+.app-user-name { font-weight: 600; color: var(--text); line-height: 1.25; overflow-wrap: anywhere; }

@@ -9,6 +9,14 @@ SELECT_VARIANT = (
     " INNER JOIN categories c ON c.id = v.category_id"
     " LEFT JOIN assets a ON a.variant_id = v.id")
 
+SELECT_VARIANT_SITE = (
+    "SELECT v.id, v.category_id, v.name, c.name AS category, v.active,"
+    " COALESCE(SUM(a.current_stock), 0) AS total_stock"
+    " FROM variants v"
+    " INNER JOIN categories c ON c.id = v.category_id"
+    " LEFT JOIN assets a ON a.variant_id = v.id"
+    " AND (? IS NULL OR a.site_id IN (SELECT id FROM locations WHERE site_id = ?))")
+
 class VariantsModel:
     def __init__(self, category_id: int, name: str):
         self.category_id: int = category_id
@@ -45,10 +53,10 @@ class VariantsModel:
             conn.close()
 
     @staticmethod
-    def getAllVariants():
+    def getAllVariants(site_id=None):
         conn = connect()
         try:
-            variants = conn.execute(SELECT_VARIANT + " GROUP BY v.id ORDER BY v.id ASC")
+            variants = conn.execute(SELECT_VARIANT_SITE + " GROUP BY v.id ORDER BY v.id ASC",  (site_id, site_id))
             return variants.fetchall()
         except sqlite3.Error as error:
             print("Description error: ", error)

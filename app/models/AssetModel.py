@@ -4,12 +4,13 @@ from app.db.db import connect
 
 SELECT_ASSETS = (
     "SELECT a.id, a.name, a.serial, a.brand, a.model, a.status, a.condition, a.current_stock, a.created_at,"
-    " a.category_id, a.variant_id, a.location_id, a.unit, a.min_stock, a.notes, a.active, a.station, "
-    " c.name AS category, v.name AS variant, l.name AS location"
+    " a.category_id, a.variant_id, a.location_id, a.unit, a.min_stock, a.notes, a.active, a.station, a.site_id, "
+    " c.name AS category, v.name AS variant, l.name AS location, s.name AS site "
     " FROM assets a"
     " INNER JOIN categories c ON c.id = a.category_id"
     " LEFT JOIN variants v ON v.id = a.variant_id"
-    " INNER JOIN locations l ON l.id = a.location_id")
+    " INNER JOIN locations l ON l.id = a.location_id"
+    " LEFT JOIN sites s ON s.id = a.site_id")
 
 class AssetModel:
     def __init__(self, idCategoria:int, idVariante:int, nombre:str, serial:str, marca:str, modelo:str, estado:str, unidad:int, stockActual:int, 
@@ -30,14 +31,15 @@ class AssetModel:
         self.creadoEn:datetime=creadoEn
 
     @staticmethod
-    def createAsset(name:str, category_id:int, variant_id:int, serial:str, status:str, condition:str,  brand:str, model:str,unit:str, current_stock:int, min_stock:int, location_id:int, station:str, notes:str):
+    def createAsset(name:str, category_id:int, variant_id:int, serial:str, status:str, condition:str,  brand:str, model:str,unit:str, current_stock:int, min_stock:int, location_id:int, site_id:int, station:str, notes:str):
         conn=connect()
         try: 
-            cursor=conn.execute("INSERT INTO assets (category_id, variant_id, name, seriaL,"
+            cursor=conn.execute("INSERT INTO assets (category_id, variant_id, name, serial,"
             " brand, model, status, unit, current_stock,"
-            " min_stock, location_id, notes, condition, station",
+            " min_stock, location_id, notes, condition, station, site_id) "
+            "   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (category_id, variant_id, name, serial, brand, model, status, unit,
-            current_stock, min_stock, location_id, notes, condition, station))
+            current_stock, min_stock, location_id, notes, condition, station,site_id))
             conn.commit()
 
             return cursor.lastrowid
@@ -48,15 +50,15 @@ class AssetModel:
             conn.close()
 
     @staticmethod
-    def updateAsset(id, category_id:int, variant_id:int, name:str, serial:str, brand:str, model:str, status:str, unit:str, current_stock:int, min_stock:int, location_id:int, notes:str, condition:str,station:str):
+    def updateAsset(id, category_id:int, variant_id:int, name:str, serial:str, brand:str, model:str, status:str, unit:str, current_stock:int, min_stock:int, location_id:int, notes:str, condition:str,station:str, site_id:int):
         conn=connect()
         try:
             cursor=conn.execute("UPDATE assets SET category_id = ?, variant_id = ?, name = ?, serial = ?,"
             " brand = ?, model = ?, status = ?, unit = ?, current_stock = ?,"
-            " min_stock = ?, location_id = ?, notes = ?, condition = ?, station=?"
+            " min_stock = ?, location_id = ?, notes = ?, condition = ?, station=?, site_id=?"
             " WHERE id = ?",
             (category_id, variant_id, name, serial, brand, model, status, unit,
-             current_stock, min_stock, location_id, notes, condition, station, id))
+             current_stock, min_stock, location_id, notes, condition, station,site_id, id))
             conn.commit()
 
             return cursor.rowcount == 1
@@ -98,10 +100,12 @@ class AssetModel:
             conn.close()
             
     @staticmethod
-    def getAll():
+    def getAll(site_id=None):
         conn = connect()
         try:
-            assets = conn.execute(SELECT_ASSETS + " ORDER BY a.id ASC")
+            assets = conn.execute(
+                SELECT_ASSETS + " WHERE (? IS NULL OR a.site_id = ?) ORDER BY a.id ASC",
+                (site_id, site_id))
             return assets.fetchall()
         except sqlite3.Error as error:
             print("Description error: ", error)
@@ -165,90 +169,14 @@ class AssetModel:
         conn=connect()
         try:
             query=conn.execute("SELECT l.id, l.name, COUNT(a.id) AS total_assets"
-                "FROM locations l"
-                "LEFT JOIN assets a ON a.location_id = l.id"
-                "GROUP BY l.id"
-                "ORDER BY l.name ASC")
+                " FROM locations l"
+                " LEFT JOIN assets a ON a.location_id = l.id"
+                " GROUP BY l.id"
+                " ORDER BY l.name ASC")
             conn.commit()
             query.fetchone()
 
             return query["total_assets"] 
-        except sqlite3.Error as error:
-            print("Description error: ", error)
-            return None
-        finally:
-            conn.close()
-
-    @staticmethod
-    def countAssets(total_assets:bool=None, functional_status:bool=None, damaged_status:bool=None, repair_status:bool=None,on_leave_status:bool=None, current_stock:bool=None, out_stock:bool=None, min_stock:bool=None, id: int = None, news:bool=None, used:bool=None):
-        conn = connect()
-        try:
-            if id is not None: 
-                params=(id,)
-                if(total_assets):
-                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE location_id = ? AND active=1"
-
-                if(functional_status):
-                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE location_id = ? AND status='operativo' AND active=1"
-
-                if(damaged_status):
-                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE location_id = ? AND  status='dañado' AND active=1"
-
-                if(repair_status):
-                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE location_id = ? AND status='en reparación' AND active=1"
-
-                if(on_leave_status):
-                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE location_id = ? AND status='de baja' AND active=1"
-
-                if(current_stock):
-                    query = "SELECT COALESCE(SUM(current_stock), 0) AS total_assets FROM assets WHERE location_id = ? AND active=1"
-
-                if(out_stock):
-                    query = "SELECT COUNT(id) AS total_assetsFROM assets WHERE location_id = ? AND current_stock<=0 AND active=1"
-
-                if(min_stock):
-                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE location_id = ? AND current_stock<min_stock AND active=1"
-
-                if(news):
-                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE location_id = ? AND condition='nuevo' AND active=1"
-
-                if(used):
-                   query = "SELECT COUNT(id) AS total_assets FROM assets WHERE location_id = ? AND condition='usado' AND active=1"
-
-            else:
-                params=()
-                if(total_assets):
-                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE active=1"
-                
-                if(functional_status):
-                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE status='operativo' AND active=1"
-                
-                if(damaged_status):
-                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE status='dañado' AND active=1"
-                
-                if(repair_status):
-                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE status='en reparación' AND active=1"
-
-                if(on_leave_status):
-                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE status='de baja' AND active=1"
-                
-                if(current_stock):
-                    query = "SELECT COALESCE(SUM(current_stock), 0) AS total_assets FROM assets WHERE active=1"
-                
-                if(out_stock):
-                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE current_stock<=0 AND active=1"
-                
-                if(min_stock):
-                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE current_stock<min_stock AND active=1"
-
-                if(news):
-                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE condition='nuevo' AND active=1"
-                
-                if(used):
-                    query = "SELECT COUNT(id) AS total_assets FROM assets WHERE condition='usado' AND active=1"
-
-            row = conn.execute(query, params).fetchone()
-            return row["total_assets"]
         except sqlite3.Error as error:
             print("Description error: ", error)
             return None
@@ -313,12 +241,37 @@ class AssetModel:
                 "FROM transactions t "
                 "INNER JOIN users u ON u.id = t.user_id "
                 "LEFT JOIN suppliers s ON s.id = t.supplier_id "
-                "WHERE t.asset_id = ?"
-                "ORDER BY t.created_at DESC, t.id DESC;", (id,))
+                "WHERE t.asset_id = ? "
+                " ORDER BY t.created_at DESC, t.id DESC;", (id,))
             return transactions.fetchall()
         except sqlite3.Error as error:
             print("Description error: ", error)
             return []
+        finally:
+            conn.close()
+    @staticmethod
+    def getSummary(site_id=None):
+        conn = connect()
+        try:
+            row = conn.execute(
+                "SELECT COUNT(a.id) AS total_assets,"
+                " COALESCE(SUM(a.status = 'operativo'), 0) AS functional,"
+                " COALESCE(SUM(a.status = 'dañado'), 0) AS damaged,"
+                " COALESCE(SUM(a.status = 'en reparación'), 0) AS repair,"
+                " COALESCE(SUM(a.status = 'de baja'), 0) AS on_leave,"
+                " COALESCE(SUM(a.current_stock), 0) AS current_stock,"
+                " COALESCE(SUM(a.current_stock <= 0), 0) AS out_stock,"
+                " COALESCE(SUM(a.current_stock < a.min_stock), 0) AS min_stock,"
+                " COALESCE(SUM(a.condition = 'nuevo'), 0) AS news,"
+                " COALESCE(SUM(a.condition = 'usado'), 0) AS used"
+                " FROM assets a"
+                " INNER JOIN locations l ON l.id = a.location_id"
+                " WHERE a.active = 1 AND (? IS NULL OR a.site_id = ?)",
+                (site_id, site_id))
+            return row.fetchone()
+        except sqlite3.Error as error:
+            print("Description error: ", error)
+            return None
         finally:
             conn.close()
 

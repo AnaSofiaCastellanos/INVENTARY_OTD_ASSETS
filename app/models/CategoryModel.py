@@ -7,6 +7,12 @@ SELECT_CATEGORY = (
     " FROM categories c"
     " LEFT JOIN assets a ON a.category_id = c.id")
 
+SELECT_CATEGORY_SITE = (
+    "SELECT c.id, c.name, c.control, c.active, COALESCE(SUM(a.current_stock), 0) AS total_assets"
+    " FROM categories c"
+    " LEFT JOIN assets a ON a.category_id = c.id"
+    " AND (? IS NULL OR a.site_id IN (SELECT id FROM locations WHERE site_id = ?))")
+
 class CategoryModel:
     def __init__(self, name:str, control:str):
         self.name:str=name
@@ -29,10 +35,10 @@ class CategoryModel:
             conn.close()
 
     @staticmethod
-    def getAllCategories():
+    def getAllCategories(site_id=None):
         conn = connect()
         try:
-            categories = conn.execute(SELECT_CATEGORY + " GROUP BY c.id ORDER BY c.id ASC")
+            categories = conn.execute(SELECT_CATEGORY_SITE + " GROUP BY c.id ORDER BY c.id ASC",  (site_id, site_id))
             return categories.fetchall()
         except sqlite3.Error as error:
             print("Description error: ", error)
