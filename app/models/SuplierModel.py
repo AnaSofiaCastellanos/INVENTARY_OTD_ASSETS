@@ -45,3 +45,42 @@ class SupplierModel:
             return None
         finally:
             conn.close()
+
+    @staticmethod
+    def createSupplier(name: str, phone: str, email: str):
+        conn = connect()
+        try:
+            conn.execute("INSERT INTO suppliers (name, phone, email) VALUES (?, ?, ?)", (name, phone, email))
+            conn.commit()
+        except sqlite3.Error as error:
+            print("Description error: ", error)
+        finally:
+            conn.close()
+
+    @staticmethod
+    def updateSupplierStatus(supplier_id: int, active: bool):
+        conn = connect()
+        try:
+            conn.execute("UPDATE suppliers SET active = ? WHERE id = ?", (active, supplier_id))
+            conn.commit()
+            return True
+        except sqlite3.Error as error:
+            print("Description error: ", error)
+        finally:
+            conn.close()
+
+    @staticmethod
+    def updateSupplier(supplier_id: int, name:str, phone: str, email: str):
+        conn = connect()
+        try: 
+            conn.execute(
+                "UPDATE suppliers SET name = ?, phone = ?, email = ? WHERE id = ?",
+                (name, phone, email, supplier_id)
+            )
+            conn.commit()
+            return True
+        except sqlite3.error as error:
+            print("Description error: ", error)
+            return False
+        finally:
+            conn.close()
