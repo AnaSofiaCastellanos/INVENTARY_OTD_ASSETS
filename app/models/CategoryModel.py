@@ -11,7 +11,7 @@ SELECT_CATEGORY_SITE = (
     "SELECT c.id, c.name, c.control, c.active, COALESCE(SUM(a.current_stock), 0) AS total_assets"
     " FROM categories c"
     " LEFT JOIN assets a ON a.category_id = c.id"
-    " AND (? IS NULL OR a.site_id IN (SELECT id FROM locations WHERE site_id = ?))")
+    " AND (? IS NULL OR a.site_id=?)")
 
 class CategoryModel:
     def __init__(self, name:str, control:str):
@@ -30,6 +30,36 @@ class CategoryModel:
 
             return row.lastrowid
         except sqlite3.IntegrityError:
+            return False
+        finally:
+            conn.close()
+
+    @staticmethod
+    def updateStatus(category_id:int, status:int)->bool:
+        conn = connect()
+        try:
+            conn.execute(
+                "UPDATE categories SET active = ? WHERE id = ?",
+                (status, category_id))
+            conn.commit()
+            return True
+        except sqlite3.Error as error:
+            print("Description error: ", error)
+            return False
+        finally:
+            conn.close()
+
+    @staticmethod
+    def updateCategory(category_id:int, name:str, control:str)->bool:
+        conn = connect()
+        try:
+            conn.execute(
+                "UPDATE categories SET name = ?, control = ? WHERE id = ?",
+                (name, control, category_id))
+            conn.commit()
+            return True
+        except sqlite3.Error as error:
+            print("Description error: ", error)
             return False
         finally:
             conn.close()
@@ -80,36 +110,6 @@ class CategoryModel:
         except sqlite3.Error as error:
             print("Description error: ", error)
             return []
-        finally:
-            conn.close()
-
-    @staticmethod
-    def updateStatus(category_id:int, status:int)->bool:
-        conn = connect()
-        try:
-            conn.execute(
-                "UPDATE categories SET active = ? WHERE id = ?",
-                (status, category_id))
-            conn.commit()
-            return True
-        except sqlite3.Error as error:
-            print("Description error: ", error)
-            return False
-        finally:
-            conn.close()
-
-    @staticmethod
-    def updateCategory(category_id:int, name:str, control:str)->bool:
-        conn = connect()
-        try:
-            conn.execute(
-                "UPDATE categories SET name = ?, control = ? WHERE id = ?",
-                (name, control, category_id))
-            conn.commit()
-            return True
-        except sqlite3.Error as error:
-            print("Description error: ", error)
-            return False
         finally:
             conn.close()
 

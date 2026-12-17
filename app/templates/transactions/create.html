@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nueva categoría | Gestión de Activos OTD</title>
+    <link rel="icon" type="image/png" href="../static/images/logo.png" sizes="16x16">
+    <link rel="stylesheet" href="../../static/css/form_access.css">
+    <link rel="stylesheet" href="../../static/css/theme.css">
+    <link rel="stylesheet" href="../../static/css/app.css">
+</head>
+<body class="app-body">
+    <div class="app-shell" id="appShell">
+        <aside class="app-sidebar" id="appSidebar">
+            <a class="app-brand" href="/dashboard">
+                <img class="app-brand-logo" src="../static/images/logo.png" alt="Logo" onerror="this.style.display='none'">
+                <span class="app-brand-name">Gestión de Activos OTD</span>
+            </a>
+            <nav class="app-nav" aria-label="Secciones">
+                <a href="/dashboard">Inicio</a>
+                <a href="/assets">Activos</a>
+                <a href="/categories">Categorías</a>
+                <a href="/variants">Variantes</a>
+                <a href="/transactions" class="active" aria-current="page">Transacciones</a>
+                <a href="/sites">Sitios</a>
+                <a href="/locations">Ubicaciones</a>
+                <a href="/suppliers">Proveedores</a>
+                <a href="/users">Usuarios</a>
+                <a href="/logs">Actividad</a>
+            </nav>
+            <div class="app-sidebar-footer">
+                <div class="app-user">
+                    <span class="app-user-avatar" aria-hidden="true">{{ (username or "?")[0]|upper }}</span>
+                    <span class="app-user-name">{{ username }}</span>
+                </div>
+                <a href="/logout">Cerrar sesión</a>
+        </aside>
+
+        <div class="nav-backdrop" id="navBackdrop"></div>
+
+        <div class="app-main">
+            <header class="app-topbar">
+                <button type="button" class="nav-toggle" id="navToggle" aria-controls="appSidebar" aria-expanded="false">Menú</button>
+                <div class="app-topbar-title">
+                    <h1>Nuevo movimiento</h1>
+                    <p class="app-subtitle">Registra el movimiento de los activos del almacén</p>
+                </div>
+                <div class="app-topbar-actions">
+                    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar a tema oscuro" title="Cambiar tema"><span class="theme-toggle-icon" aria-hidden="true">🌙</span><span class="theme-toggle-label">Tema oscuro</span></button>
+                    <a class="btn btn-secondary" href="/transactions">Volver a la lista</a>
+                </div>
+            </header>
+
+            <main class="app-content">
+                <section class="card" id="salida">
+                        <div class="card-header">
+                            <h2>Registrar movimientos de stock y ubicación</h2>
+                        </div>
+                        <form id="withdrawForm" class="app-form card-body" action="/transactions/create" method="POST" novalidate>
+                            <div class="form-group">
+                                <label for="asset_id">Activo</label>
+                                <select id="asset_id" name="asset_id" required>
+                                    <option value="" disabled selected>Selecciona un activo</option>
+                                    {% for asset in assets: %}
+                                        <option value="{{asset['id']}}"> ID-{{asset['id']}}: {{asset['name']}}</option>
+                                    {% endfor %}
+                                </select>
+                                <small class="error-msg"></small>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="quantity">Cantidad</label>
+                                    <input type="number" id="quantity" name="quantity" min="1" step="1" value="1" required>
+                                    <small class="error-msg"></small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="location_id">Dónde se va a usar</label>
+                                    <select id="location_id" name="location_id" required>
+                                        <option value="" disabled selected>Selecciona una ubicación</option>
+                                        {% for location in locations: %}
+                                            <option value="{{location['id']}}" data-storage="{{ 1 if 'almac' in location['name']|lower else 0 }}">{{location['name']}}</option>
+                                        {% endfor %}
+                                    </select>
+                                    <small class="error-msg"></small>
+                                </div>
+                            </div>
+
+                            <div class="form-group" id="stationGroup" hidden>
+                                <label for="station">Estación <span class="optional">(opcional)</span></label>
+                                <input type="text" id="station" name="station" maxlength="20" placeholder="Ej.: 14" disabled>
+                                <small class="error-msg"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="notes">Motivo <span class="optional">(opcional)</span></label>
+                                <textarea id="notes" name="notes" maxlength="255" rows="3" placeholder="Ej.: reemplazo del teclado de la estación 14"></textarea>
+                                <small class="error-msg"></small>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Registrar salida</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <section class="card" id="salida">
+                        <div class="card-header">
+                            <h2>Registrar cambios de estado</h2>
+                        </div>
+                        <form id="withdrawForm" class="app-form card-body" action="/transactions/create" method="POST" novalidate>
+                            <div class="form-group">
+                                <label for="asset_id">Activo</label>
+                                <select id="asset_id" name="asset_id" required>
+                                    <option value="" disabled selected>Selecciona un activo</option>
+                                    {% for asset in assets: %}
+                                        <option value="{{asset['id']}}"> ID-{{asset['id']}}: {{asset['name']}}</option>
+                                    {% endfor %}
+                                </select>
+                                <small class="error-msg"></small>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="location_id">Estado</label>
+                                    <select id="location_id" name="location_id" required>
+                                        <option value="" disabled selected>Selecciona una estado</option>
+                                        {% for value, label in status.items(): %}
+                                            <option value="{{value}}">{{label}}</option>
+                                        {% endfor %}
+                                    </select>
+                                    <small class="error-msg"></small>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="notes">Motivo <span class="optional">(opcional)</span></label>
+                                <textarea id="notes" name="notes" maxlength="255" rows="3" placeholder="Ej.: reemplazo del teclado de la estación 14"></textarea>
+                                <small class="error-msg"></small>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Registrar salida</button>
+                            </div>
+                        </form>
+                    </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="../../static/js/app.js"></script>
+    <script>
+    (function () {
+        var locationSelect = document.getElementById("location_id");
+        var group = document.getElementById("stationGroup");
+        var station = document.getElementById("station");
+
+        function toggleStation() {
+            var option = locationSelect.options[locationSelect.selectedIndex];
+            var show = locationSelect.value !== "" && option.getAttribute("data-storage") !== "1";
+            group.hidden = !show;
+            station.disabled = !show;
+            if (!show) station.value = "";
+        }
+
+        locationSelect.addEventListener("change", toggleStation);
+        toggleStation();
+    })();
+</script>
+</body>
+</html>

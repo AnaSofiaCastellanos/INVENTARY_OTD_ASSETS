@@ -12,7 +12,6 @@ bd=Blueprint("dashboard", __name__)
 now=datetime.now()
 
 transactions=TransactionModel.countTransactionsByDate(now)
-recent_assets=AssetModel.getRecent(10)
 sites=SiteModel.getActive()
 
 @bd.route("/dashboard")
@@ -47,8 +46,9 @@ def showPage():
         "de baja":on_leave_status,
     }
 
-    min_stock=AssetModel.getBelowMinStock()
+    min_stock=AssetModel.getBelowMinStock(site_id)
 
+    recent_assets=AssetModel.getRecent(site_id, 10)
     
     if session["user_role"] == "admin":
         return render_template("admin_dashboard.html",

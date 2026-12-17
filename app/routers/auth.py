@@ -18,6 +18,7 @@ def login():
         password=request.form.get("password", "")
         
         if not email or not password:
+            log_model.create(None,"Autenticación","Acceso denegado al aplicativo con el correo " + email, " users","Campos obligatorios incompletos")
             return render_template("errors/missing_fields.html"),400
         
         user_model=UserModel("", email,"","")
@@ -25,14 +26,15 @@ def login():
         user=user_model.getUserByEmail(email)
 
         if not user:
+            log_model.create(None,"Autenticación","Acceso denegado al aplicativo con el correo " + email, " users","Usuario no registrado")
             return render_template("errors/invalid_credentials.html"),401
 
         if user["access_attempts"] <= 0:
-            log_model.create(user["id"],"Cuenta bloqueada","Acceso denegado por bloqueo de cuenta", "users")
+            log_model.create(user["id"],"Autenticación","Acceso denegado por bloqueo de cuenta del usuario N°" + str(user["id"]), "users")
             return render_template("errors/user_blocked.html"),403
 
         if user["active"] == 0:
-            log_model.create(user["id"],"Autenticación fallida","Estado de la cuenta del usuario bloqueada", "users")
+            log_model.create(user["id"],"Autenticación","Acceso denegado por cuenta inactiva del usuario N°" + str(user["id"]), "users")
             return render_template("errors/inactive_user.html"),403
 
         password_ok = check_password_hash(user["password_hash"], password)
@@ -42,12 +44,12 @@ def login():
             user_model.updateAccessAttempts(user["id"], attempts)
 
             if attempts <= 0:
-                user_model.inactiveUser(user["id"])
-                log_model.create(user["id"],"Cuenta bloqueada","Acceso denegado por bloqueo de cuenta", "users")
+                user_model.updateStatus(user["id"],0)
+                log_model.create(user["id"],"Autenticación","Acceso denegado por bloqueo de cuenta del usuario N°" + str(user["id"]), "users")
 
                 return render_template("errors/user_blocked.html"),403
             
-            log_model.create(user["id"],"Autenticación fallida","Acceso denegado por credenciales incorrectas", "users")
+            log_model.create(user["id"],"Autenticación","Acceso denegado por credenciales incorrectas del usuario N°" + str(user["id"]), "users")
             return render_template("errors/invalid_credentials.html"),401
         
         user_model.updateAccessAttempts(user["id"], 3)
@@ -58,7 +60,7 @@ def login():
             session["user_email"] = user["email"]
             session["user_role"] = user["role"]
 
-            log_model.create(user["id"],"Autenticación exitosa","Acceso válido al aplicativo administrativo", "users")
+            log_model.create(user["id"],"Autenticación","Acceso válido al aplicativo administrativo del usuario N°" + str(user["id"]), "users")
 
             return redirect(url_for("dashboard.showPage"))  
         
@@ -68,7 +70,7 @@ def login():
             session["user_email"] = user["email"]
             session["user_role"] = user["role"]
 
-            log_model.create(user["id"],"Autenticación exitosa","Acceso válido al aplicativo operativo", "users")
+            log_model.create(user["id"],"Autenticación","Acceso válido al aplicativo operativo del usuario N°" + str(user["id"]), "users")
 
             return redirect(url_for("dashboard.showPage"))   
           
@@ -90,7 +92,7 @@ def showResetPasswordPage():
 
 @bp.route("/logout")
 def logout():
-    log_model.create(session["user_id"],"Cierre de sesión exitosa","Cierre de sesión de la cuenta del usuario", "users")
+    log_model.create(session.get("user_id"),"Cierre de sesión exitosa","Cierre de sesión de la cuenta del usuario", "users")
 
     session.clear()
     return redirect(url_for("auth.showForm"))

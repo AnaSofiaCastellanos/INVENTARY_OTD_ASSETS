@@ -1,4 +1,4 @@
-from flask import Blueprint,render_template
+from flask import Blueprint,render_template,session
 from app.models.LogModel import *
 
 bp=Blueprint("logs",__name__)
@@ -19,4 +19,4 @@ tables={
 @bp.route("/logs")
 def showPage():
     logs=LogModel.getAll()
-    return render_template("logs/index.html", logs=logs, tables=tables)
+    return render_template("logs/index.html", logs=logs, tables=tables, username=session["user_name"])

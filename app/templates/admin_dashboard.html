@@ -114,15 +114,17 @@
                             <a class="card-link" href="/categories">Ver categorías</a>
                         </div>
                         <div class="card-body">
-                            <ul class="bar-list">
-                                {% for category in categories %}
-                                <li>
-                                    <span class="bar-name">{{ category["name"] }}</span>
-                                    <span class="bar" aria-hidden="true"><span style="width: {{ (category['total_assets'] / max_total * 100) | round(1) }}%"></span></span>
-                                    <span class="bar-value">{{ category["total_assets"] }}</span>
-                                </li>
-                                {% endfor %}
-                            </ul>
+                            {%if categories: %}
+                                <ul class="bar-list">
+                                    {% for category in categories %}
+                                    <li>
+                                        <span class="bar-name">{{ category["name"] }}</span>
+                                        <span class="bar" aria-hidden="true"><span style="width: {{ (category['total_assets'] / max_total * 100) | round(1) }}%"></span></span>
+                                        <span class="bar-value">{{ category["total_assets"] }}</span>
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            {%endif %}
                         </div>
                     </section>
 

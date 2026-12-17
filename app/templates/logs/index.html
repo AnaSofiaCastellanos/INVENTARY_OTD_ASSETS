@@ -62,7 +62,7 @@
                         <select aria-label="Filtrar por tabla" data-filter-col="table">
                             <option value="">Todas las tablas</option>
                             {% for value, label in tables.items(): %}
-                                <option value="{{value}} ">{{label.capitalize()}}</option>
+                                <option value="{{value}}">{{label.capitalize()}}</option>
                             {%endfor%}
                         </select>
                         <span class="toolbar-count" data-filter-count></span>
@@ -74,18 +74,20 @@
                                     <th>Fecha</th>
                                     <th>Usuario</th>
                                     <th>Acción</th>
+                                    <th>Descripción</th>
+                                    <th>Detalles</th>
                                     <th>Tabla</th>
-                                    <th class="num">Registro n.º</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {% for log in logs: %}
-                                <tr data-table="transactions">
+                                <tr data-table="{{ log['table_name'] }}" >
                                     <td class="muted nowrap">{{log["created_at"]}} </td>
                                     <td>{{log["user"]}}</td>
                                     <td><strong>{{log["action"]}}</strong></td>
-                                    <td>{{log["table_name"]}}</td>
-                                    <td class="num">{{log["id"]}}</td>
+                                    <td>{{log["description"]}}</td>
+                                    <td>{{log["details"] or "-"}}</td>
+                                    <td>{{log["table_name"].capitalize()}}</td>
                                 </tr>
                                 {% endfor%}
                             </tbody>

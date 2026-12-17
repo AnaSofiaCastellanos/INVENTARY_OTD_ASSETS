@@ -69,6 +69,22 @@ class AssetModel:
             conn.close()
 
     @staticmethod
+    def updateAssetTransaction(id:int, current_stock:int, location_id:int, station:str=None):
+        conn=connect()
+        try:
+            cursor=conn.execute("UPDATE assets SET current_stock = ?, location_id = ?, station=? "
+            " WHERE id = ?",
+            (current_stock, location_id, station, id))
+            conn.commit()
+
+            return cursor.rowcount == 1
+        except sqlite3.Error as error:
+            print("Description error: ", error)
+            return False
+        finally:
+            conn.close()
+
+    @staticmethod
     def saveComputerDetails(asset_id:int, processor:str, ram_gb:int, disk_type:str, storage_gb:int, disk_serial:str) -> bool:
         conn=connect()
         try:
@@ -151,12 +167,17 @@ class AssetModel:
             conn.close()
 
     @staticmethod
-    def getRecent(limit: int = 5):
+    def getRecent(site_id:int=None, limit: int = 5):
         conn = connect()
         try:
-            assets = conn.execute(
-                SELECT_ASSETS + " WHERE a.active = 1"
-                " ORDER BY a.created_at DESC, a.id DESC LIMIT ?", (limit,))
+            if site_id:
+                assets = conn.execute(
+                    SELECT_ASSETS + " WHERE a.active = 1 AND a.site_id=?"
+                    " ORDER BY a.created_at DESC, a.id DESC LIMIT ?", (site_id, limit))
+            else: 
+                assets = conn.execute(
+                    SELECT_ASSETS + " WHERE a.active = 1"
+                    " ORDER BY a.created_at DESC, a.id DESC LIMIT ?", (limit,))
             return assets.fetchall()
         except sqlite3.Error as error:
             print("Description error: ", error)
@@ -184,13 +205,19 @@ class AssetModel:
             conn.close()
 
     @staticmethod
-    def getBelowMinStock():
+    def getBelowMinStock(site_id=None):
         conn = connect()
         try:
-            assets = conn.execute(
-                "SELECT id, name, current_stock, min_stock FROM assets"
-                " WHERE current_stock < min_stock AND active = 1"
-                " ORDER BY name ASC")
+            if site_id:
+                assets = conn.execute(
+                    "SELECT id, name, current_stock, min_stock FROM assets"
+                    " WHERE current_stock < min_stock AND active = 1 AND site_id=? "
+                    " ORDER BY name ASC",(site_id, ))
+            else: 
+                assets = conn.execute(
+                    "SELECT id, name, current_stock, min_stock FROM assets"
+                    " WHERE current_stock < min_stock AND active = 1"
+                    " ORDER BY name ASC")
             return assets.fetchall()
         except sqlite3.Error as error:
             print("Description error: ", error)
