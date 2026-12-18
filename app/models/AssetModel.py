@@ -5,7 +5,7 @@ from app.db.db import connect
 SELECT_ASSETS = (
     "SELECT a.id, a.name, a.serial, a.brand, a.model, a.status, a.condition, a.current_stock, a.created_at,"
     " a.category_id, a.variant_id, a.location_id, a.unit, a.min_stock, a.notes, a.active, a.station, a.site_id, "
-    " c.name AS category, v.name AS variant, l.name AS location, s.name AS site "
+    " c.name AS category, v.name AS variant, l.name AS location, s.name AS site, c.control AS control "
     " FROM assets a"
     " INNER JOIN categories c ON c.id = a.category_id"
     " LEFT JOIN variants v ON v.id = a.variant_id"

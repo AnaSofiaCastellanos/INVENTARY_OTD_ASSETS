@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nueva categoría | Gestión de Activos OTD</title>
+    <title>Nueva Movimiento | Gestión de Activos OTD</title>
     <link rel="icon" type="image/png" href="../static/images/logo.png" sizes="16x16">
     <link rel="stylesheet" href="../../static/css/form_access.css">
     <link rel="stylesheet" href="../../static/css/theme.css">
@@ -34,6 +34,7 @@
                     <span class="app-user-name">{{ username }}</span>
                 </div>
                 <a href="/logout">Cerrar sesión</a>
+            </div>
         </aside>
 
         <div class="nav-backdrop" id="navBackdrop"></div>
@@ -61,17 +62,37 @@
                                 <label for="asset_id">Activo</label>
                                 <select id="asset_id" name="asset_id" required>
                                     <option value="" disabled selected>Selecciona un activo</option>
-                                    {% for asset in assets: %}
-                                        <option value="{{asset['id']}}"> ID-{{asset['id']}}: {{asset['name']}}</option>
+                                    {% for asset in assets %}
+                                        <option value="{{ asset['id'] }}"
+                                            data-serial="{{ asset['serial'] or '' }}"
+                                            data-category="{{ asset['category'] }}"
+                                            data-location="{{ asset['location'] }}"
+                                            data-location-id="{{ asset['location_id'] }}"
+                                            data-station="{{ asset['station'] or '' }}"
+                                            data-state="{{ asset['status']|capitalize }}"
+                                            data-quantity="{{ asset['current_stock']|int }}"
+                                            data-stock="{{ asset['current_stock'] }} {{ asset['unit'] }}">ID-{{ asset['id'] }}: {{ asset['name'] }}
+                                        </option>
                                     {% endfor %}
                                 </select>
                                 <small class="error-msg"></small>
                             </div>
 
+                            <div class="form-group" id="assetInfo" hidden>
+                                <dl class="detail-list">
+                                    <dt>Serial</dt><dd data-asset-field="serial"></dd>
+                                    <dt>Categoría</dt><dd data-asset-field="category"></dd>
+                                    <dt>Ubicación actual</dt><dd data-asset-field="location"></dd>
+                                    <dt>Estación</dt><dd data-asset-field="station"></dd>
+                                    <dt>Estado</dt><dd data-asset-field="state"></dd>
+                                    <dt>Stock</dt><dd data-asset-field="stock"></dd>
+                                </dl>
+                            </div>
+
                             <div class="form-grid">
                                 <div class="form-group">
                                     <label for="quantity">Cantidad</label>
-                                    <input type="number" id="quantity" name="quantity" min="1" step="1" value="1" required>
+                                    <input type="number" id="quantity" name="quantity" min="1" step="1" value="" required>
                                     <small class="error-msg"></small>
                                 </div>
                                 <div class="form-group">
@@ -104,17 +125,17 @@
                         </form>
                     </section>
 
-                    <section class="card" id="salida">
+                    <section class="card" id="estado">
                         <div class="card-header">
                             <h2>Registrar cambios de estado</h2>
                         </div>
-                        <form id="withdrawForm" class="app-form card-body" action="/transactions/create" method="POST" novalidate>
+                        <form id="statusForm" class="app-form card-body" action="/transactions/status" method="POST" novalidate>
                             <div class="form-group">
-                                <label for="asset_id">Activo</label>
-                                <select id="asset_id" name="asset_id" required>
+                                <label for="status_asset_id">Activo</label>
+                                <select id="status_asset_id" name="asset_id" required>
                                     <option value="" disabled selected>Selecciona un activo</option>
-                                    {% for asset in assets: %}
-                                        <option value="{{asset['id']}}"> ID-{{asset['id']}}: {{asset['name']}}</option>
+                                    {% for asset in assets %}
+                                        <option value="{{ asset['id'] }}" data-current="{{ asset['status'] }}">ID-{{ asset['id'] }}: {{ asset['name'] }} ({{ asset['status']|capitalize }})</option>
                                     {% endfor %}
                                 </select>
                                 <small class="error-msg"></small>
@@ -122,11 +143,11 @@
 
                             <div class="form-grid">
                                 <div class="form-group">
-                                    <label for="location_id">Estado</label>
-                                    <select id="location_id" name="location_id" required>
-                                        <option value="" disabled selected>Selecciona una estado</option>
-                                        {% for value, label in status.items(): %}
-                                            <option value="{{value}}">{{label}}</option>
+                                    <label for="status">Nuevo estado</label>
+                                    <select id="status" name="status" required>
+                                        <option value="" disabled selected>Selecciona un estado</option>
+                                        {% for value, label in status.items() %}
+                                            <option value="{{ value }}">{{ label }}</option>
                                         {% endfor %}
                                     </select>
                                     <small class="error-msg"></small>
@@ -134,13 +155,13 @@
                             </div>
 
                             <div class="form-group">
-                                <label for="notes">Motivo <span class="optional">(opcional)</span></label>
-                                <textarea id="notes" name="notes" maxlength="255" rows="3" placeholder="Ej.: reemplazo del teclado de la estación 14"></textarea>
+                                <label for="status_notes">Motivo <span class="optional">(opcional)</span></label>
+                                <textarea id="status_notes" name="notes" maxlength="255" rows="3" placeholder="Ej.: no enciende, se envía a reparación"></textarea>
                                 <small class="error-msg"></small>
                             </div>
 
                             <div class="form-actions">
-                                <button type="submit" class="btn btn-primary">Registrar salida</button>
+                                <button type="submit" class="btn btn-primary">Registrar cambio</button>
                             </div>
                         </form>
                     </section>
@@ -166,6 +187,47 @@
         locationSelect.addEventListener("change", toggleStation);
         toggleStation();
     })();
+
+    (function () {
+        var assetSelect = document.getElementById("asset_id");
+        var info = document.getElementById("assetInfo");
+
+        function showAssetInfo() {
+            var option = assetSelect.options[assetSelect.selectedIndex];
+            var hasAsset = assetSelect.value !== "";
+            info.hidden = !hasAsset;
+            if (!hasAsset) return;
+
+            info.querySelectorAll("[data-asset-field]").forEach(function (cell) {
+                cell.textContent = option.dataset[cell.getAttribute("data-asset-field")] || "—";
+            });
+
+            var stock = parseInt(option.dataset.quantity, 10) || 0;
+            document.getElementById("quantity").value = stock > 0 ? stock : 1;
+
+            var locationSelect = document.getElementById("location_id");
+            locationSelect.value = option.dataset.locationId || "";
+            locationSelect.dispatchEvent(new Event("change"));
+        }
+
+        assetSelect.addEventListener("change", showAssetInfo);
+        showAssetInfo();
+    })();
+    
+    (function () {
+        var assetSelect = document.getElementById("status_asset_id");
+        var statusSelect = document.getElementById("status");
+
+        function loadStatus() {
+            if (assetSelect.value === "") return;
+            var option = assetSelect.options[assetSelect.selectedIndex];
+            statusSelect.value = option.dataset.current || "";
+        }
+
+        assetSelect.addEventListener("change", loadStatus);
+        loadStatus();
+    })();
+    
 </script>
 </body>
 </html>

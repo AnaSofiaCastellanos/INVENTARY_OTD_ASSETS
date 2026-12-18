@@ -4,11 +4,10 @@ from app.db.db import connect
 
 SELECT_TRANSACTIONS = (
     "SELECT t.id, datetime(t.created_at, 'localtime') AS created_at, t.type, t.quantity, t.notes,"
-    " t.asset_id, a.name AS asset, a.serial, u.name AS user, s.name AS supplier"
+    " t.asset_id, a.name AS asset, a.serial, u.name AS user "
     " FROM transactions t"
     " INNER JOIN assets a ON a.id = t.asset_id"
-    " INNER JOIN users u ON u.id = t.user_id"
-    " LEFT JOIN suppliers s ON s.id = t.supplier_id")
+    " INNER JOIN users u ON u.id = t.user_id" )
 
 class TransactionModel:
     def __init__(self, asset_id:int, user_id:int, type:str, quantity:int, notes:str):
@@ -19,19 +18,31 @@ class TransactionModel:
         self.notes:str=notes
 
     @staticmethod
-    def createTransaction(asset_id:int, user_id:int, type:str,quantity:int, notes:str=None): 
+    def registerMovement(asset_id:int, user_id:int, control:str, type:str, quantity:int, location_id:int, status:str, station:str=None, notes:str=None):
         conn=connect()
         try:
-            row=conn.execute("INSERT INTO transactions(asset_id, user_id, type, quantity, notes) VALUES (?,?,?,?,?)", (asset_id, user_id, type, quantity, notes))
+            if control == "unidad":
+                conn.execute("UPDATE assets SET location_id = ?, station = ? WHERE id = ?",
+                    (location_id, station, asset_id))
+                conn.execute("INSERT INTO asset_history (asset_id, user_id, location_id, status, station, notes)"
+                    " VALUES (?,?,?,?,?,?)",
+                    (asset_id, user_id, location_id, status, station, notes))
+            else:
+                change = quantity if type == "entrada" else -quantity
+                conn.execute("UPDATE assets SET current_stock = current_stock + ? WHERE id = ?",
+                    (change, asset_id))
+                conn.execute("INSERT INTO transactions (asset_id, user_id, type, quantity, notes)"
+                    " VALUES (?,?,?,?,?)",
+                    (asset_id, user_id, type, quantity, notes))
             conn.commit()
-
-            return row.lastrowid
+            return True
         except sqlite3.Error as error:
+            conn.rollback()
             print("Description error: ", error)
             return False
         finally:
             conn.close()
-
+    
     @staticmethod
     def countTransactionByAsset(id:int):
         conn=connect()

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movimiento N.º {{ transaction["id"] }} | Gestión de Activos OTD</title>
+    <link rel="icon" type="image/png" href="../../static/images/logo.png" sizes="16x16">
+    <link rel="stylesheet" href="../../static/css/form_access.css">
+    <link rel="stylesheet" href="../../static/css/theme.css">
+    <link rel="stylesheet" href="../../static/css/app.css">
+</head>
+<body class="app-body">
+    <div class="app-shell" id="appShell">
+        <aside class="app-sidebar" id="appSidebar">
+            <a class="app-brand" href="/dashboard">
+                <img class="app-brand-logo" src="../../static/images/logo.png" alt="Logo" onerror="this.style.display='none'">
+                <span class="app-brand-name">Gestión de Activos OTD</span>
+            </a>
+            <nav class="app-nav" aria-label="Secciones">
+                <a href="/dashboard">Inicio</a>
+                <a href="/assets">Activos</a>
+                <a href="/categories">Categorías</a>
+                <a href="/variants">Variantes</a>
+                <a href="/transactions" class="active" aria-current="page">Transacciones</a>
+                <a href="/sites">Sitios</a>
+                <a href="/locations">Ubicaciones</a>
+                <a href="/suppliers">Proveedores</a>
+                <a href="/users">Usuarios</a>
+                <a href="/logs">Actividad</a>
+            </nav>
+            <div class="app-sidebar-footer">
+                <div class="app-user">
+                    <span class="app-user-avatar" aria-hidden="true">{{ (username or "?")[0]|upper }}</span>
+                    <span class="app-user-name">{{ username }}</span>
+                </div>
+                <a href="/logout">Cerrar sesión</a>
+            </div>
+        </aside>
+
+        <div class="nav-backdrop" id="navBackdrop"></div>
+
+        <div class="app-main">
+            <header class="app-topbar">
+                <button type="button" class="nav-toggle" id="navToggle" aria-controls="appSidebar" aria-expanded="false">Menú</button>
+                <div class="app-topbar-title">
+                    <h1>Movimiento N.º {{ transaction["id"] }}</h1>
+                    <p class="app-subtitle">{{ transaction["created_at"] }}</p>
+                </div>
+                <div class="app-topbar-actions">
+                    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar a tema oscuro" title="Cambiar tema"><span class="theme-toggle-icon" aria-hidden="true">🌙</span><span class="theme-toggle-label">Tema oscuro</span></button>
+                    <a class="btn btn-secondary" href="/transactions">Volver a la lista</a>
+                </div>
+            </header>
+
+            <main class="app-content">
+                <section class="card">
+                    <div class="card-header">
+                        <h2>Información del movimiento</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="detail-groups">
+                            <section class="detail-group">
+                                <h3>Movimiento</h3>
+                                <dl class="detail-list">
+                                    <dt>Tipo</dt>
+                                    <dd><span class="badge" data-type="{{ transaction['type'] }}">{{ transaction["type"]|capitalize }}</span></dd>
+                                    <dt>Cantidad</dt>
+                                    <dd>{{ transaction["quantity"] }}</dd>
+                                    <dt>Fecha</dt>
+                                    <dd>{{ transaction["created_at"] }}</dd>
+                                </dl>
+                            </section>
+
+                            <section class="detail-group">
+                                <h3>Activo</h3>
+                                <dl class="detail-list">
+                                    <dt>Nombre</dt>
+                                    <dd><a class="card-link" href="/assets/details/{{ transaction['asset_id'] }}">{{ transaction["asset"] }}</a></dd>
+                                    <dt>Activo N.º</dt>
+                                    <dd>{{ transaction["asset_id"] }}</dd>
+                                    <dt>Serial</dt>
+                                    <dd class="{{ 'is-empty' if not transaction['serial'] }}">{{ transaction["serial"] or "Sin serial" }}</dd>
+                                </dl>
+                            </section>
+
+                            <section class="detail-group">
+                                <h3>Registro</h3>
+                                <dl class="detail-list">
+                                    <dt>Usuario</dt>
+                                    <dd>{{ transaction["user"] }}</dd>
+                                    <dt>Proveedor</dt>
+                                    <dd class="{{ 'is-empty' if not transaction['supplier'] }}">{{ transaction["supplier"] or "Sin proveedor" }}</dd>
+                                </dl>
+                            </section>
+                        </div>
+
+                        <div class="detail-notes">
+                            <h3>Motivo</h3>
+                            <p class="{{ 'is-empty' if not transaction['notes'] }}">{{ transaction["notes"] or "Sin motivo registrado" }}</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="../../static/js/app.js"></script>
+</body>
+</html>
