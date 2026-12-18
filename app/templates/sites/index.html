@@ -47,7 +47,7 @@
                     <p class="app-subtitle">Sedes de la empresa</p>
                 </div>
                 <div class="app-topbar-actions">
-                    {% include "partials/site_selector.html" %}
+                    
                     <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar a tema oscuro" title="Cambiar tema"><span class="theme-toggle-icon" aria-hidden="true">🌙</span><span class="theme-toggle-label">Tema oscuro</span></button>
                     <a class="btn btn-primary" href="/sites/create">Nuevo sitio</a>
                 </div>
@@ -62,7 +62,7 @@
                                     <th>#</th>
                                     <th>Nombre</th>
                                     <th>Dirección</th>
-                                    <th class="num">Ubicaciones</th>
+                                    <th class="num">Activos</th>
                                     <th>Estado</th>
                                     <th class="actions">Acciones</th>
                                 </tr>
@@ -73,7 +73,7 @@
                                     <td class="muted">{{ site["id"] }}</td>
                                     <td><strong>{{ site["name"] }}</strong></td>
                                     <td class="muted">{{ site["address"] or "—" }}</td>
-                                    <td class="num">{{ site["total_locations"] }}</td>
+                                    <td class="num">{{ site["total_assets"] }}</td>
                                     {% if site["active"] == 1 %}
                                     <td><span class="badge badge-ok">Activo</span></td>
                                     {% else %}
