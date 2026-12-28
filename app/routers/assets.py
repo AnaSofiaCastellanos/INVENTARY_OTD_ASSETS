@@ -25,6 +25,12 @@ conditions={
     "usado": "Usado"
 }
 
+@bp.route("/operative/assets")
+def showOperative():
+    site_id=session.get("site_id")
+    assets=AssetModel.getAll(site_id)
+    return render_template("assets/index_operative.html", sites=sites, assets=assets, categories=categories, status=status, conditions=conditions, locations=locations, username=session["user_name"])
+
 @bp.route("/assets")
 def showPage():
     site_id=session.get("site_id")
