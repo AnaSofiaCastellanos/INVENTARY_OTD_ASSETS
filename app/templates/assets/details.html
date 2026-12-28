@@ -49,6 +49,16 @@
                 <div class="app-topbar-actions">
                     <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar a tema oscuro" title="Cambiar tema"><span class="theme-toggle-icon" aria-hidden="true">🌙</span><span class="theme-toggle-label">Tema oscuro</span></button>
                     <a class="btn btn-secondary" href="/assets">Volver a la lista</a>
+                    <a class="btn btn-secondary" href="/assets/update/{{ asset['id'] }}">Editar</a>
+                    {% if asset["active"] == 1 %}
+                        <form method="POST" action="/assets/deactivate/{{ asset['id'] }}">
+                            <button type="submit" class="btn btn-danger">Inactivar</button>
+                        </form>
+                    {% else %}
+                        <form method="POST" action="/assets/activate/{{ asset['id'] }}">
+                            <button type="submit" class="btn btn-success">Activar</button>
+                        </form>
+                    {% endif %}
                 </div>
             </header>
 

@@ -84,6 +84,20 @@
                             </section>
 
                             <section class="detail-group">
+                                <h3>Dónde está</h3>
+                                <dl class="detail-list">
+                                    <dt>Sitio</dt>
+                                    <dd>{{ transaction["site"] }}</dd>
+                                    <dt>Ubicación</dt>
+                                    <dd>{{ transaction["location"] }}</dd>
+                                    {% if transaction["station"] %}
+                                    <dt>Estación</dt>
+                                    <dd>{{ transaction["station"] }}</dd>
+                                    {% endif %}
+                                </dl>
+                            </section>
+
+                            <section class="detail-group">
                                 <h3>Registro</h3>
                                 <dl class="detail-list">
                                     <dt>Usuario</dt>
