@@ -17,7 +17,7 @@ class SiteModel:
     def getActive():
         conn=connect()
         try:
-            sites=conn.execute(SELECT_SITE + " GROUP BY c.id ORDER BY c.name ASC")    
+            sites=conn.execute(SELECT_SITE + " GROUP BY c.id ORDER BY c.id ASC")    
             return sites.fetchall()
         except sqlite3.Error as error:
             print("Description error: ", error)

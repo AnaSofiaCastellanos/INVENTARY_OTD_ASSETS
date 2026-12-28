@@ -28,8 +28,9 @@ def showPage():
     locations=LocationModel.getAll(site_id)
     transactions=TransactionModel.getAll(site_id)
     historial=TransactionModel.getHistory(site_id)
+    status_transactions=TransactionModel.getAllStatus(site_id)
 
-    return render_template("transactions/index.html", username=session["user_name"], assets=assets, locations=locations, transactions=transactions, historial=historial, types=types, status=status)
+    return render_template("transactions/index.html", username=session["user_name"], assets=assets, locations=locations, transactions=transactions, historial=historial, types=types, status=status, status_transactions=status_transactions)
 
 @bp.route("/transactions/details/<int:id>")
 def showDetails(id:int):
@@ -57,6 +58,7 @@ def createTransaction():
     asset_id=request.form.get("asset_id",type=int)
     quantity=request.form.get("quantity", type=int)
     location_id=request.form.get("location_id", type=int)
+    new_status=request.form.get("new_status", type=str)
     notes=request.form.get("notes","") or None
     station=request.form.get("station", "") or None
 
@@ -68,16 +70,28 @@ def createTransaction():
     if not asset:
         return render_template("errors/not_found.html"),404
 
-    movement_type = "entrada" if location_id==1 else "salida"
+    if new_status and new_status not in status:
+        return render_template("errors/invalid_value.html"),400
 
-    if quantity >= asset["current_stock"]:
-        return render_template("errors/insufficient_stock.html"),404
+    final_status = new_status or asset["status"]
 
-    if asset["control"] == "cantidad" and movement_type == "salida" and quantity > asset["current_stock"]:
+    in_storage = asset["location_id"] == 1
+    to_storage = location_id == 1
+
+    if asset["control"] == "unidad" and in_storage == to_storage:
+        movement_type = "traslado"
+    else:
+        movement_type = "entrada" if to_storage else "salida"
+
+    if movement_type == "salida" and final_status != "operativo":
+        log_model.create(session["user_id"],"Creación","Intento fallido al registrar un movimiento del activo N°" + str(asset["id"]), "transactions", "Estado inválido: " + final_status)
+        return render_template("errors/invalid_status.html", asset_status=final_status),400
+
+    if movement_type == "salida" and quantity > asset["current_stock"]:
         log_model.create(session["user_id"],"Creación","Intento fallido al registrar un movimiento del activo N°" + str(asset["id"]), "transactions", "Stock insuficiente")
         return render_template("errors/insufficient_stock.html"),400
-   
-    result=TransactionModel.registerMovement(asset["id"],session["user_id"], asset["control"], movement_type, quantity, location_id, asset["status"], station, notes)
+
+    result=TransactionModel.registerMovement(asset["id"],session["user_id"], asset["control"], movement_type, quantity, location_id, final_status, "stock y ubicación", station, notes)
 
     if not result:
         log_model.create(session["user_id"],"Creación","Falla al registrar un movimiento del activo N°" + str(asset["id"]), "transactions", "Problema de la base de datos")
@@ -86,7 +100,28 @@ def createTransaction():
     log_model.create(session["user_id"],"Creación","Movimiento del activo N°" + str(asset["id"]) + " registrado", "transactions")
     return redirect(url_for("transactions.showPage"))
 
+@bp.post("/transactions/status")
+def createStatusTransaction():
+    asset_id = request.form.get("asset_id", type=int)
+    new_status = request.form.get("status", type=str)
+    notes =request.form.get("status_notes", "") or None
 
+    if not asset_id or not new_status: 
+        log_model.create(session["user_id"],"Creación","Intento fallido al registrar una transacción de cambio de estado", "transactions", "Campos obligatorios incompletos")
+        return render_template("errors/missing_fields.html"), 400
+
+    asset=AssetModel.getById(asset_id)
+    if not asset:
+        return render_template("errors/not_found.html"),404
+
+    result=TransactionModel.createStatusTransaction(asset["id"], session["user_id"], asset["location_id"], new_status, "estado", notes, asset["station"])
+
+    if not result: 
+        log_model.create(session["user_id"],"Creación","Falla al registrar el cambio de estado del activo N°" + str(asset["id"]), "transactions", "Problema de la base de datos")
+        return render_template("errors/not_saved.html"), 400
+
+    log_model.create(session["user_id"],"Creación","Movimiento de cambio de estado del activo N°" + str(asset["id"]) + " registrado", "transactions")
+    return redirect(url_for("transactions.showPage"))
 
     
 

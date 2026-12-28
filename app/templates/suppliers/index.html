@@ -75,8 +75,8 @@
                                 <tr>
                                     <td class="muted">{{ supplier["id"] }}</td>
                                     <td><strong>{{ supplier["name"] }}</strong></td>
-                                    <td>{{ supplier["phone"] }}</td>
-                                    <td><a class="row-link" href="mailto:{{ supplier['email'] }}">{{ supplier["email"] }}</a></td>
+                                    <td>{{ supplier["phone"] or "-" }}</td>
+                                    <td><a class="row-link" href="mailto:{{ supplier['email'] }}">{{ supplier["email"] or "-"}}</a></td>
                                     {% if supplier["active"] == 1 %}
                                         <td><span class="badge badge-ok">Activo</span></td>
                                     {% else %}
