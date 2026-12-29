@@ -125,11 +125,7 @@
                                         </td>
                                         <td class="col-wide">{{asset["location"]}} </td>
                                         <td>
-                                            {% if asset["location"].startswith("Operaciones"): %}
-                                                <span class="cell-sub">Estación {{ asset["station"] }}</span>
-                                            {% else: %}
-                                                {{"—"}}
-                                            {% endif %}
+                                            <span class="cell-sub">{{ asset["station"] or "—"}}</span>
                                         </td>
                                         <td class="actions">
                                             <div class="row-actions">

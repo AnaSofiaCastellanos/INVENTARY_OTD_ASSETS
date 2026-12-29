@@ -41,6 +41,7 @@ def showDetails(id:int):
     transaction=TransactionModel.getById(id)
 
     if not transaction:
+        log_model.create(session["user_id"],"Visualización","Acceso fallido al visualizar un movimiento inexistente N° " + str(id), "transactions")
         return render_template("errors/not_found.html"),404
     
     return render_template("transactions/details.html", username=session["user_name"], assets=assets, locations=locations,transaction=transaction )
@@ -68,9 +69,11 @@ def createTransaction():
 
     asset=AssetModel.getById(asset_id)
     if not asset:
+        log_model.create(session["user_id"],"Creación","Intento fallido al registrar un movimiento de un activo inexistente N° " + str(asset_id), "transactions")
         return render_template("errors/not_found.html"),404
 
     if new_status and new_status not in status:
+        log_model.create(session["user_id"],"Creación","Intento fallido al registrar un movimiento del activo N°" + str(asset["id"]), "transactions", "Estado no permitido")
         return render_template("errors/invalid_value.html"),400
 
     final_status = new_status or asset["status"]
@@ -104,7 +107,7 @@ def createTransaction():
 def createStatusTransaction():
     asset_id = request.form.get("asset_id", type=int)
     new_status = request.form.get("status", type=str)
-    notes =request.form.get("status_notes", "") or None
+    notes =request.form.get("notes", "") or None
 
     if not asset_id or not new_status: 
         log_model.create(session["user_id"],"Creación","Intento fallido al registrar una transacción de cambio de estado", "transactions", "Campos obligatorios incompletos")
@@ -112,7 +115,12 @@ def createStatusTransaction():
 
     asset=AssetModel.getById(asset_id)
     if not asset:
+        log_model.create(session["user_id"],"Creación","Intento fallido al cambiar el estado de un activo inexistente N° " + str(asset_id), "transactions")
         return render_template("errors/not_found.html"),404
+
+    if new_status not in status:
+        log_model.create(session["user_id"],"Creación","Intento fallido al cambiar el estado del activo N°" + str(asset["id"]), "transactions", "Estado no permitido")
+        return render_template("errors/invalid_value.html"),400
 
     result=TransactionModel.createStatusTransaction(asset["id"], session["user_id"], asset["location_id"], new_status, "estado", notes, asset["station"])
 
@@ -120,9 +128,5 @@ def createStatusTransaction():
         log_model.create(session["user_id"],"Creación","Falla al registrar el cambio de estado del activo N°" + str(asset["id"]), "transactions", "Problema de la base de datos")
         return render_template("errors/not_saved.html"), 400
 
-    log_model.create(session["user_id"],"Creación","Movimiento de cambio de estado del activo N°" + str(asset["id"]) + " registrado", "transactions")
+    log_model.create(session["user_id"],"Creación","Cambio de estado del activo N°" + str(asset["id"]) + " a " + new_status + " registrado", "transactions")
     return redirect(url_for("transactions.showPage"))
-
-    
-
-
