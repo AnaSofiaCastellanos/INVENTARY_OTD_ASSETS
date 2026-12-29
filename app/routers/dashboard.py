@@ -75,6 +75,15 @@ def showPage():
 
     if session["user_role"] == "operador":
         return render_template("operative_dashboard.html",
+                               total_assets=total_assets,
+                               current_stock_assets=current_stock_assets,
+                               min_stock_assets= min_stock_assets,
+                               functional_status=functional_status,
+                               damaged_assets=damaged_assets,
+                               repair_status=repair_status,
+                               on_leave_status=on_leave_status,
+                               recent_assets=recent_assets,
+                               min_stock=min_stock,
                                username=session["user_name"])
     
 @bd.post("/sites/select")

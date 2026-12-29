@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transacciones | Gestión de Activos OTD</title>
+    <link rel="icon" type="image/png" href="../static/images/logo.png" sizes="16x16">
+    <link rel="stylesheet" href="../../static/css/form_access.css">
+    <link rel="stylesheet" href="../../static/css/theme.css">
+    <link rel="stylesheet" href="../../static/css/app.css">
+</head>
+<body class="app-body">
+    <div class="app-shell" id="appShell">
+        <aside class="app-sidebar" id="appSidebar">
+            <a class="app-brand" href="/dashboard">
+                <img class="app-brand-logo" src="../static/images/logo.png" alt="Logo" onerror="this.style.display='none'">
+                <span class="app-brand-name">Gestión de Activos OTD</span>
+            </a>
+            <nav class="app-nav" aria-label="Secciones">
+                <a href="/dashboard">Inicio</a>
+                <a href="/operative/assets">Activos</a>
+                <a href="/operative/transactions" class="active" aria-current="page">Transacciones</a>
+            </nav>
+            <div class="app-sidebar-footer">
+                <div class="app-user">
+                    <span class="app-user-avatar" aria-hidden="true">{{ (username or "?")[0]|upper }}</span>
+                    <span class="app-user-name">{{ username }}</span>
+                </div>
+                <a href="/logout">Cerrar sesión</a>
+        </aside>
+
+        <div class="nav-backdrop" id="navBackdrop"></div>
+
+        <div class="app-main">
+            <header class="app-topbar">
+                <button type="button" class="nav-toggle" id="navToggle" aria-controls="appSidebar" aria-expanded="false">Menú</button>
+                <div class="app-topbar-title">
+                    <h1>Transacciones</h1>
+                    <p class="app-subtitle">Entradas, salidas y cambios de los activos</p>
+                </div>
+                <div class="app-topbar-actions">
+                    {% include "partials/site_selector.html" %}
+                    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar a tema oscuro" title="Cambiar tema">
+                        <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+                        <span class="theme-toggle-label">Tema oscuro</span>
+                    </button>
+                    <a class="btn btn-primary" href="/transactions/operative/create">Registrar movimiento</a>
+                </div>
+            </header>
+
+            <main class="app-content">
+                <section class="card">
+                    <div class="card-header">
+                        <h2>Movimientos de stock</h2>
+                    </div>
+                    <div class="toolbar" data-table-filter="transactionsTable">
+                        <input type="search" class="toolbar-search" placeholder="Buscar por activo, usuario o nota" aria-label="Buscar movimientos" data-filter-text>
+                        <select aria-label="Filtrar por tipo" data-filter-col="type" data-autofill>
+                            <option value="">Todos los tipos</option>
+                            {%for value, label in types.items():%}
+                                <option value="{{value}}">{{label}} </option>
+                            {%endfor%}
+                        </select>
+                        <span class="toolbar-count" data-filter-count></span>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="table table-wide" id="transactionsTable">
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Activo</th>
+                                    <th>Tipo</th>
+                                    <th class="num">Cantidad</th>
+                                    <th>Usuario</th>
+                                    <th class="col-wide">Nota</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for transaction in transactions: %}
+                                    <tr data-type="{{transaction['type']}}">
+                                        <td class="muted nowrap">{{transaction["created_at"]}} </td>
+                                        <td><a class="row-link" href="/transactions/details/{{transaction['id']}}">{{transaction["asset"]}}</a></td>
+                                        <td><span class="badge" data-type="{{transaction['type']}}">{{transaction["type"].capitalize()}}</span></td>
+                                        <td class="num">{{transaction["quantity"]}}</td>
+                                        <td>{{transaction["user"]}}</td>
+                                        <td class="col-wide">{{transaction["notes"] or "-"}}</td>
+                                    </tr>
+                                {%endfor%}
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="empty-note table-empty" data-filter-empty="transactionsTable" hidden>Ningún movimiento coincide con la búsqueda</p>
+                </section>
+
+                <section class="card">
+                    <div class="card-header">
+                        <h2>Cambios de estado y ubicación</h2>
+                    </div>
+                    <div class="toolbar" data-table-filter="historyTable">
+                        <input type="search" class="toolbar-search" placeholder="Buscar por activo, ubicación o usuario" aria-label="Buscar cambios" data-filter-text>
+                        <select aria-label="Filtrar por estado" data-filter-col="status">
+                            <option value="">Todos los estados</option>
+                            {%for value, label in status.items():%}
+                                <option value="{{value}}">{{label}} </option>
+                            {%endfor%}
+                        </select>
+                        <span class="toolbar-count" data-filter-count></span>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="table table-wide" id="historyTable">
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Activo</th>
+                                    <th>Estado</th>
+                                    <th>Ubicación</th>
+                                    <th>Usuario</th>
+                                    <th class="col-wide">Nota</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+        
+                                <tr data-status="operativo">
+                                    <td class="muted nowrap">2026-12-09 14:10</td>
+                                    <td>Torre <span class="cell-sub">HP ProDesk 400 G4 · MXL1234ABC</span></td>
+                                    <td><span class="badge" data-status="operativo">Operativo</span></td>
+                                    <td>Sala de operación, piso 2</td>
+                                    <td>Usuario Operador</td>
+                                    <td class="col-wide">Reemplazo del equipo de la estación 14.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="empty-note table-empty" data-filter-empty="historyTable" hidden>Ningún cambio coincide con la búsqueda.</p>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="../../static/js/app.js"></script>
+</body>
+</html>

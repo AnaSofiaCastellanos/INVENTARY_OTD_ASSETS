@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activos | Gestión de Activos OTD</title>
+    <link rel="icon" type="image/png" href="../static/images/logo.png" sizes="16x16">
+    <link rel="stylesheet" href="../../static/css/form_access.css">
+    <link rel="stylesheet" href="../../static/css/theme.css">
+    <link rel="stylesheet" href="../../static/css/app.css">
+</head>
+<body class="app-body">
+    <div class="app-shell" id="appShell">
+        <aside class="app-sidebar" id="appSidebar">
+            <a class="app-brand" href="/dashboard">
+                <img class="app-brand-logo" src="../static/images/logo.png" alt="Logo" onerror="this.style.display='none'">
+                <span class="app-brand-name">Gestión de Activos OTD</span>
+            </a>
+            <nav class="app-nav" aria-label="Secciones">
+                <a href="/dashboard">Inicio</a>
+                <a href="/operative/assets" class="active" aria-current="page">Activos</a>
+                <a href="/operative/transactions">Transacciones</a>
+            </nav>
+            <div class="app-sidebar-footer">
+                <div class="app-user">
+                    <span class="app-user-avatar" aria-hidden="true">{{ (username or "?")[0]|upper }}</span>
+                    <span class="app-user-name">{{ username }}</span>
+                </div>
+                <a href="/logout">Cerrar sesión</a>
+            </div>
+        </aside>
+
+        <div class="nav-backdrop" id="navBackdrop"></div>
+
+        <div class="app-main">
+            <header class="app-topbar">
+                <button type="button" class="nav-toggle" id="navToggle" aria-controls="appSidebar" aria-expanded="false">Menú</button>
+                <div class="app-topbar-title">
+                    <h1>Activos</h1>
+                    <p class="app-subtitle">Equipos y materiales registrados en el almacén</p>
+                </div>
+                <div class="app-topbar-actions">
+                    {% include "partials/site_selector.html" %}
+                    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar a tema oscuro" title="Cambiar tema"><span class="theme-toggle-icon" aria-hidden="true">🌙</span><span class="theme-toggle-label">Tema oscuro</span></button>
+                </div>
+            </header>
+
+            <main class="app-content">
+                <section class="card">
+                    <div class="toolbar" data-table-filter="assetsTable">
+                        <input type="search" class="toolbar-search" placeholder="Buscar por nombre, serial, marca o modelo" aria-label="Buscar activos" data-filter-text>
+
+                        <select aria-label="Filtrar por categoría" data-filter-col="category">
+                            <option value="">Todas las categorías</option>
+                            {% for category in categories: %}
+                                <option value="{{category['name']}}">{{category["name"]}} </option>
+                            {% endfor %}
+                        </select>
+                        <select aria-label="Filtrar por sitio" data-filter-col="site">
+                            <option value="">Todos los sitios</option>
+                            {% for site in sites %}
+                                <option value="{{ site['name'] }}">{{ site["name"] }}</option>
+                            {% endfor %}
+                        </select>
+                        <select aria-label="Filtrar por locación" data-filter-col="location">
+                            <option value="">Todas las locaciones</option>
+                            {% for location in locations %}
+                                <option value="{{ location['name'] }}">{{ location['name']}}</option>
+                            {% endfor %}
+                        </select>
+
+                        <select aria-label="Filtrar por estado" data-filter-col="status">
+                            <option value="">Todos los estados</option>
+                            {% for value, label in status.items() %}
+                                <option value="{{ value }}">{{ label }}</option>
+                            {% endfor %}
+                        </select>
+
+                        <select aria-label="Filtrar por condición" data-filter-col="condition">
+                            <option value="">Todas las condiciones</option>
+                            {% for value, label in conditions.items() %}
+                                <option value="{{ value }}">{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                        <span class="toolbar-count" data-filter-count></span>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="table table-wide" id="assetsTable">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Nombre</th>
+                                    <th>Categoría</th>
+                                    <th>Serial</th>
+                                    <th>Marca y modelo</th>
+                                    <th>Estado</th>
+                                    <th>Condición</th>
+                                    <th class="num">Stock</th>
+                                    <th class="col-wide">Ubicación</th>
+                                    <th >Estación</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for asset in assets: %}
+                                    <tr data-category="{{ asset['category'] }}" data-status="{{ asset['status'] }}" data-condition="{{ asset['condition'] }}" data-location="{{ asset['location'] }}" data-site="{{ asset['site'] }}">
+                                        <td class="muted">{{asset["id"]}} </td>
+                                        <td><a class="row-link" href="/assets/details/{{asset['id'] }}">{{ asset["name"] }} </a></td>
+                                        <td>{{ asset["category"] }} </td>
+                                        <td>{{ asset["serial"] or "—" }}</td>
+                                        <td>{{ asset["brand"] or "—" }} <span class="cell-sub">{{ asset["model"] or "" }}</span></td>
+                                        <td><span class="badge" data-status="{{asset['status']}}">{{asset["status"].capitalize()}} </span></td>
+                                        <td><span class="badge {{ 'badge-info' if asset['condition'] == 'nuevo' }}">{{ asset["condition"] | capitalize }}</span></td>
+                                        <td class="num">
+                                            {{ asset["current_stock"] }} 
+                                            {{ "unidad" if asset["current_stock"] == 1 else "unidades" }}
+                                        </td>
+                                        <td class="col-wide">{{asset["location"]}} </td>
+                                        <td>
+                                            {% if asset["location"].startswith("Operaciones"): %}
+                                                <span class="cell-sub">Estación {{ asset["station"] }}</span>
+                                            {% else: %}
+                                                {{"—"}}
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="empty-note table-empty" data-filter-empty="assetsTable" hidden>Ningún activo coincide con la búsqueda.</p>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="../../static/js/app.js"></script>
+</body>
+</html>
