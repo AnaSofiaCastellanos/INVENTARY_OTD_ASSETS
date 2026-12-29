@@ -70,6 +70,24 @@ def showAssetDetails(id:int):
       
     return render_template("assets/details.html", asset=asset, computer_detail=computer_detail, historial=historial, transactions=transactions, username=session["user_name"])
 
+@bp.route("/assets/operative/details/<int:id>")
+def showOperativeAssetDetails(id:int):
+    asset=AssetModel.getById(id)
+
+    if not asset:
+        log_model.create(session["user_id"],"Visualización","Acceso fallido al visualizar los detalles de un activo inexistente N° " + str(id) , "assets")
+        return render_template("errors/not_found.html"),404
+    
+    computer_detail=None
+
+    if(asset["category"])=="Torre":
+        computer_detail=AssetModel.getComputerDetails(asset["id"])
+
+    historial=AssetModel.getAssetHistorial(asset["id"])
+    transactions=AssetModel.getTransactions(asset["id"])
+      
+    return render_template("assets/details_operative.html", asset=asset, computer_detail=computer_detail, historial=historial, transactions=transactions, username=session["user_name"])
+
 @bp.post("/assets/create")
 def createAsset():
     name=request.form.get("name", "").strip()
