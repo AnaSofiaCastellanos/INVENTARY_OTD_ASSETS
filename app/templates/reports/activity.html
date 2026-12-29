@@ -1,0 +1,35 @@
+{% extends "reports/base.html" %}
+
+{% block title %}Reporte de actividad{% endblock %}
+{% block heading %}Reporte de actividad{% endblock %}
+
+{% block content %}
+    <p class="summary">{{ logs|length }} registros de actividad</p>
+
+    {% if logs %}
+    <table class="data" repeat="1">
+        <thead>
+            <tr>
+                <th style="width: 14%">Fecha</th>
+                <th style="width: 17%">Usuario</th>
+                <th style="width: 13%">Acción</th>
+                <th style="width: 11%">Tabla</th>
+                <th style="width: 45%">Descripción</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for log in logs %}
+            <tr class="{{ loop.cycle('', 'alt') }}">
+                <td class="muted">{{ log["created_at"] }}</td>
+                <td>{{ log["user"] or "-" }}</td>
+                <td>{{ log["action"] }}</td>
+                <td>{{ log["table_name"] }}</td>
+                <td>{{ log["description"] or "-" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="empty">No hay actividad registrada.</p>
+    {% endif %}
+{% endblock %}

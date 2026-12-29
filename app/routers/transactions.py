@@ -122,7 +122,6 @@ def createTransaction():
     log_model.create(session["user_id"],"Creación","Movimiento del activo N°" + str(asset["id"]) + " registrado", "transactions")
     return redirect(url_for("transactions.showPage"))
 
-<<<<<<< HEAD
 @bp.post("/transactions/operative/create")
 def createOperativeTransaction():
     asset_id=request.form.get("asset_id",type=int)
@@ -157,17 +156,11 @@ def createOperativeTransaction():
     log_model.create(session["user_id"],"Creación","Movimiento del activo N°" + str(asset["id"]) + " registrado", "transactions")
     return redirect(url_for("transactions.showOperative"))
 
-=======
 @bp.post("/transactions/status")
 def createStatusTransaction():
     asset_id = request.form.get("asset_id", type=int)
     new_status = request.form.get("status", type=str)
-<<<<<<< HEAD
     notes =request.form.get("notes", "") or None
-=======
-    notes =request.form.get("status_notes", "") or None
->>>>>>> 7eabf077bebdd990a400428216a27ae8ec1a7c0b
->>>>>>> 69400aeb396ad72a87bb1c4709e7a02233f2f4d9
 
     if not asset_id or not new_status: 
         log_model.create(session["user_id"],"Creación","Intento fallido al registrar una transacción de cambio de estado", "transactions", "Campos obligatorios incompletos")

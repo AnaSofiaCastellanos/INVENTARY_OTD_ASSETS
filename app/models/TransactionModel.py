@@ -111,7 +111,7 @@ class TransactionModel:
     def countTransactionsByDate(date:datetime):
         conn=connect()
         try:
-            row=conn.execute("SELECT COUNT(id) AS total_transactions FROM transactions WHERE created_at=?",(date,)).fetchone()
+            row=conn.execute("SELECT COUNT(id) AS total_transactions FROM asset_history WHERE date(created_at, 'localtime') = ?", (date,)).fetchone()
             conn.commit()
             return row["total_transactions"]
         except sqlite3.Error as error:
@@ -119,16 +119,17 @@ class TransactionModel:
             return None
         finally:
             conn.close()
+            
     @staticmethod
-    def getAll(site_id=None):
+    def getAll(site_id=None, date_from=None, date_to=None):
         conn=connect()
         try:
             transactions=conn.execute(
-                SELECT_TRANSACTIONS + " WHERE (? IS NULL OR a.site_id = ?) AND ah.type='stock y ubicación'"
-                " ORDER BY t.created_at DESC, t.id DESC", (site_id, site_id))
-            transactions=conn.execute(
-                SELECT_TRANSACTIONS + " WHERE (? IS NULL OR a.site_id = ?) AND ah.type='stock y ubicación' "
-                " ORDER BY t.created_at DESC, t.id DESC", (site_id, site_id))
+                SELECT_TRANSACTIONS + " WHERE (? IS NULL OR a.site_id = ?)"
+                " AND (? IS NULL OR date(t.created_at, 'localtime') >= ?)"
+                " AND (? IS NULL OR date(t.created_at, 'localtime') <= ?)"
+                " ORDER BY t.created_at DESC, t.id DESC",
+                (site_id, site_id, date_from, date_from, date_to, date_to))
             return transactions.fetchall()
         except sqlite3.Error as error:
             print("Description error: ", error)
@@ -166,7 +167,7 @@ class TransactionModel:
             conn.close()
 
     @staticmethod
-    def getHistory(site_id=None):
+    def getHistory(site_id=None, date_from=None, date_to=None):
         conn=connect()
         try:
             historial=conn.execute(
@@ -176,8 +177,11 @@ class TransactionModel:
                 " INNER JOIN assets a ON a.id = h.asset_id"
                 " INNER JOIN locations l ON l.id = h.location_id"
                 " INNER JOIN users u ON u.id = h.user_id"
-                " WHERE (? IS NULL OR a.site_id = ?)"
-                " ORDER BY h.created_at DESC, h.id DESC", (site_id, site_id))
+                " WHERE (? IS NULL OR a.site_id = ?)" 
+                " AND (? IS NULL OR date(h.created_at, 'localtime') >= ?)"
+                " AND (? IS NULL OR date(h.created_at, 'localtime') <= ?)"
+                " ORDER BY h.created_at DESC, h.id DESC",
+                (site_id, site_id, date_from, date_from, date_to, date_to))
             return historial.fetchall()
         except sqlite3.Error as error:
             print("Description error: ", error)

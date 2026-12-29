@@ -44,10 +44,18 @@ class LogModel:
             conn.close()
 
     @staticmethod
-    def getAll():
+    def getAll(limit:bool=False, date_from=None, date_to=None):
         conn = connect()
         try:
-            rows = conn.execute(SELECT_LOGS + " ORDER BY l.id DESC LIMIT 10")
+            query = (SELECT_LOGS +
+                " WHERE (? IS NULL OR date(l.created_at, 'localtime') >= ?)"
+                " AND (? IS NULL OR date(l.created_at, 'localtime') <= ?)"
+                " ORDER BY l.id DESC")
+
+            if limit:
+                query += " LIMIT 10"
+
+            rows = conn.execute(query, (date_from, date_from, date_to, date_to))
             return rows.fetchall()
         except sqlite3.Error as error:
             print("LogModel.getAll:", error)

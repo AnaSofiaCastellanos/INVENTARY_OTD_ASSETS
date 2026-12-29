@@ -127,8 +127,7 @@
                             {%endif %}
                         </div>
                     </section>
-
-                    <div>
+                    <div class="side-col">
                         <section class="card">
                             <div class="card-header">
                                 <h2>Por estado</h2>
@@ -144,29 +143,46 @@
                         <section class="card">
                             <div class="card-header">
                                 <h2>Bajo el stock mínimo</h2>
+                                {% if min_stock %}
+                                <span class="badge" data-status="dañado">{{ min_stock|length }}</span>
+                                {% endif %}
                             </div>
-                            <div class="table-wrap">
+                            {% if min_stock %}
+                            <div class="table-wrap low-stock">
                                 <table class="table">
                                     <thead>
                                         <tr>
                                             <th>Activo</th>
+                                            <th>Nivel</th>
                                             <th class="num">Stock</th>
-                                            <th class="num">Mínimo</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         {% for ms_asset in min_stock %}
-                                            <tr>
-                                                <td><a class="row-link" href="/assets/details/{{ ms_asset['id'] }}">{{ ms_asset["name"] }}</a></td>
-                                                <td class="num">{{ ms_asset["current_stock"] }}</td>
-                                                <td class="num">{{ ms_asset["min_stock"] }}</td>
-                                            </tr>
-                                            {% else %}
-                                            <tr><td colspan="3" class="muted">Ningún activo está bajo el mínimo</td></tr>
+                                        {% set percent = (ms_asset["current_stock"] / ms_asset["min_stock"] * 100)|round|int if ms_asset["min_stock"] else 0 %}
+                                        <tr>
+                                            <td>
+                                                <a class="row-link" href="/assets/details/{{ ms_asset['id'] }}">{{ ms_asset["name"] }}</a>
+                                                <span class="cell-sub">N.º {{ ms_asset["id"] }}</span>
+                                            </td>
+                                            <td class="low-stock-level">
+                                                {% if ms_asset["current_stock"] <= 0 %}
+                                                <span class="badge" data-status="dañado">Agotado</span>
+                                                {% else %}
+                                                <span class="bar" aria-hidden="true"><span style="width: {{ percent }}%"></span></span>
+                                                {% endif %}
+                                            </td>
+                                            <td class="num low-stock-count"><strong>{{ ms_asset["current_stock"] }}</strong> <span>de {{ ms_asset["min_stock"] }}</span></td>
+                                        </tr>
                                         {% endfor %}
                                     </tbody>
                                 </table>
                             </div>
+                            {% else %}
+                            <div class="card-body">
+                                <p class="empty-note">Ningún activo está bajo el mínimo</p>
+                            </div>
+                            {% endif %}
                         </section>
                     </div>
                 </div>

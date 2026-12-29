@@ -52,6 +52,14 @@
                         <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
                         <span class="theme-toggle-label">Tema oscuro</span>
                     </button>
+                    <form class="report-range" method="GET" action="/reports/logs">
+                        <div class="report-range-group">
+                            <input type="date" name="date_from" aria-label="Desde">
+                            <span class="report-range-sep">a</span>
+                            <input type="date" name="date_to" aria-label="Hasta">
+                            <button type="submit" class="btn btn-secondary">Descargar PDF</button>
+                        </div>
+                    </form>
                 </div>
             </header>
 

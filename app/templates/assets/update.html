@@ -73,9 +73,8 @@
                             <div class="form-group">
                                 <label for="category_id">Categoría</label>
                                 <select id="category_id" name="category_id" required>
-                                    <option value="" disabled {{ 'selected' if not asset['category_id'] }}>Selecciona una categoría</option>
                                     {% for category in categories %}
-                                        <option value="{{ category['id'] }}" {{ 'selected' if category['id'] == asset['category'] }}>{{ category["name"] }}</option>
+                                        <option value="{{ category['id'] }}" {{ 'selected' if category['name'] == asset['category'] }}>{{ category["name"] }}</option>
                                     {% endfor %}
                                 </select>
                                 <small class="error-msg"></small>
@@ -103,6 +102,7 @@
                             <div class="form-group">
                                 <label for="condition">Condición</label>
                                 <select id="condition" name="condition" required>
+                                    <option value="" {{ 'selected' if not asset['condition'] }}>Selecciona una condición</option>
                                     {% for value, label in conditions.items() %}
                                         <option value="{{ value }}" {{ 'selected' if value == asset['condition'] }}>{{ label }}</option>
                                     {% endfor %}
@@ -126,7 +126,7 @@
                             <div class="form-group ">
                                 <label for="location_id">Ubicación</label>
                                 <select id="location_id" name="location_id" required>
-                                    <option value="" disabled {{ 'selected' if not asset['location_id'] }}>Selecciona una ubicación</option>
+                                    <option value="" {{ 'selected' if not asset['location_id'] }}>Selecciona una ubicación</option>
                                     {% for location in locations: %}
                                         <option value="{{location['id']}}" {{ 'selected' if location['id'] == asset['location_id'] }}>{{location["name"]}} </option>
                                     {% endfor %}
@@ -137,7 +137,7 @@
                             <div class="form-group ">
                                 <label for="site_id">Sitio</label>
                                 <select id="site_id" name="site_id" required>
-                                    <option value="" disabled {{ 'selected' if not asset["site_id"] }}>Selecciona un sitio</option>
+                                    <option value="" {{ 'selected' if not asset["site_id"] }}>Selecciona un sitio</option>
                                     {% for site in sites: %}
                                         <option value="{{site['id']}}" {{ 'selected' if site['id'] == asset['site_id'] }}>{{site["name"]}} </option>
                                     {% endfor %}
