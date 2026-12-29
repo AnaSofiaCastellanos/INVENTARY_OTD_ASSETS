@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{asset["name"].title()}} | Gestión de Activos OTD</title>
+    <link rel="icon" type="image/png" href="/static/images/logo.png" sizes="16x16">
+    <link rel="stylesheet" href="/static/css/form_access.css">
+    <link rel="stylesheet" href="/static/css/theme.css">
+    <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="app-body">
+    <div class="app-shell" id="appShell">
+        <aside class="app-sidebar" id="appSidebar">
+            <a class="app-brand" href="/dashboard">
+                <img class="app-brand-logo" src="/static/images/logo.png" alt="Logo" onerror="this.style.display='none'">
+                <span class="app-brand-name">Gestión de Activos OTD</span>
+            </a>
+            <nav class="app-nav" aria-label="Secciones">
+                <a href="/dashboard">Inicio</a>
+                <a href="/operative/assets" class="active" aria-current="page">Activos</a>
+                <a href="/operative/transactions">Transacciones</a>
+            </nav>
+            <div class="app-sidebar-footer">
+                <div class="app-user">
+                    <span class="app-user-avatar" aria-hidden="true">{{ (username or "?")[0]|upper }}</span>
+                    <span class="app-user-name">{{ username }}</span>
+                </div>
+                <a href="/logout">Cerrar sesión</a>
+            </div>
+        </aside>
+
+        <div class="nav-backdrop" id="navBackdrop"></div>
+
+        <div class="app-main">
+            <header class="app-topbar">
+                <button type="button" class="nav-toggle" id="navToggle" aria-controls="appSidebar" aria-expanded="false">Menú</button>
+                <div class="app-topbar-title">
+                    <h1>{{asset["name"].title()}} </h1>
+                    <p class="app-subtitle">Activo N.º{{asset["id"]}} </p>
+                </div>
+                <div class="app-topbar-actions">
+                    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar a tema oscuro" title="Cambiar tema"><span class="theme-toggle-icon" aria-hidden="true">🌙</span><span class="theme-toggle-label">Tema oscuro</span></button>
+                    <a class="btn btn-secondary" href="/operative/assets">Volver a la lista</a>
+                    {% if asset["active"] == 1 %}
+                        <form method="POST" action="/assets/deactivate/{{ asset['id'] }}">
+                            <button type="submit" class="btn btn-danger">Inactivar</button>
+                        </form>
+                    {% else %}
+                        <form method="POST" action="/assets/activate/{{ asset['id'] }}">
+                            <button type="submit" class="btn btn-success">Activar</button>
+                        </form>
+                    {% endif %}
+                </div>
+            </header>
+
+            <main class="app-content">
+                <section class="card">
+                    <div class="card-header">
+                        <h2>Información general</h2>
+                        <div class="badge-row">
+                            <span class="badge" data-status="{{ asset['status'] }}">{{ asset["status"] | capitalize }}</span>
+                            <span class="badge {{ 'badge-info' if asset['condition'] == 'nuevo' }}">{{ asset["condition"] | capitalize }}</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="detail-groups">
+                            <section class="detail-group">
+                                <h3>Identificación</h3>
+                                <dl class="detail-list">
+                                    <dt>Categoría</dt>
+                                    <dd>{{ asset["category"] }}</dd>
+                                    {% if asset["variant"] %}
+                                    <dt>Variante</dt>
+                                    <dd>{{ asset["variant"] }}</dd>
+                                    {% endif %}
+                                    <dt>Marca</dt>
+                                    <dd class="{{ 'is-empty' if not asset['brand'] }}">{{ asset["brand"] or "Sin marca" }}</dd>
+                                    <dt>Modelo</dt>
+                                    <dd class="{{ 'is-empty' if not asset['model'] }}">{{ asset["model"] or "Sin modelo" }}</dd>
+                                    <dt>Serial</dt>
+                                    <dd class="{{ 'is-empty' if not asset['serial'] }}">{{ asset["serial"] or "Sin serial" }}</dd>
+                                </dl>
+                            </section>
+
+                            <section class="detail-group">
+                                <h3>Dónde está</h3>
+                                <dl class="detail-list">
+                                    <dt>Sitio</dt>
+                                    <dd>{{ asset["site"] }}</dd>
+                                    <dt>Ubicación</dt>
+                                    <dd>{{ asset["location"] }}</dd>
+                                    {% if asset["station"] %}
+                                    <dt>Estación</dt>
+                                    <dd>{{ asset["station"] }}</dd>
+                                    {% endif %}
+                                </dl>
+                            </section>
+
+                            <section class="detail-group">
+                                <h3>Inventario</h3>
+                                <dl class="detail-list">
+                                    <dt>Stock actual</dt>
+                                    <dd>{{ asset["current_stock"] }} {{ "unidad" if asset["current_stock"] == 1 else "unidades" }}</dd>
+                                    <dt>Stock mínimo</dt>
+                                    {% if asset["min_stock"] %}
+                                    <dd>{{ asset["min_stock"] }} {{ "unidad" if asset["min_stock"] == 1 else "unidades" }}</dd>
+                                    {% else %}
+                                    <dd class="is-empty">Sin mínimo</dd>
+                                    {% endif %}
+                                    <dt>Registrado</dt>
+                                    <dd>{{ asset["created_at"][:16] }}</dd>
+                                </dl>
+                            </section>
+                        </div>
+
+                        <div class="detail-notes">
+                            <h3>Observaciones</h3>
+                            <p class="{{ 'is-empty' if not asset['notes'] }}">{{ asset["notes"] or "Sin observaciones" }}</p>
+                        </div>
+                    </div>
+                </section>
+
+                {% if computer_detail or asset["category"] in ["Torre", "Portátil"] %}
+                    <section class="card">
+                        <div class="card-header">
+                            <h2>Detalle de cómputo</h2>
+                        </div>
+                        <div class="card-body">
+                            {% if computer_detail %}
+                            <div class="detail-groups">
+                                <section class="detail-group">
+                                    <h3>Procesador y memoria</h3>
+                                    <dl class="detail-list">
+                                        <dt>Procesador</dt>
+                                        <dd>{{ computer_detail["processor"] }}</dd>
+                                        <dt>Memoria RAM</dt>
+                                        <dd>{{ computer_detail["ram_gb"] }} GB</dd>
+                                    </dl>
+                                </section>
+
+                                <section class="detail-group">
+                                    <h3>Almacenamiento</h3>
+                                    <dl class="detail-list">
+                                        <dt>Tipo de disco</dt>
+                                        <dd>{{ computer_detail["disk_type"] }}</dd>
+                                        <dt>Capacidad</dt>
+                                        <dd>{{ computer_detail["storage_gb"] }} GB</dd>
+                                        <dt>Serial del disco</dt>
+                                        <dd class="{{ 'is-empty' if not computer_detail['disk_serial'] }}">{{ computer_detail["disk_serial"] or "Sin serial" }}</dd>
+                                    </dl>
+                                </section>
+                            </div>
+                            {% else %}
+                            <p class="empty-note">Este equipo todavía no tiene detalle de cómputo.</p>
+                            {% endif %}
+                        </div>
+                    </section>
+                {% endif %}
+
+                <section class="card">
+                    <div class="card-header">
+                        <h2>Historial de estado y ubicación</h2>
+                    </div>
+                    
+                    {% if historial: %}
+                        <div class="table-wrap">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Fecha</th>
+                                        <th>Estado</th>
+                                        <th>Ubicación</th>
+                                        <th>Usuario</th>
+                                        <th>Nota</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for h in historial: %}
+                                        <tr>
+                                            <td class="muted nowrap">{{h["created_at"]}} </td>
+                                            <td><span class="badge" data-status="{{ h['status'] }}">{{ h["status"] | capitalize }}</span></td>
+                                            <td>{{h['location']}} </td>
+                                            <td>{{h['user']}} </td>
+                                            <td>{{h['notes'] if h['notes'] else "—"}} </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else: %}
+                        <div class="card-body">
+                            <p class="empty-note">Este activo todavía no tiene historial vigente</p>
+                        </div>
+                    {% endif %}
+                </section>
+
+                <section class="card">
+                    <div class="card-header">
+                        <h2>Movimientos de stock</h2>
+                    </div>
+                    {% if transactions: %}
+                        <div class="table-wrap">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Fecha</th>
+                                        <th>Tipo</th>
+                                        <th class="num">Cantidad</th>
+                                        <th>Usuario</th>
+                                        <th>Proveedor</th>
+                                        <th>Nota</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for t in transactions: %}
+                                        <tr>
+                                            <td class="muted nowrap">{{t["created_at"]}} </td>
+                                            <td><span class="badge" data-type="{{t['type']}}">{{t["type"].capitalize()}}</span></td>
+                                            <td class="num">{{t["quantity"]}}</td>
+                                            <td>{{t["created_at"]}}</td>
+                                            <td>{{t["supplier"] if t["supplier"]else "—"}}</td>
+                                            <td>{{t["notes"] if t["notes"] else "—"}}</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="card-body">
+                            <p class="empty-note">Este activo todavía no tiene movimientos</p>
+                        </div>
+                    {% endif %}
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
