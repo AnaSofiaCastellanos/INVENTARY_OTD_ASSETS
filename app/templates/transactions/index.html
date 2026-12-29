@@ -90,7 +90,7 @@
                                         <td><span class="badge" data-type="{{transaction['type']}}">{{transaction["type"].capitalize()}}</span></td>
                                         <td class="num">{{transaction["quantity"]}}</td>
                                         <td>{{transaction["user"]}}</td>
-                                        <td class="col-wide">{{transaction["notes"] or "-"}}</td>
+                                        <td class="col-wide">{{transaction["notes"] or "—"}}</td>
                                     </tr>
                                 {%endfor%}
                             </tbody>
@@ -133,7 +133,7 @@
                                         <td><span class="badge" data-status="{{status_transaction['status']}}">{{status_transaction["status"].capitalize()}}</span></td>
                                         <td>{{status_transaction["location"]}}</td>
                                         <td>{{status_transaction["user"]}}</td>
-                                        <td class="col-wide">{{status_transaction["notes"] or "-"}}</td>
+                                        <td class="col-wide">{{status_transaction["notes"] or "—"}}</td>
                                     </tr>
                                 {%endfor%}
                             </tbody>
