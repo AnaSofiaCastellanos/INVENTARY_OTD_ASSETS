@@ -23,10 +23,11 @@ OPERATOR_ENDPOINTS = {
     "dashboard.selectSite",
 
     "transactions.showOperative",
-    "transactions.showOperativeDetails",
+    "transactions.showDetailsOperative",
     "transactions.showCreateFormOperative",
     "transactions.createOperativeTransaction",
-    "transactions.createStatusOperativeTransaction"
+    "transactions.createStatusOperativeTransaction",
+    "transactions.showStatusDetailsOperative"
 }
 
 ADMIN_ENDPOINTS={

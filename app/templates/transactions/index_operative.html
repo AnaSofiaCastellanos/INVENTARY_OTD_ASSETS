@@ -122,7 +122,10 @@
                                 {% for status_transaction in status_transactions: %}
                                     <tr data-status="{{status_transaction['status']}}">
                                         <td class="muted nowrap">{{status_transaction["created_at"] }} </td>
-                                        <td>{{status_transaction["asset"] }} <span class="cell-sub">{{status_transaction["brand"] or "" }} {{status_transaction["model"] or ""  }} {{status_transaction["serial"] or ""  }}</span></td>
+                                        <td>
+                                            <a class="row-link" href="/transactions/operative/status/details/{{status_transaction['id']}}">{{status_transaction["asset"]}}</a>
+                                            <span class="cell-sub">{{status_transaction["brand"] or "" }} {{status_transaction["model"] or ""  }} {{status_transaction["serial"] or ""  }}</span>
+                                        </td>
                                         <td><span class="badge" data-status="{{status_transaction['status']}}">{{status_transaction["status"].capitalize()}}</span></td>
                                         <td>{{status_transaction["location"]}}</td>
                                         <td>{{status_transaction["user"]}}</td>

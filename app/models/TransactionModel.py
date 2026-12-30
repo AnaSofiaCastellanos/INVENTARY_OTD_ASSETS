@@ -172,6 +172,18 @@ class TransactionModel:
             conn.close()
 
     @staticmethod
+    def getStatusById(id:int):
+        conn=connect()
+        try:
+            transaction=conn.execute(SELECT_STATUS_TRANSACTIONS + " WHERE ah.id = ?", (id,))
+            return transaction.fetchone()
+        except sqlite3.Error as error:
+            print("Description error: ", error)
+            return None
+        finally:
+            conn.close()
+
+    @staticmethod
     def getHistory(site_id=None, date_from=None, date_to=None):
         conn=connect()
         try:

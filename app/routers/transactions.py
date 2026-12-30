@@ -72,6 +72,16 @@ def showDetailsOperative(id:int):
     
     return render_template("transactions/details_operative.html", username=session["user_name"], assets=assets, locations=locations,transaction=transaction )
 
+@bp.route("/transactions/operative/status/details/<int:id>")
+def showStatusDetailsOperative(id:int):
+    status_transaction=TransactionModel.getStatusById(id)
+
+    if not status_transaction:
+        log_model.create(session["user_id"],"Visualización","Acceso fallido al visualizar un cambio de estado inexistente N° " + str(id), "transactions")
+        return render_template("errors/not_found.html"),404
+
+    return render_template("transactions/status_details_operative.html", username=session["user_name"], status_transaction=status_transaction)
+
 @bp.route("/transactions/create")
 def showCreateForm():
     site_id=session.get("site_id")
@@ -195,14 +205,10 @@ def createOperativeTransaction():
 def createStatusTransaction():
     asset_id = request.form.get("asset_id", type=int)
     new_status = request.form.get("status", type=str)
-<<<<<<< HEAD
 
     notes =request.form.get("notes", "") or None
     notes =request.form.get("status_notes", "") or None
 
-=======
-    notes =request.form.get("notes", "") or None
->>>>>>> 5bbd94eb44b1e30bf6fcbc30e70d3962d6377f4e
 
     if not asset_id or not new_status: 
         log_model.create(session["user_id"],"Creación","Intento fallido al registrar una transacción de cambio de estado", "transactions", "Campos obligatorios incompletos")
