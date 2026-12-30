@@ -5,6 +5,7 @@ from app.models.CategoryModel import *
 from app.models.TransactionModel import *
 from app.models.LogModel import *
 from app.models.SiteModel import *
+from app.models.LocationModel import *
 from urllib.parse import urlparse
 
 bd=Blueprint("dashboard", __name__)
@@ -49,7 +50,10 @@ def showPage():
 
     today=date.today().isoformat()
     transactions=TransactionModel.countTransactionsByDate(today)
-    
+
+    assets=AssetModel.getAll(site_id)
+    locations=LocationModel.getAll(site_id)
+
     if session["user_role"] == "admin":
         return render_template("admin_dashboard.html",
                                total_assets=total_assets,
@@ -84,7 +88,12 @@ def showPage():
                                on_leave_status=on_leave_status,
                                recent_assets=recent_assets,
                                min_stock=min_stock,
-                               username=session["user_name"])
+                               username=session["user_name"], 
+                               total_transactions=transactions,
+                               categories=categories,
+                               status=status, 
+                               assets=assets, 
+                               locations=locations)
     
 @bd.post("/sites/select")
 def selectSite():

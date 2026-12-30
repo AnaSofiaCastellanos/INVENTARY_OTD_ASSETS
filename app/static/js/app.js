@@ -519,3 +519,4 @@ document.addEventListener("DOMContentLoaded", function () {
     initTableCards();
     document.querySelectorAll("[data-table-filter]").forEach(initTableFilter);
 });
+

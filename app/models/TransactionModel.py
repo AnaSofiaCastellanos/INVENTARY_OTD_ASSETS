@@ -4,13 +4,12 @@ from app.db.db import connect
 
 SELECT_TRANSACTIONS = (
     "SELECT t.id, datetime(t.created_at, 'localtime') AS created_at, t.type, t.quantity, t.notes,"
-    " t.asset_id, a.name AS asset, a.serial, l.name AS location, s.name AS site, a.station AS station, a.brand, a.model, a.status, u.name AS user, ah.asset_id, ah.type "
+    " t.asset_id, a.name AS asset, a.serial, l.name AS location, s.name AS site, a.station AS station, a.brand, a.model, a.status, u.name AS user "
     " FROM transactions t"
     " INNER JOIN assets a ON a.id = t.asset_id"
     " INNER JOIN users u ON u.id = t.user_id"
     " INNER JOIN locations l ON l.id = a.location_id" 
-    " INNER JOIN sites s ON s.id = a.site_id"
-    " INNER JOIN asset_history ah ON ah.asset_id = a.id")
+    " INNER JOIN sites s ON s.id = a.site_id")
 
 SELECT_STATUS_TRANSACTIONS = (
     "SELECT ah.id, datetime(ah.created_at, 'localtime') AS created_at, ah.type, ah.notes,"
@@ -63,13 +62,19 @@ class TransactionModel:
             conn.close()
 
     @staticmethod
-    def createStatusTransaction(asset_id:int, user_id:int, location_id:int, new_status:str, type:str, notes:str=None, station:str=None):
+    def createStatusTransaction(asset_id:int, user_id:int, location_id:int, new_status:str, type:str, notes:str=None, station:str=None, stock_change:int=0):
         conn=connect()
-
         try:
-            conn.execute("UPDATE assets SET status=? WHERE id=?", (new_status, asset_id))
-            conn.execute("INSERT INTO asset_history (asset_id, user_id, location_id, status, notes, station, type) VALUES (?,?,?,?,?,?,?)", (asset_id, user_id, location_id, new_status, notes, station, type))
+            conn.execute("UPDATE assets SET status = ?, location_id = ?, station = ?, current_stock = current_stock + ? WHERE id = ?",
+                (new_status, location_id, station, stock_change, asset_id))
+            conn.execute("INSERT INTO asset_history (asset_id, user_id, location_id, status, notes, station, type)"
+                " VALUES (?,?,?,?,?,?,?)",
+                (asset_id, user_id, location_id, new_status, notes, station, type))
 
+            if stock_change > 0:
+                conn.execute("INSERT INTO transactions (asset_id, user_id, type, quantity, notes)"
+                    " VALUES (?,?,?,?,?)",
+                    (asset_id, user_id, "entrada", stock_change, notes))
             conn.commit()
             return True
         except sqlite3.Error as error:

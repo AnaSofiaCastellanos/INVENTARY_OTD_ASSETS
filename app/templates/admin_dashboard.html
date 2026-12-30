@@ -205,7 +205,7 @@
                                 </thead>
                                 <tbody>
                                     {% for r_asset in recent_assets: %}
-                                        <tr>
+                                        <tr data-category="{{r_asset['category'] }}" data-status="{{r_asset['status'] }}">
                                             <td><a class="row-link" href="/assets/details/{{r_asset['id']}}">{{r_asset["name"]}} </a></td>
                                             <td>{{r_asset["category"]}}</td>
                                             <td><span class="badge" data-status="{{r_asset['status']}}">{{r_asset["status"].capitalize()}}</span></td>

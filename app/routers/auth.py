@@ -54,6 +54,9 @@ def login():
         
         user_model.updateAccessAttempts(user["id"], 3)
 
+        session.clear()
+        session.permanent = True
+
         if user and password_ok and user ["role"] == "admin":
             session["user_id"] = user["id"]
             session["user_name"] = user["name"]

@@ -93,20 +93,24 @@
                                         <div class="row-actions">
                                             {% if user["role"] == 'admin' %}
                                                 <form method="POST" action="/users/update-to-operator/{{ user['id'] }}">
+                                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                                     <button type="submit" class="btn btn-sm btn-secondary">Cambiar a Operativo</button>
                                                 </form>
                                             {% else %}
                                                 <form method="POST" action="/users/update-to-admin/{{ user['id'] }}">
+                                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                                     <button type="submit" class="btn btn-sm btn-info">Cambiar a Administrativo</button>
                                                 </form>
                                             {% endif %}
                                             
                                             {% if user["active"] == 1 %}
                                                 <form method="POST" action="/users/deactivate/{{ user['id'] }}">
+                                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                                     <button type="submit" class="btn btn-sm btn-danger">Inactivar</button>
                                                 </form>
                                             {% else %}
                                                 <form method="POST" action="/users/activate/{{ user['id'] }}">
+                                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                                     <button type="submit" class="btn btn-sm btn-success">Activar</button>
                                                 </form>
                                             {% endif %}

@@ -94,7 +94,7 @@
 
                 <section class="card">
                     <div class="card-header">
-                        <h2>Cambios de estado y ubicación</h2>
+                        <h2>Cambios de estado</h2>
                     </div>
                     <div class="toolbar" data-table-filter="historyTable">
                         <input type="search" class="toolbar-search" placeholder="Buscar por activo, ubicación o usuario" aria-label="Buscar cambios" data-filter-text>
@@ -119,15 +119,16 @@
                                 </tr>
                             </thead>
                             <tbody>
-        
-                                <tr data-status="operativo">
-                                    <td class="muted nowrap">2026-12-09 14:10</td>
-                                    <td>Torre <span class="cell-sub">HP ProDesk 400 G4 · MXL1234ABC</span></td>
-                                    <td><span class="badge" data-status="operativo">Operativo</span></td>
-                                    <td>Sala de operación, piso 2</td>
-                                    <td>Usuario Operador</td>
-                                    <td class="col-wide">Reemplazo del equipo de la estación 14.</td>
-                                </tr>
+                                {% for status_transaction in status_transactions: %}
+                                    <tr data-status="{{status_transaction['status']}}">
+                                        <td class="muted nowrap">{{status_transaction["created_at"] }} </td>
+                                        <td>{{status_transaction["asset"] }} <span class="cell-sub">{{status_transaction["brand"] or "" }} {{status_transaction["model"] or ""  }} {{status_transaction["serial"] or ""  }}</span></td>
+                                        <td><span class="badge" data-status="{{status_transaction['status']}}">{{status_transaction["status"].capitalize()}}</span></td>
+                                        <td>{{status_transaction["location"]}}</td>
+                                        <td>{{status_transaction["user"]}}</td>
+                                        <td class="col-wide">{{status_transaction["notes"] or "—"}}</td>
+                                    </tr>
+                                {%endfor%}
                             </tbody>
                         </table>
                     </div>

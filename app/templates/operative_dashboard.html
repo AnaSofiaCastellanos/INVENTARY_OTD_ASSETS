@@ -18,8 +18,8 @@
             </a>
             <nav class="app-nav" aria-label="Secciones">
                 <a href="/dashboard" class="active" aria-current="page">Inicio</a>
-                <a href="/operative/assets">Activos</a> <!--Solo visualizar-->
-                <a href="/operative/transactions">Transacciones</a><!--Solo visualizar-->
+                <a href="/operative/assets">Activos</a> 
+                <a href="/operative/transactions">Transacciones</a>
             </nav>
             <div class="app-sidebar-footer">
                 <div class="app-user">
@@ -43,13 +43,12 @@
                     {% include "partials/site_selector.html" %}
                     <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar a tema oscuro" title="Cambiar tema"><span class="theme-toggle-icon" aria-hidden="true">🌙</span><span class="theme-toggle-label">Tema oscuro</span></button>
                     <a class="btn btn-secondary" href="/operative/assets">Ver activos</a>
-                    <a class="btn btn-primary" href="/operative/transactions">Registrar salida</a>
+                    <a class="btn btn-primary" href="/operative/transactions">Registrar movimiento</a>
                 </div>
             </header>
 
             <main class="app-content">
                 <section class="kpi-grid" aria-label="Cifras principales">
-                    <!-- Cifras de ejemplo. -->
                     <article class="kpi">
                         <p class="kpi-label">Activos disponibles</p>
                         <p class="kpi-value">{{total_assets}}</p>
@@ -63,47 +62,59 @@
                         <p class="kpi-value">{{min_stock_assets}}</p>
                     </article>
                     <article class="kpi">
-                        <p class="kpi-label">Salidas de hoy</p>
-                        <p class="kpi-value">3</p>
+                        <p class="kpi-label">Movimientos del día</p>
+                        <p class="kpi-value">{{total_transactions}} </p>
                     </article>
                 </section>
 
                 <div class="grid-2">
                     <section class="card" id="salida">
                         <div class="card-header">
-                            <h2>Registrar salida</h2>
+                            <h2>Registrar movimiento</h2>
                         </div>
-                        <form id="withdrawForm" class="app-form card-body" method="POST" novalidate>
+                        <form id="withdrawForm" class="app-form card-body" method="POST" novalidate action="/transactions/operative/create">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                             <div class="form-group">
-                                <label for="asset_id">Activo que sale del almacén</label>
-                                <select id="asset_id" name="asset_id" required>
-                                    <!-- Opciones de ejemplo: aquí van los activos operativos que tienen stock. -->
-                                    <option value="" disabled selected>Selecciona un activo</option>
-                                    <option value="1">Torre HP ProDesk 400 G4, serial MXL1234ABC (hay 1)</option>
-                                    <option value="4">Teclado HP KBAR211 (hay 1)</option>
-                                    <option value="7">Cable HDMI (hay 4)</option>
-                                    <option value="8">Amarres plásticos (hay 2)</option>
-                                </select>
+                                <label for="asset_search">Activo</label>
+                                <div class="asset-picker">
+                                    <input type="search" id="asset_search" placeholder="Buscar por nombre o ID" aria-label="Buscar activo" autocomplete="off">
+                                    <select id="asset_id" name="asset_id" required>
+                                        <option value="" disabled selected>Selecciona un activo</option>
+                                        {% for asset in assets %}
+                                        <option value="{{ asset['id'] }}"
+                                            data-location="{{ asset['location'] }}"
+                                            data-location-id="{{ asset['location_id'] }}"
+                                            data-stock="{{ asset['current_stock'] }} {{ asset['unit'] }}"
+                                            data-quantity="{{ asset['current_stock']|int }}">ID: {{ asset["id"] }} - {{ asset["name"] }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
                                 <small class="error-msg"></small>
                             </div>
 
                             <div class="form-grid">
                                 <div class="form-group">
                                     <label for="quantity">Cantidad</label>
-                                    <input type="number" id="quantity" name="quantity" min="1" step="1" value="1" required>
+                                    <input type="number" id="quantity" name="quantity" min="1" step="1" value="" required>
                                     <small class="error-msg"></small>
                                 </div>
-                                <div class="form-group">
+
+                               <div class="form-group">
                                     <label for="location_id">Dónde se va a usar</label>
                                     <select id="location_id" name="location_id" required>
-                                        <!-- Opciones de ejemplo: aquí van las ubicaciones de la base de datos. -->
                                         <option value="" disabled selected>Selecciona una ubicación</option>
-                                        <option value="2">Sala de operación, piso 2</option>
-                                        <option value="3">Sala de capacitación</option>
-                                        <option value="4">Oficina de soporte</option>
+                                        {% for location in locations: %}
+                                            <option value="{{location['id']}}" data-storage="{{ 1 if 'almac' in location['name']|lower else 0 }}">{{location['name']}}</option>
+                                        {% endfor %}
                                     </select>
                                     <small class="error-msg"></small>
                                 </div>
+                            </div>
+
+                            <div class="form-group" id="stationGroup" hidden>
+                                <label for="station">Estación <span class="optional">(opcional)</span></label>
+                                <input type="text" id="station" name="station" maxlength="20" placeholder="Ej.: 14" disabled>
+                                <small class="error-msg"></small>
                             </div>
 
                             <div class="form-group">
@@ -113,19 +124,18 @@
                             </div>
 
                             <div class="form-actions">
-                                <button type="submit" class="btn btn-primary">Registrar salida</button>
+                                <button type="submit" class="btn btn-primary">Registrar movimiento</button>
                             </div>
                         </form>
                     </section>
 
-                    <div>
+                    <div  class="side-col">
                         <section class="card">
                             <div class="card-header">
                                 <h2>Por estado</h2>
                             </div>
                             <div class="card-body">
                                 <ul class="status-list">
-                                    <!-- Datos de ejemplo. -->
                                     <li><span class="badge" data-status="operativo">Operativo</span> <strong>{{functional_status}}</strong></li>
                                     <li><span class="badge" data-status="dañado">Dañado</span> <strong>{{damaged_assets}}</strong></li>
                                     <li><span class="badge" data-status="en reparación">En reparación</span> <strong>{{repair_status}}</strong></li>
@@ -133,33 +143,71 @@
                                 </ul>
                             </div>
                         </section>
-                        <section class="card">
+                       <section class="card">
                             <div class="card-header">
                                 <h2>Bajo el stock mínimo</h2>
+                                {% if min_stock %}
+                                <span class="badge" data-status="dañado">{{ min_stock|length }}</span>
+                                {% endif %}
                             </div>
+                            {% if min_stock %}
+                            <div class="table-wrap low-stock">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Activo</th>
+                                            <th>Nivel</th>
+                                            <th class="num">Stock</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for ms_asset in min_stock %}
+                                        {% set percent = (ms_asset["current_stock"] / ms_asset["min_stock"] * 100)|round|int if ms_asset["min_stock"] else 0 %}
+                                        <tr>
+                                            <td>
+                                                <a class="row-link" href="/assets/details/{{ ms_asset['id'] }}">{{ ms_asset["name"] }}</a>
+                                                <span class="cell-sub">N.º {{ ms_asset["id"] }}</span>
+                                            </td>
+                                            <td class="low-stock-level">
+                                                {% if ms_asset["current_stock"] <= 0 %}
+                                                <span class="badge" data-status="dañado">Agotado</span>
+                                                {% else %}
+                                                <span class="bar" aria-hidden="true"><span style="width: {{ percent }}%"></span></span>
+                                                {% endif %}
+                                            </td>
+                                            <td class="num low-stock-count"><strong>{{ ms_asset["current_stock"] }}</strong> <span>de {{ ms_asset["min_stock"] }}</span></td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                            {% else %}
                             <div class="card-body">
-                                <ul class="status-list">
-                                    <!-- Datos de ejemplo: aquí van los activos con stock menor al mínimo. -->
-                                     {% for ms_asset in min_stock %}
-                                    <li><span>{{ms_asset["name"]}}</span> <strong>Hay {{ms_asset["current_stock"]}}, mínimo {{ms_asset["min_stock"]}}</strong></li>
-                                    {% endfor %}
-                                </ul>
+                                <p class="empty-note">Ningún activo está bajo el mínimo</p>
                             </div>
+                            {% endif %}
                         </section>
                     </div>
                 </div>
 
                 <section class="card" id="activos">
                     <div class="card-header">
-                        <h2>Ultimos registros</h2>
+                        <h2>Últimos registros</h2>
                     </div>
                     <div class="toolbar" data-table-filter="assetsTable">
                         <input type="search" class="toolbar-search" placeholder="Buscar por nombre, serial, marca o modelo" aria-label="Buscar activos" data-filter-text>
-                        <select aria-label="Filtrar por categoría" data-filter-col="category" data-autofill>
+                        <select aria-label="Filtrar por categoría" data-filter-col="category">
                             <option value="">Todas las categorías</option>
+                            {% for category in categories:%}
+                            <option value="{{category['name']}}">{{category["name"]}}</option>
+                            {%endfor%}
+
                         </select>
-                        <select aria-label="Filtrar por estado" data-filter-col="status" data-autofill>
+                        <select aria-label="Filtrar por estado" data-filter-col="status">
                             <option value="">Todos los estados</option>
+                            {% for value, label in status.items() %}
+                                <option value="{{ value }}">{{ value.capitalize() }}</option>
+                            {% endfor %}
                         </select>
                         <span class="toolbar-count" data-filter-count></span>
                     </div>
@@ -179,8 +227,8 @@
                             </thead>
                             <tbody>
                                 {% for r_asset in recent_assets: %}
-                                <tr data-category="Torre" data-status="{{r_asset['status']}}">
-                                    <td class="muted">1</td>
+                                <tr data-category="{{r_asset['category']}}" data-status="{{r_asset['status']}}">
+                                    <td class="muted">{{r_asset["id"]}}</td>
                                     <td>{{r_asset["name"]}}</td>
                                     <td>{{r_asset["category"]}}</td>
                                     <td>{{r_asset["serial"] or "-"}}</td>
@@ -200,5 +248,75 @@
     </div>
 
     <script src="../static/js/app.js"></script>
+    <script>
+    (function () {
+        var locationSelect = document.getElementById("location_id");
+        var group = document.getElementById("stationGroup");
+        var station = document.getElementById("station");
+
+        function toggleStation() {
+            var option = locationSelect.options[locationSelect.selectedIndex];
+            var show = locationSelect.value !== "" && option.getAttribute("data-storage") !== "1";
+            group.hidden = !show;
+            station.disabled = !show;
+            if (!show) station.value = "";
+        }
+
+        locationSelect.addEventListener("change", toggleStation);
+        toggleStation();
+    })();
+
+    (function () {
+        var assetSelect = document.getElementById("asset_id");
+        var quantity = document.getElementById("quantity");
+        var locationSelect = document.getElementById("location_id");
+
+        function showAssetInfo() {
+            if (assetSelect.value === "") return;
+            var option = assetSelect.options[assetSelect.selectedIndex];
+
+            var stock = parseInt(option.dataset.quantity, 10) || 0;
+            quantity.value = stock > 0 ? stock : 1;
+
+            if (option.dataset.locationId) {
+                locationSelect.value = option.dataset.locationId;
+                locationSelect.dispatchEvent(new Event("change"));
+            }
+        }
+
+        assetSelect.addEventListener("change", showAssetInfo);
+        showAssetInfo();
+    })();
+        (function () {
+        var search = document.getElementById("asset_search");
+        var assetSelect = document.getElementById("asset_id");
+
+        function normalize(text) {
+            return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        }
+
+        search.addEventListener("input", function () {
+            var term = normalize(search.value.trim());
+            var matches = [];
+            var exact = null;
+
+            Array.prototype.forEach.call(assetSelect.options, function (option) {
+                if (option.value === "") return;
+                var show = term === "" || normalize(option.textContent).indexOf(term) !== -1;
+                option.hidden = !show;
+                option.disabled = !show;
+                if (show) matches.push(option);
+                if (option.value === term) exact = option;
+            });
+
+            var found = exact || (term !== "" && matches.length === 1 ? matches[0] : null);
+
+            if (found && assetSelect.value !== found.value) {
+                assetSelect.value = found.value;
+                assetSelect.dispatchEvent(new Event("change"));
+            }
+        });
+    })();
+</script>
 </body>
 </html>

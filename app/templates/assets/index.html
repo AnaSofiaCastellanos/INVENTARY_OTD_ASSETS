@@ -149,10 +149,12 @@
                                                 <a class="btn btn-sm btn-secondary" href="/assets/update/{{ asset['id'] }}"><i class="bi bi-pencil"></i></a>
                                                 {% if asset["active"] == 1 %}
                                                     <form method="POST" action="/assets/deactivate/{{ asset['id'] }}">
+                                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                                         <button type="submit" class="btn btn-sm btn-danger"><i class="bi bi-slash-circle"></i></button>
                                                     </form>
                                                 {% else %}
                                                     <form method="POST" action="/assets/activate/{{ asset['id'] }}">
+                                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                                         <button type="submit" class="btn btn-sm btn-success"><i class="bi bi-check-circle"></i></button>
                                                     </form>
                                                 {% endif %}

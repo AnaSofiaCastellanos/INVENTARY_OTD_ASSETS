@@ -58,6 +58,7 @@
             <main class="app-content">
                 <section class="card form-card">
                     <form id="assetForm" class="app-form card-body" action="/assets/update/{{ asset['id'] }}" method="POST" novalidate>
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         <div class="form-grid">
                             <div class="form-group">
                                 <label for="name">Nombre</label>

@@ -77,11 +77,13 @@
                                         <div class="row-actions">
                                             <a class="btn btn-sm btn-secondary" href="/locations/update/{{ location['id'] }}">Editar</a>
                                             {% if location["active"] == 1 %}
-                                                <form method="POST" action="/locations/deactivate/{{ location['id'] }}" onsubmit="return confirm('¿Inactivar esta locación?')">
+                                                <form method="POST" action="/locations/deactivate/{{ location['id'] }}">
+                                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                                     <button type="submit" class="btn btn-sm btn-danger">Inactivar</button>
                                                 </form>
                                             {% else %}
                                                 <form method="POST" action="/locations/activate/{{ location['id'] }}">
+                                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                                     <button type="submit" class="btn btn-sm btn-success">Activar</button>
                                                 </form>
                                             {% endif %}
