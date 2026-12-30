@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Reporte{% endblock %} | Gestión de Activos OTD</title>
+    <style>
+        @page {
+            size: a4 landscape;
+            @frame header_frame { -pdf-frame-content: header_content; left: 1.5cm; width: 26.7cm; top: 1cm; height: 2.2cm; }
+            @frame content_frame { left: 1.5cm; width: 26.7cm; top: 3.4cm; height: 15.8cm; }
+            @frame footer_frame { -pdf-frame-content: footer_content; left: 1.5cm; width: 26.7cm; top: 19.6cm; height: 0.8cm; }
+        }
+        body { font-family: Helvetica, Arial, sans-serif; font-size: 9pt; color: #1f2937; }
+
+        /* Encabezado y pie: se repiten en todas las hojas */
+        table.report-header td { border-bottom: 2px solid #1e2a5a; padding-bottom: 6pt; vertical-align: middle; }
+        td.logo-cell { width: 2.2cm; }
+        p.report-title { font-size: 16pt; font-weight: bold; color: #1e2a5a; margin: 0; }
+        p.report-meta { font-size: 9pt; color: #64748b; margin: 2pt 0 0 0; }
+        td.info-cell { width: 7cm; text-align: right; }
+        td.info-cell p { font-size: 8pt; color: #64748b; margin: 0; }
+        table.report-footer td { border-top: 1px solid #cbd5e1; padding-top: 4pt; font-size: 8pt; color: #64748b; }
+
+        /* Contenido */
+        h2 { font-size: 11pt; color: #1e2a5a; margin-top: 12pt; margin-bottom: 5pt; }
+        p.summary { font-size: 9pt; color: #475569; margin: 0 0 6pt 0; }
+        table.data { width: 100%; }
+        table.data th { background-color: #1e2a5a; color: #ffffff; font-size: 8pt; font-weight: bold; text-align: left; padding: 5pt 4pt 4pt 4pt; }
+        table.data td { font-size: 8pt; padding: 4pt 4pt 3pt 4pt; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+        table.data tr.alt td { background-color: #f1f5f9; }
+        .num { text-align: right; }
+        .muted { color: #64748b; }
+        .ok { color: #166534; font-weight: bold; }
+        .bad { color: #b91c1c; font-weight: bold; }
+        .warn { color: #b45309; font-weight: bold; }
+        .off { color: #475569; font-weight: bold; }
+        p.empty { color: #64748b; font-size: 9pt; }
+    </style>
+    <link rel="icon" type="image/png" href="{{ logo_src }}" sizes="16x16">
+</head>
+<body>
+    <div id="header_content">
+        <table class="report-header">
+            <tr>
+                {% if logo_src %}
+                <td class="logo-cell"><img src="{{ logo_src }}" height="46"></td>
+                {% endif %}
+                <td>
+                    <p class="report-title">{% block heading %}Reporte{% endblock %}</p>
+                    <p class="report-meta">Gestión de Activos OTD · {{ site_name or "Todos los sitios" }}</p>
+                    {% if date_from or date_to %} · Del {{ date_from or "inicio" }} al {{ date_to or "hoy" }}{% endif %}
+                </td>
+                <td class="info-cell">
+                    <p>Generado el {{ generated_at }}</p>
+                    <p>Por {{ username }}</p>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div id="footer_content">
+        <table class="report-footer">
+            <tr>
+                <td>Gestión de Activos OTD</td>
+                <td class="num">Página <pdf:pagenumber> de <pdf:pagecount></td>
+            </tr>
+        </table>
+    </div>
+
+    {% block content %}{% endblock %}
+</body>
+</html>

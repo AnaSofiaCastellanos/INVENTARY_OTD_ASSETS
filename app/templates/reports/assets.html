@@ -1,0 +1,46 @@
+{% extends "reports/base.html" %}
+
+{% block title %}Reporte de activos{% endblock %}
+{% block heading %}Reporte de activos{% endblock %}
+
+{% block content %}
+    <p class="summary">{{ assets|length }} activos registrados</p>
+
+    {% if assets %}
+    <table class="data" repeat="1">
+        <thead>
+            <tr>
+                <th style="width: 4%">N.º</th>
+                <th style="width: 18%">Nombre</th>
+                <th style="width: 11%">Categoría</th>
+                <th style="width: 14%">Serial</th>
+                <th style="width: 14%">Marca y modelo</th>
+                <th style="width: 9%">Estado</th>
+                <th style="width: 7%">Condición</th>
+                <th style="width: 6%" class="num">Stock</th>
+                <th style="width: 11%">Ubicación</th>
+                <th style="width: 6%">Estación</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for asset in assets %}
+            {% set s = asset["status"] %}
+            <tr class="{{ loop.cycle('', 'alt') }}">
+                <td class="muted">{{ asset["id"] }}</td>
+                <td>{{ asset["name"] }}</td>
+                <td>{{ asset["category"] }}</td>
+                <td>{{ asset["serial"] or "-" }}</td>
+                <td>{{ [asset["brand"], asset["model"]]|select|join(" ") or "-" }}</td>
+                <td class="{{ 'ok' if s == 'operativo' else 'bad' if s == 'dañado' else 'warn' if s == 'en reparación' else 'off' }}">{{ s|capitalize }}</td>
+                <td>{{ asset["condition"]|capitalize }}</td>
+                <td class="num">{{ asset["current_stock"] }}</td>
+                <td>{{ asset["location"] }}</td>
+                <td>{{ asset["station"] or "-" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="empty">No hay activos registrados.</p>
+    {% endif %}
+{% endblock %}

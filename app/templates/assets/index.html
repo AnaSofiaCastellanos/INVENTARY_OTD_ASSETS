@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="../../static/css/form_access.css">
     <link rel="stylesheet" href="../../static/css/theme.css">
     <link rel="stylesheet" href="../../static/css/app.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1/font/bootstrap-icons.min.css">
 </head>
 <body class="app-body">
     <div class="app-shell" id="appShell">
@@ -48,8 +49,19 @@
                 </div>
                 <div class="app-topbar-actions">
                     {% include "partials/site_selector.html" %}
-                    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar a tema oscuro" title="Cambiar tema"><span class="theme-toggle-icon" aria-hidden="true">🌙</span><span class="theme-toggle-label">Tema oscuro</span></button>
+                    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar a tema oscuro" title="Cambiar tema">
+                        <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+                        <span class="theme-toggle-label">Tema oscuro</span>
+                    </button>
                     <a class="btn btn-primary" href="/assets/create">Nuevo activo</a>
+                    <form class="report-range" method="GET" action="/reports/assets">
+                        <div class="report-range-group">
+                            <input type="date" name="date_from" aria-label="Desde">
+                            <span class="report-range-sep">a</span>
+                            <input type="date" name="date_to" aria-label="Hasta">
+                            <button type="submit" class="btn btn-secondary">Descargar PDF</button>
+                        </div>
+                    </form>
                 </div>
             </header>
 
@@ -105,7 +117,8 @@
                                     <th>Condición</th>
                                     <th class="num">Stock</th>
                                     <th class="col-wide">Ubicación</th>
-                                    <th >Estación</th>
+                                    <th >Estación</th> 
+                                    <th>Observaciones</th>
                                     <th class="actions">Acciones</th>
                                 </tr>
                             </thead>
@@ -126,17 +139,23 @@
                                         <td class="col-wide">{{asset["location"]}} </td>
                                         <td>
                                             <span class="cell-sub">{{ asset["station"] or "—"}}</span>
+                                        </td> 
+                                        <td>
+                                            <span class="cell-notes" title="{{ asset['notes'] or '' }}">{{ asset["notes"] or "—" }}</span>
                                         </td>
+    
                                         <td class="actions">
                                             <div class="row-actions">
-                                                <a class="btn btn-sm btn-secondary" href="/assets/update/{{ asset['id'] }}">Editar</a>
+                                                <a class="btn btn-sm btn-secondary" href="/assets/update/{{ asset['id'] }}"><i class="bi bi-pencil"></i></a>
                                                 {% if asset["active"] == 1 %}
                                                     <form method="POST" action="/assets/deactivate/{{ asset['id'] }}">
-                                                        <button type="submit" class="btn btn-sm btn-danger">Inactivar</button>
+                                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                                        <button type="submit" class="btn btn-sm btn-danger"><i class="bi bi-slash-circle"></i></button>
                                                     </form>
                                                 {% else %}
                                                     <form method="POST" action="/assets/activate/{{ asset['id'] }}">
-                                                        <button type="submit" class="btn btn-sm btn-success">Activar</button>
+                                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                                        <button type="submit" class="btn btn-sm btn-success"><i class="bi bi-check-circle"></i></button>
                                                     </form>
                                                 {% endif %}
                                             </div>

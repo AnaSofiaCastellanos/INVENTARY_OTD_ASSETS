@@ -1,4 +1,5 @@
 <form class="site-select" method="POST" action="/sites/select">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <label for="siteSelect">Sitio</label>
     <select id="siteSelect" name="site_id" onchange="this.form.submit()">
         <option value="">Todos los sitios</option>

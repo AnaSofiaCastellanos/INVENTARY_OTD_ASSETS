@@ -44,10 +44,12 @@
                     <a class="btn btn-secondary" href="/operative/assets">Volver a la lista</a>
                     {% if asset["active"] == 1 %}
                         <form method="POST" action="/assets/deactivate/{{ asset['id'] }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                             <button type="submit" class="btn btn-danger">Inactivar</button>
                         </form>
                     {% else %}
                         <form method="POST" action="/assets/activate/{{ asset['id'] }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                             <button type="submit" class="btn btn-success">Activar</button>
                         </form>
                     {% endif %}

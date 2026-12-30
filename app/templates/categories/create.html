@@ -54,6 +54,7 @@
             <main class="app-content">
                 <section class="card form-card form-card-narrow">
                     <form id="categoryForm" class="app-form card-body" method="POST" novalidate>
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         <div class="form-group">
                             <label for="name">Nombre</label>
                             <input type="text" id="name" name="name" maxlength="80" value="" placeholder="Ej.: Monitor, Cable de video" required>

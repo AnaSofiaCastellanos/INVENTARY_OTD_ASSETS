@@ -1,0 +1,69 @@
+{% extends "reports/base.html" %}
+
+{% block title %}Reporte de movimientos{% endblock %}
+{% block heading %}Reporte de movimientos{% endblock %}
+
+{% block content %}
+    <h2>Movimientos de stock ({{ transactions|length }})</h2>
+    {% if transactions %}
+    <table class="data" repeat="1">
+        <thead>
+            <tr>
+                <th style="width: 14%">Fecha</th>
+                <th style="width: 24%">Activo</th>
+                <th style="width: 9%">Tipo</th>
+                <th style="width: 8%" class="num">Cantidad</th>
+                <th style="width: 17%">Usuario</th>
+                <th style="width: 28%">Nota</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in transactions %}
+            <tr class="{{ loop.cycle('', 'alt') }}">
+                <td class="muted">{{ t["created_at"] }}</td>
+                <td>{{ t["asset"] }} <span class="muted">(N.º {{ t["asset_id"] }})</span></td>
+                <td class="{{ 'ok' if t['type'] == 'entrada' else 'bad' if t['type'] == 'salida' else 'off' }}">{{ t["type"]|capitalize }}</td>
+                <td class="num">{{ t["quantity"] }}</td>
+                <td>{{ t["user"] }}</td>
+                <td>{{ t["notes"] or "-" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="empty">No hay movimientos de stock.</p>
+    {% endif %}
+
+    <h2>Cambios de estado y ubicación ({{ historial|length }})</h2>
+    {% if historial %}
+    <table class="data" repeat="1">
+        <thead>
+            <tr>
+                <th style="width: 14%">Fecha</th>
+                <th style="width: 22%">Activo</th>
+                <th style="width: 10%">Estado</th>
+                <th style="width: 14%">Ubicación</th>
+                <th style="width: 7%">Estación</th>
+                <th style="width: 15%">Usuario</th>
+                <th style="width: 18%">Nota</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for h in historial %}
+            {% set s = h["status"] %}
+            <tr class="{{ loop.cycle('', 'alt') }}">
+                <td class="muted">{{ h["created_at"] }}</td>
+                <td>{{ h["asset"] }} <span class="muted">(N.º {{ h["asset_id"] }})</span></td>
+                <td class="{{ 'ok' if s == 'operativo' else 'bad' if s == 'dañado' else 'warn' if s == 'en reparación' else 'off' }}">{{ s|capitalize }}</td>
+                <td>{{ h["location"] }}</td>
+                <td>{{ h["station"] or "-" }}</td>
+                <td>{{ h["user"] }}</td>
+                <td>{{ h["notes"] or "-" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="empty">No hay cambios de estado ni de ubicación.</p>
+    {% endif %}
+{% endblock %}

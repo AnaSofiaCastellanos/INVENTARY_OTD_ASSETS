@@ -116,12 +116,15 @@ class AssetModel:
             conn.close()
             
     @staticmethod
-    def getAll(site_id=None):
+    def getAll(site_id=None, date_from=None, date_to=None):
         conn = connect()
         try:
             assets = conn.execute(
-                SELECT_ASSETS + " WHERE (? IS NULL OR a.site_id = ?) ORDER BY a.id ASC",
-                (site_id, site_id))
+                SELECT_ASSETS + " WHERE (? IS NULL OR a.site_id = ?)"
+                " AND (? IS NULL OR date(a.created_at, 'localtime') >= ?)"
+                " AND (? IS NULL OR date(a.created_at, 'localtime') <= ?)"
+                " ORDER BY a.id ASC",
+            (site_id, site_id, date_from, date_from, date_to, date_to))
             return assets.fetchall()
         except sqlite3.Error as error:
             print("Description error: ", error)

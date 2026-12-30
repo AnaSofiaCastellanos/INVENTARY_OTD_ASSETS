@@ -18,5 +18,5 @@ tables={
 
 @bp.route("/logs")
 def showPage():
-    logs=LogModel.getAll()
+    logs=LogModel.getAll(True)
     return render_template("logs/index.html", logs=logs, tables=tables, username=session["user_name"])

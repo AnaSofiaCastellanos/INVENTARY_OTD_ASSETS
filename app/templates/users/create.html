@@ -55,6 +55,7 @@
             <main class="app-content">
                 <section class="card form-card form-card-narrow">
                     <form id="userForm" class="app-form card-body" action="/users/create" method="POST" novalidate>
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         <div class="form-group">
                             <label for="name">Nombre completo</label>
                             <input type="text" id="name" name="name" minlength="3" maxlength="100" value="" placeholder="Nombre y apellido" required>

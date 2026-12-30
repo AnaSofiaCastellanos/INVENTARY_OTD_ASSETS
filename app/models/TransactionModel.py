@@ -4,13 +4,12 @@ from app.db.db import connect
 
 SELECT_TRANSACTIONS = (
     "SELECT t.id, datetime(t.created_at, 'localtime') AS created_at, t.type, t.quantity, t.notes,"
-    " t.asset_id, a.name AS asset, a.serial, l.name AS location, s.name AS site, a.station AS station, a.brand, a.model, a.status, u.name AS user, ah.asset_id, ah.type "
+    " t.asset_id, a.name AS asset, a.serial, l.name AS location, s.name AS site, a.station AS station, a.brand, a.model, a.status, u.name AS user "
     " FROM transactions t"
     " INNER JOIN assets a ON a.id = t.asset_id"
     " INNER JOIN users u ON u.id = t.user_id"
     " INNER JOIN locations l ON l.id = a.location_id" 
-    " INNER JOIN sites s ON s.id = a.site_id"
-    " INNER JOIN asset_history ah ON ah.asset_id = a.id")
+    " INNER JOIN sites s ON s.id = a.site_id")
 
 SELECT_STATUS_TRANSACTIONS = (
     "SELECT ah.id, datetime(ah.created_at, 'localtime') AS created_at, ah.type, ah.notes,"
@@ -63,13 +62,19 @@ class TransactionModel:
             conn.close()
 
     @staticmethod
-    def createStatusTransaction(asset_id:int, user_id:int, location_id:int, new_status:str, type:str, notes:str=None, station:str=None):
+    def createStatusTransaction(asset_id:int, user_id:int, location_id:int, new_status:str, type:str, notes:str=None, station:str=None, stock_change:int=0):
         conn=connect()
-
         try:
-            conn.execute("UPDATE assets SET status=? WHERE id=?", (new_status, asset_id))
-            conn.execute("INSERT INTO asset_history (asset_id, user_id, location_id, status, notes, station, type) VALUES (?,?,?,?,?,?,?)", (asset_id, user_id, location_id, new_status, notes, station, type))
+            conn.execute("UPDATE assets SET status = ?, location_id = ?, station = ?, current_stock = current_stock + ? WHERE id = ?",
+                (new_status, location_id, station, stock_change, asset_id))
+            conn.execute("INSERT INTO asset_history (asset_id, user_id, location_id, status, notes, station, type)"
+                " VALUES (?,?,?,?,?,?,?)",
+                (asset_id, user_id, location_id, new_status, notes, station, type))
 
+            if stock_change > 0:
+                conn.execute("INSERT INTO transactions (asset_id, user_id, type, quantity, notes)"
+                    " VALUES (?,?,?,?,?)",
+                    (asset_id, user_id, "entrada", stock_change, notes))
             conn.commit()
             return True
         except sqlite3.Error as error:
@@ -111,7 +116,7 @@ class TransactionModel:
     def countTransactionsByDate(date:datetime):
         conn=connect()
         try:
-            row=conn.execute("SELECT COUNT(id) AS total_transactions FROM transactions WHERE created_at=?",(date,)).fetchone()
+            row=conn.execute("SELECT COUNT(id) AS total_transactions FROM asset_history WHERE date(created_at, 'localtime') = ?", (date,)).fetchone()
             conn.commit()
             return row["total_transactions"]
         except sqlite3.Error as error:
@@ -119,16 +124,17 @@ class TransactionModel:
             return None
         finally:
             conn.close()
+            
     @staticmethod
-    def getAll(site_id=None):
+    def getAll(site_id=None, date_from=None, date_to=None):
         conn=connect()
         try:
             transactions=conn.execute(
-                SELECT_TRANSACTIONS + " WHERE (? IS NULL OR a.site_id = ?) AND ah.type='stock y ubicación'"
-                " ORDER BY t.created_at DESC, t.id DESC", (site_id, site_id))
-            transactions=conn.execute(
-                SELECT_TRANSACTIONS + " WHERE (? IS NULL OR a.site_id = ?) AND ah.type='stock y ubicación' "
-                " ORDER BY t.created_at DESC, t.id DESC", (site_id, site_id))
+                SELECT_TRANSACTIONS + " WHERE (? IS NULL OR a.site_id = ?)"
+                " AND (? IS NULL OR date(t.created_at, 'localtime') >= ?)"
+                " AND (? IS NULL OR date(t.created_at, 'localtime') <= ?)"
+                " ORDER BY t.created_at DESC, t.id DESC",
+                (site_id, site_id, date_from, date_from, date_to, date_to))
             return transactions.fetchall()
         except sqlite3.Error as error:
             print("Description error: ", error)
@@ -166,7 +172,7 @@ class TransactionModel:
             conn.close()
 
     @staticmethod
-    def getHistory(site_id=None):
+    def getHistory(site_id=None, date_from=None, date_to=None):
         conn=connect()
         try:
             historial=conn.execute(
@@ -176,8 +182,11 @@ class TransactionModel:
                 " INNER JOIN assets a ON a.id = h.asset_id"
                 " INNER JOIN locations l ON l.id = h.location_id"
                 " INNER JOIN users u ON u.id = h.user_id"
-                " WHERE (? IS NULL OR a.site_id = ?)"
-                " ORDER BY h.created_at DESC, h.id DESC", (site_id, site_id))
+                " WHERE (? IS NULL OR a.site_id = ?)" 
+                " AND (? IS NULL OR date(h.created_at, 'localtime') >= ?)"
+                " AND (? IS NULL OR date(h.created_at, 'localtime') <= ?)"
+                " ORDER BY h.created_at DESC, h.id DESC",
+                (site_id, site_id, date_from, date_from, date_to, date_to))
             return historial.fetchall()
         except sqlite3.Error as error:
             print("Description error: ", error)
