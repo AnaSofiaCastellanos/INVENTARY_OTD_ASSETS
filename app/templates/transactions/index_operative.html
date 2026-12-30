@@ -79,7 +79,7 @@
                                 {% for transaction in transactions: %}
                                     <tr data-type="{{transaction['type']}}">
                                         <td class="muted nowrap">{{transaction["created_at"]}} </td>
-                                        <td><a class="row-link" href="/transactions/details/{{transaction['id']}}">{{transaction["asset"]}}</a></td>
+                                        <td><a class="row-link" href="/transactions/operative/details/{{transaction['id']}}">{{transaction["asset"]}}</a></td>
                                         <td><span class="badge" data-type="{{transaction['type']}}">{{transaction["type"].capitalize()}}</span></td>
                                         <td class="num">{{transaction["quantity"]}}</td>
                                         <td>{{transaction["user"]}}</td>

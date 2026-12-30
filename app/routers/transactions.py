@@ -57,6 +57,20 @@ def showDetails(id:int):
     
     return render_template("transactions/details.html", username=session["user_name"], assets=assets, locations=locations,transaction=transaction )
 
+@bp.route("/transactions/operative/details/<int:id>")
+def showDetailsOperative(id:int):
+    site_id=session.get("site_id")
+    assets=AssetModel.getAll(site_id)
+    locations=LocationModel.getAll(site_id)
+
+    transaction=TransactionModel.getById(id)
+
+    if not transaction:
+        log_model.create(session["user_id"],"Visualización","Acceso fallido al visualizar un movimiento inexistente N° " + str(id), "transactions")
+        return render_template("errors/not_found.html"),404
+    
+    return render_template("transactions/details_operative.html", username=session["user_name"], assets=assets, locations=locations,transaction=transaction )
+
 @bp.route("/transactions/create")
 def showCreateForm():
     site_id=session.get("site_id")
@@ -122,7 +136,6 @@ def createTransaction():
     log_model.create(session["user_id"],"Creación","Movimiento del activo N°" + str(asset["id"]) + " registrado", "transactions")
     return redirect(url_for("transactions.showPage"))
 
-<<<<<<< HEAD
 @bp.post("/transactions/operative/create")
 def createOperativeTransaction():
     asset_id=request.form.get("asset_id",type=int)
@@ -157,17 +170,14 @@ def createOperativeTransaction():
     log_model.create(session["user_id"],"Creación","Movimiento del activo N°" + str(asset["id"]) + " registrado", "transactions")
     return redirect(url_for("transactions.showOperative"))
 
-=======
 @bp.post("/transactions/status")
 def createStatusTransaction():
     asset_id = request.form.get("asset_id", type=int)
     new_status = request.form.get("status", type=str)
-<<<<<<< HEAD
+
     notes =request.form.get("notes", "") or None
-=======
     notes =request.form.get("status_notes", "") or None
->>>>>>> 7eabf077bebdd990a400428216a27ae8ec1a7c0b
->>>>>>> 69400aeb396ad72a87bb1c4709e7a02233f2f4d9
+
 
     if not asset_id or not new_status: 
         log_model.create(session["user_id"],"Creación","Intento fallido al registrar una transacción de cambio de estado", "transactions", "Campos obligatorios incompletos")
