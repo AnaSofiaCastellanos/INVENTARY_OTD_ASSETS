@@ -20,6 +20,12 @@ SELECT_STATUS_TRANSACTIONS = (
     " INNER JOIN locations l ON l.id = ah.location_id"
     " LEFT JOIN sites s ON s.id = a.site_id")
 
+PERIODS = {
+    "day":   ("%Y-%m-%d", "-30 days"),
+    "month": ("%Y-%m",    "-12 months"),
+    "year":  ("%Y",       "-10 years"),
+}
+
 class TransactionModel:
     def __init__(self, asset_id:int, user_id:int, type:str, quantity:int, notes:str):
         self.asset_id:int=asset_id,
@@ -200,6 +206,106 @@ class TransactionModel:
                 " ORDER BY h.created_at DESC, h.id DESC",
                 (site_id, site_id, date_from, date_from, date_to, date_to))
             return historial.fetchall()
+        except sqlite3.Error as error:
+            print("Description error: ", error)
+            return []
+        finally:
+            conn.close()
+
+    @staticmethod
+    def getAssetHistoryByDay(site_id=None):
+        conn=connect()
+        try:
+            row=conn.execute(
+                "SELECT date(h.created_at, 'localtime') AS day, COUNT(*) AS total_movements " 
+                " FROM asset_history h" 
+                " INNER JOIN assets a ON a.id = h.asset_id " 
+                " WHERE date(h.created_at, 'localtime') >= date('now', 'localtime', '-30 days')"
+                " AND (? IS NULL OR a.site_id = ?)"
+                " GROUP BY day ORDER BY day ASC",
+            (site_id, site_id))
+
+            return row.fetchall()
+        except sqlite3.Error as error:
+            print("Description error: ", error)
+            return []
+        finally:
+            conn.close()
+
+    @staticmethod
+    def getTransactionsByDay(site_id=None):
+        conn=connect()
+        try:
+            row=conn.execute(
+                "SELECT date(t.created_at, 'localtime') AS day, COUNT(*) AS total_movements " 
+                " FROM transactions t" 
+                " INNER JOIN assets a ON a.id = t.asset_id " 
+                " WHERE date(t.created_at, 'localtime') >= date('now', 'localtime', '-30 days')"
+                " AND (? IS NULL OR a.site_id = ?)"
+                " GROUP BY day ORDER BY day ASC",
+            (site_id, site_id))
+
+            return row.fetchall()
+        except sqlite3.Error as error:
+            print("Description error: ", error)
+            return []
+        finally:
+            conn.close()
+
+    @staticmethod
+    def getTopMovedAssets(site_id=None, limit:int=10):
+        conn=connect()
+        try:
+            rows=conn.execute(
+                "SELECT a.id, a.name,"
+                " COALESCE(SUM(CASE WHEN t.type = 'entrada' THEN t.quantity ELSE 0 END), 0) AS entries,"
+                " COALESCE(SUM(CASE WHEN t.type = 'salida' THEN t.quantity ELSE 0 END), 0) AS exits"
+                " FROM transactions t"
+                " INNER JOIN assets a ON a.id = t.asset_id"
+                " WHERE t.type IN ('entrada', 'salida')"
+                " AND (? IS NULL OR a.site_id = ?)"
+                " GROUP BY a.id ORDER BY (entries + exits) DESC, a.name ASC LIMIT ?", (site_id, site_id, limit))
+            return rows.fetchall()
+        except sqlite3.Error as error:
+            print("Description error: ", error)
+            return []
+        finally:
+            conn.close()
+
+    @staticmethod
+    def getAssetHistoryByPeriod(period:str="day", site_id=None):
+        date_format, since = PERIODS.get(period, PERIODS["day"])
+        conn=connect()
+        try:
+            rows=conn.execute(
+                "SELECT strftime(?, h.created_at, 'localtime') AS period, COUNT(*) AS total_movements"
+                " FROM asset_history h"
+                " INNER JOIN assets a ON a.id = h.asset_id"
+                " WHERE date(h.created_at, 'localtime') >= date('now', 'localtime', ?)"
+                " AND (? IS NULL OR a.site_id = ?)"
+                " GROUP BY period ORDER BY period ASC",
+                (date_format, since, site_id, site_id))
+            return rows.fetchall()
+        except sqlite3.Error as error:
+            print("Description error: ", error)
+            return []
+        finally:
+            conn.close()
+
+    @staticmethod
+    def getTransactionsByPeriod(period:str="day", site_id=None):
+        date_format, since = PERIODS.get(period, PERIODS["day"])
+        conn=connect()
+        try:
+            rows=conn.execute(
+                "SELECT strftime(?, t.created_at, 'localtime') AS period, COUNT(*) AS total_movements"
+                " FROM transactions t"
+                " INNER JOIN assets a ON a.id = t.asset_id"
+                " WHERE date(t.created_at, 'localtime') >= date('now', 'localtime', ?)"
+                " AND (? IS NULL OR a.site_id = ?)"
+                " GROUP BY period ORDER BY period ASC",
+                (date_format, since, site_id, site_id))
+            return rows.fetchall()
         except sqlite3.Error as error:
             print("Description error: ", error)
             return []

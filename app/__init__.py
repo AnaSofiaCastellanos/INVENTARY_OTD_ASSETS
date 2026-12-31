@@ -1,7 +1,7 @@
 import os
 from dotenv import load_dotenv
 from flask import Flask, redirect, render_template, request, session,url_for
-from app.routers import auth,assets,dashboard,categories,locations,users,suppliers,logs,transactions,variants,sites, reports
+from app.routers import auth,assets,dashboard,categories,locations,users,suppliers,logs,transactions,variants,sites, reports, charts
 from app.models.SiteModel import SiteModel
 from app.models.LogModel import *
 from app.models.UserModel import *
@@ -102,7 +102,9 @@ ADMIN_ENDPOINTS={
     "variants.updateVariant", 
     "variants.deactivateVariant",
     "variants.activateVariant",
-    "variants.createVariant"
+    "variants.createVariant",
+
+    "charts.showPage"
 }
 
 app= Flask(__name__)
@@ -151,6 +153,9 @@ app.register_blueprint(sites.bp)
 
 #Routes Reports
 app.register_blueprint(reports.bp)
+
+#Routes Chars
+app.register_blueprint(charts.bp)
 
 @app.before_request
 def requireLogin():

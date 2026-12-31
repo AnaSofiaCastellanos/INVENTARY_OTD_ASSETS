@@ -113,5 +113,28 @@ class CategoryModel:
         finally:
             conn.close()
 
+    @staticmethod
+    def getStatusByCategory(site_id=None):
+        conn=connect()
+        try:
+            rows=conn.execute(
+                "SELECT c.name,"
+                " COALESCE(SUM(a.status = 'operativo'), 0) AS operative,"
+                " COALESCE(SUM(a.status = 'dañado'), 0) AS damaged,"
+                " COALESCE(SUM(a.status = 'en reparación'), 0) AS repair,"
+                " COALESCE(SUM(a.status = 'de baja'), 0) AS on_leave"
+                " FROM categories c"
+                " LEFT JOIN assets a ON a.category_id = c.id AND a.active = 1"
+                " AND (? IS NULL OR a.site_id = ?)"
+                " WHERE c.active = 1"
+                " GROUP BY c.id ORDER BY c.name ASC", (site_id, site_id))
+            return rows.fetchall()
+        except sqlite3.Error as error:
+            print("Description error: ", error)
+            return []
+        finally:
+            conn.close()
+
+
 
 

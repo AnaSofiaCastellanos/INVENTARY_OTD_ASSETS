@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gráficos | Gestión de Activos OTD</title>
+    <link rel="icon" type="image/png" href="/static/images/logo.png">
+    <link rel="stylesheet" href="/static/css/form_access.css">
+    <link rel="stylesheet" href="/static/css/theme.css">
+    <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="app-body">
+    <div class="app-shell" id="appShell">
+        <aside class="app-sidebar" id="appSidebar">
+            <a class="app-brand" href="/dashboard">
+                <img class="app-brand-logo" src="/static/images/logo.png" alt="Logo" onerror="this.style.display='none'">
+                <span class="app-brand-name">Gestión de Activos OTD</span>
+            </a>
+            <nav class="app-nav" aria-label="Secciones">
+                <a href="/dashboard">Inicio</a>
+                <a href="/assets">Activos</a>
+                <a href="/categories">Categorías</a>
+                <a href="/variants">Variantes</a>
+                <a href="/transactions">Transacciones</a>
+                <a href="/charts" class="active" aria-current="page">Gráficos</a>
+                <a href="/sites">Sitios</a>
+                <a href="/locations">Ubicaciones</a>
+                <a href="/suppliers">Proveedores</a>
+                <a href="/users">Usuarios</a>
+                <a href="/logs">Actividad</a>
+            </nav>
+            <div class="app-sidebar-footer">
+                <div class="app-user">
+                    <span class="app-user-avatar" aria-hidden="true">{{ (username or "?")[0]|upper }}</span>
+                    <span class="app-user-name">{{ username }}</span>
+                </div>
+                <a href="/logout">Cerrar sesión</a>
+            </div>
+        </aside>
+
+        <div class="nav-backdrop" id="navBackdrop"></div>
+
+        <div class="app-main">
+            <header class="app-topbar">
+                <button type="button" class="nav-toggle" id="navToggle" aria-controls="appSidebar" aria-expanded="false">Menú</button>
+                <div class="app-topbar-title">
+                    <h1>Gráficos</h1>
+                    <p class="app-subtitle">El inventario y sus movimientos en cifras</p>
+                </div>
+                <div class="app-topbar-actions">
+                    {% include "partials/site_selector.html" %}
+                    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar a tema oscuro" title="Cambiar tema"><span class="theme-toggle-icon" aria-hidden="true">🌙</span><span class="theme-toggle-label">Tema oscuro</span></button>
+                </div>
+            </header>
+
+                        <main class="app-content">
+                <h2 class="chart-section-title">Inventario</h2>
+                <div class="chart-grid">
+                    <section class="card">
+                        <div class="card-header">
+                            <h2>Unidades por categoría</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-box">
+                                <canvas id="chartCategories" aria-label="Gráfico de unidades por categoría" role="img"></canvas>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="card">
+                        <div class="card-header">
+                            <h2>Activos por estado</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-box">
+                                <canvas id="chartStatus" aria-label="Gráfico de activos por estado" role="img"></canvas>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="card chart-wide">
+                        <div class="card-header">
+                            <h2>Estado por categoría</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-box">
+                                <canvas id="chartStatusCategory" aria-label="Gráfico de estado de los activos por categoría" role="img"></canvas>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="card">
+                        <div class="card-header">
+                            <h2>Unidades por ubicación</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-box">
+                                <canvas id="chartLocations" aria-label="Gráfico de unidades por ubicación" role="img"></canvas>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="card">
+                        <div class="card-header">
+                            <h2>Nuevos y usados</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-box">
+                                <canvas id="chartCondition" aria-label="Gráfico de activos nuevos y usados" role="img"></canvas>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="card">
+                        <div class="card-header">
+                            <h2>Unidades por sitio</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-box">
+                                <canvas id="chartSites" aria-label="Gráfico de unidades por sitio" role="img"></canvas>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="card">
+                        <div class="card-header">
+                            <h2>Activos más movidos</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-box">
+                                <canvas id="chartTopAssets" aria-label="Gráfico de los activos con más movimientos" role="img"></canvas>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <h2 class="chart-section-title">Movimientos</h2>
+                <div class="chart-grid">
+                    <section class="card chart-wide">
+                        <div class="card-header">
+                            <h2>Movimientos por día</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-box">
+                                <canvas id="chartMovements" aria-label="Gráfico de movimientos por día" role="img"></canvas>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="card chart-wide">
+                        <div class="card-header">
+                            <h2>Movimientos por mes</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-box">
+                                <canvas id="chartMovementsByMonth" aria-label="Gráfico de movimientos por día" role="img"></canvas>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="card chart-wide">
+                        <div class="card-header">
+                            <h2>Movimientos por año</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-box">
+                                <canvas id="chartMovementsByYear" aria-label="Gráfico de movimientos por día" role="img"></canvas>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+        <script>
+        var COLORS = {
+            blue: "#3b82f6",
+            orange: "#ea580c",
+            operative: "#0f9f6e",
+            repair: "#c0961f",
+            damaged: "#dc2626",
+            retired: "#64748b"
+        };
+
+        var countAxis = { beginAtZero: true, ticks: { precision: 0 } };
+
+        // ---------- Inventario ----------
+        new Chart(document.getElementById("chartCategories"), {
+            type: "bar",
+            data: {
+                labels: {{ labels_categories|tojson }},
+                datasets: [{ label: "Unidades", data: {{ values_categories|tojson }}, backgroundColor: COLORS.blue }]
+            },
+            options: { maintainAspectRatio: false, scales: { y: countAxis } }
+        });
+
+        new Chart(document.getElementById("chartStatus"), {
+            type: "doughnut",
+            data: {
+                labels: {{ labels_status|tojson }},
+                datasets: [{
+                    label: "Activos",
+                    data: {{ values_status|tojson }},
+                    backgroundColor: [COLORS.operative, COLORS.repair, COLORS.damaged, COLORS.retired]
+                }]
+            },
+            options: { maintainAspectRatio: false }
+        });
+
+        new Chart(document.getElementById("chartStatusCategory"), {
+            type: "bar",
+            data: {
+                labels: {{ labels_status_by_category|tojson }},
+                datasets: [
+                    { label: "Operativos", data: {{ values_operative|tojson }}, backgroundColor: COLORS.operative },
+                    { label: "En reparación", data: {{ values_repair|tojson }}, backgroundColor: COLORS.repair },
+                    { label: "Dañados", data: {{ values_damaged|tojson }}, backgroundColor: COLORS.damaged },
+                    { label: "De baja", data: {{ values_on_leave|tojson }}, backgroundColor: COLORS.retired }
+                ]
+            },
+            options: {
+                maintainAspectRatio: false,
+                scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } } }
+            }
+        });
+
+        new Chart(document.getElementById("chartLocations"), {
+            type: "bar",
+            data: {
+                labels: {{ labels_locations|tojson }},
+                datasets: [{ label: "Unidades", data: {{ values_locations|tojson }}, backgroundColor: COLORS.blue }]
+            },
+            options: { maintainAspectRatio: false, scales: { y: countAxis } }
+        });
+
+        new Chart(document.getElementById("chartCondition"), {
+            type: "doughnut",
+            data: {
+                labels: {{ labels_condition|tojson }},
+                datasets: [{
+                    label: "Activos",
+                    data: {{ values_condition|tojson }},
+                    backgroundColor: [COLORS.blue, COLORS.orange]
+                }]
+            },
+            options: { maintainAspectRatio: false }
+        });
+
+        new Chart(document.getElementById("chartSites"), {
+            type: "bar",
+            data: {
+                labels: {{ labels_sites|tojson }},
+                datasets: [{ label: "Unidades", data: {{ values_sites|tojson }}, backgroundColor: COLORS.blue }]
+            },
+            options: { maintainAspectRatio: false, scales: { y: countAxis } }
+        });
+
+        // ---------- Movimientos ----------
+        new Chart(document.getElementById("chartMovements"), {
+            type: "line",
+            data: {
+                labels: {{ days|tojson }},
+                datasets: [
+                    { label: "Ubicación y estado", data: {{ values_history|tojson }}, borderColor: COLORS.blue, backgroundColor: COLORS.blue },
+                    { label: "Stock", data: {{ values_transactions|tojson }}, borderColor: COLORS.orange, backgroundColor: COLORS.orange }
+                ]
+            },
+            options: { maintainAspectRatio: false, scales: { y: countAxis } }
+        });
+
+        new Chart(document.getElementById("chartMovementsByMonth"), {
+            type: "line",
+            data: {
+                labels: {{ labels_month|tojson }},
+                datasets: [
+                    { label: "Movimientos", data: {{ values_history_month|tojson }}, borderColor: COLORS.blue, backgroundColor: COLORS.blue }
+                ]
+            },
+            options: { maintainAspectRatio: false, scales: { y: countAxis } }
+        });
+
+        new Chart(document.getElementById("chartMovementsByYear"), {
+            type: "bar",
+            data: {
+                labels: {{ labels_year|tojson }},
+                datasets: [
+                    { label: "Movimientos", data: {{ values_history_year|tojson }}, backgroundColor: COLORS.blue }
+                ]
+            },
+            options: { maintainAspectRatio: false, scales: { y: countAxis } }
+        });
+
+        new Chart(document.getElementById("chartTopAssets"), {
+            type: "bar",
+            data: {
+                labels: {{ labels_top_assets|tojson }},
+                datasets: [
+                    { label: "Entradas", data: {{ values_entries_top_assets|tojson }}, backgroundColor: COLORS.blue },
+                    { label: "Salidas", data: {{ values_exits_top_assets|tojson }}, backgroundColor: COLORS.orange }
+                ]
+            },
+            options: { maintainAspectRatio: false, indexAxis: "y", scales: { x: countAxis } }
+        });
+    </script>
+</body>
+</html>

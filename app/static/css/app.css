@@ -744,3 +744,11 @@ html.modal-open { overflow: hidden; }
 :root[data-theme="dark"] .app-body .form-group .asset-picker input:not([type="checkbox"]):not([type="radio"]),
 :root[data-theme="dark"] .app-body .form-group .asset-picker select { border-width: 0; box-shadow: none; }
 :root[data-theme="dark"] .app-body .form-group .asset-picker input:not([type="checkbox"]):not([type="radio"]) { border-bottom: 1px solid var(--border); }
+.chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.chart-grid .card { margin-bottom: 0; }
+.chart-wide { grid-column: 1 / -1; }
+.chart-box { position: relative; height: 300px; }
+
+@media (max-width: 1000px) {
+    .chart-grid { grid-template-columns: minmax(0, 1fr); }
+}
